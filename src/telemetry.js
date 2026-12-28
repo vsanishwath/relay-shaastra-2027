@@ -28,7 +28,10 @@ function predict(x,m){
    }
    score+=m.rate*tree[j][0]
  }
- return m.link==='logit'?1/(1+Math.exp(-score)):score
+ const p=m.link==='logit'?1/(1+Math.exp(-score)):score
+ if(!m.policy)return p
+ const {weight,k}=m.policy
+ return weight*p+(1-weight)*x[14]/(x[14]+k)
 }
 function scan(values,m,threshold=m.threshold){
  const alerts=[],scores=[]

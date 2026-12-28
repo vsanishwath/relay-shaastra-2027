@@ -39,7 +39,7 @@ Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, wi
 | Independent policy checks | [Reviewer](src/reviewer.js) · [tests](tests/review.js) · [36 synthetic probes](docs/challenge.json) |
 | Inputs and research | [Examples](examples/) · [background and requirements](docs/research.md) |
 
-CloudIR-Bench routing improved from 26 to **29 of 50** provisional labels. The AWS detector matched **3 of 6** reference windows with five extra alarms. These component metrics do not estimate end-to-end organizer accuracy. The additional synthetic suite identified eight of nine paired cases and abstained on one. See the model card for limitations.
+CloudIR-Bench routing improved from 26 to **29 of 50** provisional labels. The AWS detector improved from **3 to 4 of 6** reference windows with five extra alarms in both runs. Event F1 rose from 0.429 to 0.533. On 30 additional real NAB series, it matched 63/80 windows with 617 extra alerts, including 514 on social activity. Keep the detector advisory. Open [AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) to inspect missed windows and [validation](docs/validation.md) for the comparison. These component metrics do not estimate end-to-end organizer accuracy. The additional synthetic suite identified eight of nine paired cases and abstained on one. See the model card for limitations.
 
 ![Three successive assessments from one signal](docs/stream.png)
 

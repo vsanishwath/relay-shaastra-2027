@@ -1,3 +1,5 @@
+const desk=require('./desk')
+let scope=-1
 const feed=require('./feed')
 const localRuns=new Set(),contractLab=require('./contract')
 const round=require('./round')
@@ -6,6 +8,7 @@ const {investigate,decide,simulate}=require('./engine'),books=require('./books')
 const $=id=>document.getElementById(id),app=$('app'),modal=$('modal')
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const paths={
+ book:'M12 6Q6 2 2 5V20Q6 17 12 20Q18 17 22 20V5Q18 2 12 6V20',alert:'M12 3L2 21H22L12 3ZM12 10V14M12 17V17.2',chart:'M3 3V21H21M8 15V11M13 15V6M18 15V9',
  panel:'M3 4h18v16H3z M9 4v16', play:'M6 4l13 8-13 8z', upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',search:'M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0m-2 5 6 6',chev:'M9 6l6 6-6 6',
  pulse:'M1 12h5l4-9 4 18 4-9h5',data:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 1 0 18 0V6m0 6a9 3 0 0 1-18 0',cloud:'M6 18h12a4 4 0 0 0 0-8 6 6 0 0 0-12 0 4 4 0 0 0 0 8z',
  code:'M7 7l-5 5 5 5m10-10 5 5-5 5m-4-13-3 16',box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5m-9 5v10',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4m-4 4v3',
@@ -14,15 +17,15 @@ const icon=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="'+(k
 const logo='<a href="#home" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#0aa582" d="M1 10 18 1l17 9-17 9z"/><path fill="#057962" d="m1 17 5-3 12 6.4L30 14l5 3-17 9z"/><path fill="#083f36" d="m1 24 5-3 12 6.4L30 21l5 3-17 9z"/></svg>Relay</a>'
 const btn=(label,action,ic='',cl='')=>'<button class="btn '+cl+'" data-do="'+action+'">'+(ic?icon(ic):'')+label+'</button>'
 const link=(label,action)=>'<button class="link" data-do="'+action+'">'+label+'</button>'
-function header(){return `<header><div class="wrap flex split">${logo}<nav><a href="#library">Incidents</a><a href="#replay">AWS replay</a><a href="#stream">Incident stream</a><button data-do="model">Model report</button><button data-do="docs">Docs</button></nav>${btn('Open workspace','workspace','panel','primary')}</div></header>`}
+function header(){return desk.rail(logo,icon)}
 const footer=()=>`<footer class="wrap foot flex split">${logo}<div class="tools">${link('Model report','model')}${link('Docs','docs')}${link('Import JSON','upload')}</div><span>Read-only · Local inference</span></footer>`
 const bundles=require('examples'),inputs=bundles.slice(),cases=bundles.map(investigate),synthetic=new Set(bundles.map((_,i)=>i))
 let current,expanded=false,filter='',query='',active=0
 function library(){
- return `<section class="panel" id="library"><div class="flex split libhead"><div class="flex"><h2>Incident library</h2><span class="tag">${cases.length===bundles.length?'Demo data':'Demo & session'}</span></div><div class="tools"><label class="search">${icon('search')}<input aria-label="Search incidents" placeholder="Search incidents" id="search" value="${esc(query)}"></label><select id="filter" aria-label="Severity"><option value="">All severities</option>${[1,2,3,4].map(i=>'<option '+(filter==='SEV '+i?'selected':'')+'>SEV '+i+'</option>').join('')}</select></div></div><div class="row head"><span>Incident</span><span>Failure domain</span><span>Severity</span><span>Confidence</span><span></span></div><div id="rows"></div></section>`
+ return `<section class="panel" id="library"><div class="flex split libhead"><div class="flex"><h2>Incident queue</h2><span class="tag">${cases.length===bundles.length?'Demo data':'Demo & session'}</span></div><div class="tools"><label class="search">${icon('search')}<input aria-label="Search incidents" placeholder="Search incidents" id="search" value="${esc(query)}"></label><select id="filter" aria-label="Severity"><option value="">All severities</option>${[1,2,3,4].map(i=>'<option '+(filter==='SEV '+i?'selected':'')+'>SEV '+i+'</option>').join('')}</select></div></div><div class="row head"><span>Incident</span><span>Failure domain</span><span>Severity</span><span>Confidence</span><span></span></div><div id="rows"></div></section>`
 }
 function rows(){
- const all=cases.map((p,i)=>({p,i})).filter(({p})=>(!filter||p.severity===filter)&&[p.title,p.id,p.domain,p.signal.component,p.diagnosis.component].join(' ').toLowerCase().includes(query.toLowerCase()))
+ const all=cases.map((p,i)=>({p,i})).filter(({p})=>desk.inScope(p,scope)&&(!filter||p.severity===filter)&&[p.title,p.id,p.domain,p.signal.component,p.diagnosis.component].join(' ').toLowerCase().includes(query.toLowerCase()))
  const show=expanded?all:all.slice(0,4)
  $('rows').innerHTML=show.map(({p,i})=>{
    let k=books.findIndex(b=>b.name===p.domain),color=['blue','green','violet','blue','orange','orange','violet','green','blue'][k]||'green',ic=['network','data','code','cloud','lock','box','pulse','data','code'][k]||'pulse'
@@ -31,7 +34,8 @@ function rows(){
  }).join('')+`<div class="bottom flex split"><span>${show.length} of ${all.length} incidents</span>${!all.length?link('Clear filters','reset'):all.length>4?link(expanded?'Show fewer':'View all incidents','expand'):''}</div>`
 }
 function home(workspace){
- app.innerHTML=header()+(workspace?`<main class="wrap"><div class="workspace-title"><h2>Investigation workspace</h2><div class="flex split tools"><p><a class="link" href="#stream">Follow a stream</a>, <a class="link" href="#replay">replay AWS metrics</a> or import a local bundle.</p>${btn('Import bundle','upload','upload','primary')}</div></div>`: `<section class="hero"><div class="wrap grid"><div class="intro"><div class="eyebrow">${icon('pulse')} Incident intelligence</div><h1>Trace incidents<br>to <i>their source.</i></h1><p>Follow a pipeline alert upstream, inspect the proposed fix and compare replay results before deciding.</p><div class="tools">${btn('Run billing demo','open:0','play','primary')}${btn('Import bundle','upload','upload')}</div><a class="lablink" href="#replay">${icon('pulse')} AWS replay</a> <button class="lablink runlab" data-do="contract">Try the contract lab ${icon('chev')}</button></div><div class="art">${art()}</div></div></section><main class="wrap">`)+round.dashboard(cases,icon)+library()+`<section class="section" id="workflow"><div class="eyebrow">How it works</div><h2>From alert to engineer review</h2><div class="steps">${[['pulse','Follow the signal','Group related alerts and trace upstream dependencies to the first observed failure.'],['search','Check the evidence','Compare logs, changes and run history. Open each citation to see what supports the diagnosis.'],['shield','Review the proposal','Check risk, validation and rollback before recording a decision. Relay cannot apply changes.']].map(([i,t,d])=>'<div>'+icon(i)+'<h3>'+t+'</h3><p>'+d+'</p></div>').join('')}</div></section></main>`+footer()
+ app.innerHTML=header()+'<main class="wrap desk"><div class="deskhead"><div><div class="lens">Incident intelligence</div><h1>'+(workspace?'All incidents':'Operations overview')+'</h1></div><div class="tools">'+btn('Import bundle','upload','upload')+'<a class="btn primary" href="#stream">'+icon('pulse')+' Incident stream</a></div></div>'+desk.counts(cases,icon,scope)+(workspace?'':desk.overview(icon,esc,cases[0]))+library()+'</main>'+footer()
+ if($('preview'))$('preview').onchange=e=>$('previewBody').innerHTML=desk.chart(+e.target.value)
  rows();$('search').oninput=e=>{query=e.target.value;rows()};$('filter').onchange=e=>{filter=e.target.value;rows()}
 }
 const refs=ids=>ids.map(r=>'<button class="ref" data-do="ref:'+r+'">'+r+'</button>').join(' ')
@@ -52,7 +56,7 @@ function gate(p){
 }
 function review(p){
  const {diagnosis:d,signal:s,recommendation:r}=p
- app.innerHTML=header()+`<main class="wrap space"><div class="flex split tools"><div class="tools">${link('Incident library','workspace')} / <code>${esc(p.id)}</code><span class="tag">${localRuns.has(current)?'Contract lab · simulated':synthetic.has(current)?'Synthetic demo':p.telemetry?'AWS replay':p.intake||'Local import'}</span></div><div class="tools">${btn('Export JSON','export','down')}${btn('Save report','report','down')}</div></div><h2>${esc(p.title)}</h2><div class="tools"><span class="tag ${p.severity==='SEV 1'?'red':'orange'}">${p.severity}</span><b>${p.detected}</b><span class="tiny">${esc(p.severityWhy)} ${refs(['S1','G1'])}</span></div>${localRuns.has(current)?'<div class="labnotice">Local simulation · counts and totals computed from your quantities in hundredths. Timing is illustrative. '+link('Run again','contract')+'</div>':''}${p.flags.length?'<div class="warning">'+p.flags.map(esc).join('<br>')+'</div>':''}<section class="panel"><div class="summary"><div><div class="eyebrow">Diagnosis <span class="tag ${d.confidence==='Low'?'orange':'green'}">${d.confidence} confidence</span></div><h3>${esc(p.domain)}${d.component?' · '+esc(d.component):''}</h3><p>${d.cause.map(c=>esc(c.text)+' '+refs([c.ref])).join(' ')||esc(d.missing[0])+' needed.'}</p><div class="tiny">Signal at ${esc(s.component)}${s.delay==null?'':' · '+s.delay+' min lag'} ${refs(['S1'])}</div><button class="lablink" data-do="proof">${icon('pulse')} Stress-test evidence</button></div><div><div class="eyebrow">${r.status}</div><h3>Recommended action</h3><p>${esc(r.proposal)} ${refs(r.refs)}</p><code>${esc(r.target||'No verified change target')}</code><br><button class="planlink" data-do="plan">${icon('shield')} Review plan · ${r.riskLevel} risk · ${r.replay.state==='Unavailable'?'No replay':'Replay '+r.replay.state.toLowerCase()} ${icon('chev')}</button></div></div>${gate(p)}</section><section class="panel" id="details"><div class="tabs">${sections.map((x,i)=>'<button class="tab '+(i===active?'active':'')+'" data-do="tab:'+i+'">'+x+(i===1?' ('+p.evidence.length+')':'')+'</button>').join('')}</div><div class="detail" id="detail">${detail(p,active)}</div></section></main>`+footer()
+ app.innerHTML=header()+`<main class="wrap space"><div class="flex split tools"><div class="tools">${link('Incident library','workspace')} / <code>${esc(p.id)}</code><span class="tag">${localRuns.has(current)?'Contract lab · simulated':synthetic.has(current)?'Synthetic demo':p.telemetry?'AWS replay':p.intake||'Local import'}</span></div><div class="tools">${btn('Export JSON','export','down')}${btn('Save report','report','down')}</div></div><h2>${esc(p.title)}</h2><div class="tools"><span class="tag ${p.severity==='SEV 1'?'red':'orange'}">${p.severity}</span><b>${p.detected}</b><span class="tiny">${esc(p.severityWhy)} ${refs(['S1','G1'])}</span></div>${localRuns.has(current)?'<div class="labnotice">Local simulation · counts and totals computed from your quantities in hundredths. Timing is illustrative. '+link('Run again','contract')+'</div>':''}${p.flags.length?'<div class="warning">'+p.flags.map(esc).join('<br>')+'</div>':''}<section class="panel casecard"><div class="summary"><div><div class="eyebrow">Diagnosis <span class="tag ${d.confidence==='Low'?'orange':'green'}">${d.confidence} confidence</span></div><h3>${esc(p.domain)}${d.component?' · '+esc(d.component):''}</h3><p>${d.cause.map(c=>esc(c.text)+' '+refs([c.ref])).join(' ')||esc(d.missing[0])+' needed.'}</p><div class="tiny">Signal at ${esc(s.component)}${s.delay==null?'':' · '+s.delay+' min lag'} ${refs(['S1'])}</div><button class="lablink" data-do="proof">${icon('pulse')} Stress-test evidence</button></div><div><div class="eyebrow">${r.status}</div><h3>Recommended action</h3><p>${esc(r.proposal)} ${refs(r.refs)}</p><code>${esc(r.target||'No verified change target')}</code><br><button class="planlink" data-do="plan">${icon('shield')} Review plan · ${r.riskLevel} risk · ${r.replay.state==='Unavailable'?'No replay':'Replay '+r.replay.state.toLowerCase()} ${icon('chev')}</button></div></div>${gate(p)}</section><section class="panel" id="details"><div class="tabs">${sections.map((x,i)=>'<button class="tab '+(i===active?'active':'')+'" data-do="tab:'+i+'">'+x+(i===1?' ('+p.evidence.length+')':'')+'</button>').join('')}</div><div class="detail" id="detail">${detail(p,active)}</div></section></main>`+footer()
 }
 function pop(title,body){
  modal.innerHTML='<div class="flex split"><h3>'+title+'</h3><button class="close" aria-label="Close" data-do="close">×</button></div>'+body
@@ -88,8 +92,8 @@ function route(){
    window.scrollTo({top:0,behavior:'instant'});return
  }
  if(cases[idx]){current=idx;active=0;review(cases[idx])}
- else {current=null;home(hash==='workspace')}
- if(hash==='library'||hash==='workflow')$(hash).scrollIntoView()
+ else {current=null;scope=-1;query=filter='';expanded=hash==='workspace';home(expanded)}
+ if(hash==='library')$(hash).scrollIntoView()
  else window.scrollTo({top:0,behavior:'instant'})
 }
 document.addEventListener('click',e=>{
@@ -103,10 +107,17 @@ document.addEventListener('click',e=>{
    result.fixture='Contract lab · synthetic values, control totals in hundredths, simulated timestamps and five-minute processing delay';localRuns.add(cases.length);inputs.push(bundle);cases.push(result);modal.close();go('case-'+(cases.length-1))
   }catch(err){$('laberror').textContent=err.message}
  }
+ if(action==='scope'){
+  scope=scope===+v?-1:+v
+  query=filter='';expanded=true
+  document.querySelector('.overview').outerHTML=desk.counts(cases,icon,scope)
+  $('search').value=$('filter').value='';rows();$('library').scrollIntoView({block:'nearest'})
+ }
+ if(action==='deep'){lab.select(...v.split(',').map(Number));go('replay')}
  if(action==='open')go('case-'+v)
- if(action==='workspace'){query=filter='';expanded=true;go('workspace')}
+ if(action==='workspace'){scope=-1;query=filter='';expanded=true;go('workspace')}
  if(action==='close')modal.close()
- if(action==='reset'){query=filter='';$('filter').value=$('search').value='';rows()}
+ if(action==='reset'){scope=-1;document.querySelector('.overview').outerHTML=desk.counts(cases,icon,scope);query=filter='';$('filter').value=$('search').value='';rows()}
  if(action==='expand'){expanded=!expanded;rows()}
  if(action==='upload')pop('Import incident bundle','<p>Choose a de-identified JSON file up to 2 MB. Analysis stays in this tab. Download an example to see the expected fields.</p><div class="tools">'+btn('Choose JSON','choose','upload','primary')+btn('Download example','example','down')+'</div><p>'+link('View input format','docs')+'</p>')
  if(action==='example')save(bundles[0],'relay-example.json')
@@ -150,8 +161,8 @@ function scorecard(){
  <p>265 real explanations and 180 synthetic fragments. We compared 192 linear models using 37 newer reports and 36 synthetic messages. The 50 most recent reports were also used to evaluate the earlier version.</p>
  <details><summary>Domain coverage and test results</summary><div class="bench"><b>Domain</b><b>Train</b><b>Validation</b><b>Correct / test</b>${books.map((b,i)=>'<span>'+b.name+'</span><span>'+r.counts[0][i]+'</span><span>'+r.counts[1][i]+'</span><span>'+(r.counts[2][i]?r.test.matrix[i][i]+' / '+r.counts[2][i]:'No cases')+'</span>').join('')}</div></details>
  <h4>Anomaly detection · AWS CloudWatch</h4><div class="scorepair"><div><strong>${t.hits} / ${t.windows}</strong>Windows detected<small>Baseline ${base.hits} / ${base.windows}</small></div><div><strong>${t.falseAlarms}</strong>Extra alerts<small>Baseline ${base.falseAlarms}</small></div></div>
- <p>Extra Trees uses features from 96 prior readings. We held out four complete time series. Event F1 was ${t.f1.toFixed(3)} against ${base.f1.toFixed(3)} for the rolling z-score. Inspect missed windows in the replay.</p>
- <p class="tiny">The separate synthetic test scored ${metrics.test.correct}/54. No organizer bundles were available. Results on unseen hackathon incidents remain unknown.</p>
+ <p>The hybrid uses Extra Trees and a rolling deviation score. We held out four complete time series. Event F1 was ${t.f1.toFixed(3)} against ${base.f1.toFixed(3)} for the rolling z-score. Inspect missed windows in the replay.</p>
+ ${desk.results()}<p class="tiny">The separate synthetic test scored ${metrics.test.correct}/54. No organizer bundles were available. Results on unseen hackathon incidents remain unknown.</p>
  <div class="tools">${btn('Open AWS replay','lab','pulse','primary')}${btn('Download metrics','metrics','down')}</div>`
 }
 function sensitivity(p,interactive=true){

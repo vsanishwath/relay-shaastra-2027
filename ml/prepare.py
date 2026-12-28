@@ -71,3 +71,19 @@ for i,name in enumerate(sorted(k for k in w if k.startswith('realAWSCloudwatch/'
  series.append(dict(id=name.split('/')[-1][:-4],split=split,windows=intervals,values=values,times=[t.isoformat() for t in times]))
 save(tmp/'series.json',series)
 print(len(series),sum(len(s['values']) for s in series))
+# These other benchmark families are used for evaluation only.
+external=[]
+for name in sorted(w):
+ group=name.split('/')[0]
+ if group not in ['realTraffic','realAdExchange','realKnownCause','realTweets']:continue
+ data=list(csv.DictReader(io.StringIO(z.read(root+'data/'+name).decode())))
+ data.sort(key=lambda row:datetime.fromisoformat(row['timestamp']))
+ times=[datetime.fromisoformat(r['timestamp']) for r in data]
+ assert all(a<=b for a,b in zip(times,times[1:]))
+ intervals=[]
+ for left,right in w[name]:
+  a,b=datetime.fromisoformat(left),datetime.fromisoformat(right)
+  matches=[j for j,t in enumerate(times) if a<=t<=b]
+  intervals.append([min(matches),max(matches)])
+ external.append(dict(group=group,id=name.split('/')[-1][:-4],values=[float(r['value']) for r in data],windows=intervals))
+save(tmp/'external.json',external)

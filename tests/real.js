@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),{investigate,simulate}=require('../src/engine')
 const data=require('../ml/replay'),report=require('../ml/detector-report'),model=require('../ml/detector')
-const {scan,probe}=require('../src/telemetry'),monitor=require('../src/monitor')
+const {scan,probe,predict,features}=require('../src/telemetry'),monitor=require('../src/monitor')
 const ann=require('../ml/annotations'),history=require('../ml/history'),stats=require('../ml/scorecard')
 const n=split=>ann.filter(a=>a.split===split)
 assert.deepEqual([n('train').length,n('validation').length,n('test').length],[265,37,50])
@@ -11,6 +11,9 @@ assert.equal(data.length,4)
 let hits=0,falseAlarms=0
 for(const s of data){
  const signal=scan(s.values,model)
+ const x=features(s.values,200)
+ const forest=predict(x,{...model,policy:null})
+ assert.equal(signal.scores[200],model.policy.weight*forest+(1-model.policy.weight)*x[14]/(x[14]+model.policy.k))
  const expected=report.test.bySeries.find(r=>r.id===s.id)
  assert.deepEqual(signal.alerts,expected.alerts)
  const matched=new Set(),detect=monitor(),stream=[]
@@ -29,6 +32,19 @@ for(const s of data){
  }
 }
 assert.equal(hits,report.test.hits);assert.equal(falseAlarms,report.test.falseAlarms)
+assert.equal(model.threshold,report.calibration.best.threshold)
+let series=0,points=0
+for(const group of Object.values(report.external)){
+ series+=group.hybrid.bySeries.length
+ points+=group.hybrid.points
+ for(const {bySeries,hits,windows,falseAlarms,f1} of Object.values(group)){
+  assert.equal(hits,bySeries.reduce((n,r)=>n+r.hits,0))
+  assert.equal(windows,bySeries.reduce((n,r)=>n+r.windows,0))
+  assert.equal(hits+falseAlarms,bySeries.reduce((n,r)=>n+r.alerts.length,0))
+  assert.equal(f1,2*hits/(windows+hits+falseAlarms))
+ }
+}
+assert.deepEqual([series,points],[30,253466])
 const b=require('../examples/INC-1048.json'),original=JSON.stringify(b),p=investigate(b)
 assert.equal(p.stability.retained,3)
 assert.equal(simulate(b,['change']).recommendation.target,null)

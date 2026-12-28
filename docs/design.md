@@ -41,7 +41,7 @@ Search only training records within the proposed domain. Rank by normalized over
 
 ### Streaming detector
 
-The Extra Trees detector consumes 21 features from 12, 48 and 96 prior measurements plus the current point. Its fixed threshold is 0.666825 with a 72-reading cooldown. Ten AWS series trained the model, three guided model selection and four were reserved for testing. An alarm supplies one observation and cannot independently justify a root cause.
+The Extra Trees detector consumes 21 features from 12, 48 and 96 prior measurements plus the current point. Average its score with z/(z+2) for absolute 96-point deviation z. Use a 0.669926 threshold and 72-reading cooldown. Ten AWS series trained the model, three guided model selection and four were reserved for testing. An alarm supplies one observation and cannot independently justify a root cause.
 
 ### Threshold sensitivity
 
@@ -49,7 +49,7 @@ The browser recomputes a score after replacing one reading with the median of it
 
 ### Evaluation limits
 
-Six reference windows produced three matches and five extra alarms. The rolling z-score baseline had five matches and 20 extra alarms. Continue to use independent SLA checks. The validation report documents data licenses, the test split and scoring rules.
+Six reference windows produced four matches and five extra alarms. The rolling z-score baseline had five matches and 20 extra alarms. Continue to use independent SLA checks. The validation report documents data licenses, the test split and scoring rules.
 
 ## Remediation and approval controls
 

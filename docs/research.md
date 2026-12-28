@@ -55,7 +55,7 @@ The table is an investigation plan. The current classifier ranks domains and the
 
 ## Model evidence and test plan
 
-The original router classified 50/54 synthetic messages correctly. On real retrospective text, the retrained model classified 29/50 versus 26/50 for Round 1 and 21/50 for the synthetic baseline. Macro F1 improved to 0.454. The detector found three of six anomaly windows. See [usage and metrics](usage.md) and [limitations](validation.md). All 11 synthetic regression scenarios exercise designed behavior. Their results cannot estimate accuracy on hidden bundles.
+The original router classified 50/54 synthetic messages correctly. On real retrospective text, the retrained model classified 29/50 versus 26/50 for Round 1 and 21/50 for the synthetic baseline. Macro F1 improved to 0.454. The detector found four of six anomaly windows. See [usage and metrics](usage.md) and [limitations](validation.md). All 11 synthetic regression scenarios exercise designed behavior. Their results cannot estimate accuracy on hidden bundles.
 
 For a blind evaluation, split by incident family, service and time before tuning. Hold out entire organizations or generators where possible. Compare against a latest-error baseline and an earliest-error baseline on the same incidents. Separately report incident precision and recall, macro F1 by domain, first-component accuracy, unsupported claim rate, severity agreement and median and p95 elapsed time. Report how many cases received a diagnosis and accuracy among those cases together. Record unsafe actions, leaked secrets, unresolved citations and approval bypasses as separate counts. Never hide abstentions inside accuracy.
 

@@ -2,7 +2,7 @@
 
 ## Inference
 
-Relay-Router 3.0 is a one-vs-rest linear support vector classifier. It uses word features, square-root IDF, unit-length coefficient vectors, no intercept, C = 1, real sample weight 0.5 and score scale 32. For AWS telemetry the model is Extra Trees with 96 trees, depth at most 10, minimum leaf 8, balanced weighting, threshold 0.6668254157548839 and a 72-reading cooldown. Both use seed 2701. The browser and CLI execute ordinary JavaScript on CPU. The application uses no prompts, remote inference, API keys, LLM tokens, GPU or external calls. Suggestions are authored playbooks plus evidence checks.
+Relay-Router 3.0 is a one-vs-rest linear support vector classifier. It uses word features, square-root IDF, unit-length coefficient vectors, no intercept, C = 1, real sample weight 0.5 and score scale 32. For AWS telemetry the model is Extra Trees with 96 trees, depth at most 10, minimum leaf 8, balanced weighting, an equal blend with absolute 96-point deviation z/(z+2), validation F2 threshold 0.6699258818426028 and a 72-reading cooldown. Both use seed 2701. The browser and CLI execute ordinary JavaScript on CPU. The application uses no prompts, remote inference, API keys, LLM tokens, GPU or external calls. Suggestions are authored playbooks plus evidence checks.
 
 ## Measurement
 

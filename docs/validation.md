@@ -47,18 +47,30 @@ Alexander Lavin and Subutai Ahmad describe the [Numenta Anomaly Benchmark](https
 
 We reserved sorted file indices 0, 5, 10 and 15 for test and 2, 7 and 12 for validation, counting from zero. Two series have repeated source timestamps. We retained their native order. Each feature uses the current measurement and at most 96 preceding readings. For each of three lookback lengths the model considers normalized distance from the mean, jump size, short and medium averages, distance outside the previous range and two measures of local variation. No centered windows or future observations enter the features.
 
-We trained Extra Trees, random forest and gradient boosting with seed 2701. Validation event F1 across 21 configurations selected 96 Extra Trees with maximum depth ten, minimum leaf size eight and balanced class weights. The threshold of 0.6668254157548839 maximized validation event F1 among upper-tail quantiles. We tuned the absolute 96-reading rolling z-score baseline with the same procedure. The fixed threshold applies to the default replay and streaming monitor. Lowering the slider is for exploration only.
+We trained Extra Trees, random forest and gradient boosting with seed 2701. Validation event F1 across 21 configurations selected 96 Extra Trees with maximum depth ten, minimum leaf size eight and balanced class weights. The original threshold of 0.6668254157548839 maximized validation event F1 among upper-tail quantiles. We tuned the absolute 96-reading rolling z-score baseline with the same procedure. The new hybrid threshold applies to the default replay and streaming monitor. Lowering the slider is for exploration only.
 
 A 72-reading cooldown follows each emitted alarm. The first alarm in a labeled window counts as a match. Extra alarms, including duplicates, count against precision. A missed window counts against recall. This custom event F1 is separate from the official NAB scoring system. It makes no claim about time to detection. A reference window is wider than a point anomaly.
 
 | Detector | Matches | Extra alerts | Precision | Recall | Event F1 |
 |---|---:|---:|---:|---:|---:|
 | Rolling z-score | 5/6 | 20 | 20.0% | 83.3% | 0.323 |
+| Hybrid | 4/6 | 5 | 44.4% | 66.7% | 0.533 |
 | Extra Trees | 3/6 | 5 | 37.5% | 50.0% | 0.429 |
 
-The trained model trades two detections for fifteen fewer unmatched alerts. Missing half the windows would be unsafe as a sole production monitor. Continue existing SLA and explicit metric checks. Examine the first EC2 CPU series in the replay to see two misses. All outcomes are in ml/detector-report.json.
+The original detector missed both EC2 CPU 24ae8d windows and one RDS CPU cc0c53 window because the peak scores stayed below its threshold. To reward recall, ml/calibrate.js searched 3,000 blends and thresholds on the validation split using event F2, breaking ties by F1 then higher threshold. The selected policy averages the tree score and z/(z+2) for absolute rolling deviation z over 96 prior readings. It triggers at 0.6699258818426028 and matched 5/7 validation windows with 12 extra alerts. The EC2 series now has one match. The other two misses peaked below threshold. The AWS test results were already known during development. Treat this comparison as retrospective.
 
-The Round 1 and Round 2 detectors both find three windows and raise five extra alerts on this test. A larger search did not improve the event result. The selected model matched four of seven validation windows. We did not optimize thresholds on replay cases.
+### Transfer beyond AWS
+
+After fixing the policy we evaluated 30 additional real [NAB series](https://github.com/numenta/NAB/tree/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data) in timestamp order, totaling 253,466 readings. None participated in training or threshold selection. Each cell gives matches / windows and extra alerts. All three methods use the same cooldown in readings, so elapsed time varies by series.
+
+| Family | Original | Hybrid | Rolling |
+|---|---|---|---|
+| Known cause | 14/19 +264 | 12/19 +66 | 8/19 +32 |
+| Traffic | 11/14 +31 | 11/14 +23 | 9/14 +18 |
+| Ad exchange | 3/14 +7 | 8/14 +14 | 7/14 +14 |
+| Tweets | 30/33 +309 | 32/33 +514 | 33/33 +474 |
+
+The hybrid matched 63/80 versus 58/80, with 617 versus 611 extra alerts. Its pooled precision was just 9.3%. Social activity dominated the false alerts. Keep existing SLA checks and require corroboration. A new deployment needs independent validation on its own workload. See [per-series results](../ml/detector-report.json).
 
 ## Experiment C. End-to-end synthetic probes
 
