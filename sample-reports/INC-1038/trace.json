@@ -1,0 +1,84 @@
+[
+  {
+    "stage": "Observe",
+    "action": "Read signal and dependency graph",
+    "refs": [
+      "S1",
+      "G1"
+    ],
+    "tool": true
+  },
+  {
+    "stage": "Detect",
+    "action": "Read alert, metric, run, log",
+    "refs": [
+      "E1",
+      "E2"
+    ],
+    "tool": true
+  },
+  {
+    "stage": "Investigate",
+    "action": "Open candidates · Pipeline scheduling, Schema drift, SQL transformation",
+    "refs": [
+      "S1"
+    ],
+    "tool": false
+  },
+  {
+    "stage": "Investigate",
+    "action": "Read change, config",
+    "refs": [],
+    "tool": true
+  },
+  {
+    "stage": "Investigate",
+    "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+    "refs": [],
+    "tool": false
+  },
+  {
+    "stage": "Investigate",
+    "action": "Read history, code, data, schema",
+    "refs": [],
+    "tool": true
+  },
+  {
+    "stage": "Diagnose",
+    "action": "Pipeline scheduling · Unsupported / Schema drift · Unsupported / SQL transformation · Unsupported",
+    "refs": [],
+    "tool": false
+  },
+  {
+    "stage": "Investigate",
+    "action": "Compare with training history · 0 contextual matches. No votes added.",
+    "refs": [],
+    "tool": true
+  },
+  {
+    "stage": "Recommend",
+    "action": "Proposed · not applied",
+    "refs": [
+      "E1",
+      "E2"
+    ],
+    "tool": false
+  },
+  {
+    "stage": "Validate",
+    "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Hold for evidence",
+    "refs": [
+      "S1",
+      "G1",
+      "E1",
+      "E2"
+    ],
+    "tool": false
+  },
+  {
+    "stage": "Review",
+    "action": "Awaiting engineer decision. No execution capability.",
+    "refs": [],
+    "tool": false
+  }
+]

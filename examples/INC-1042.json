@@ -1,0 +1,102 @@
+{
+  "id": "INC-1042",
+  "title": "Invoice reader blocked",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Finance view",
+    "message": "Invoice reader blocked",
+    "delay": 41,
+    "sla": 60,
+    "impact": "high"
+  },
+  "edges": [
+    [
+      "Reader identity",
+      "Ledger import"
+    ],
+    [
+      "Ledger import",
+      "Finance view"
+    ],
+    [
+      "Ledger import",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Reader identity",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Reader identity",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Reader identity",
+      "state": "change",
+      "message": "IAM reader role removed from the workload identity.",
+      "repo": "data-platform",
+      "path": "iam/reader.tf",
+      "before": "reader = true",
+      "after": "reader = false"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Reader identity",
+      "state": "error",
+      "message": "Permission denied. Service account lacks read access."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "config",
+      "component": "Reader identity",
+      "state": "error",
+      "message": "Effective IAM policy has no reader grant for this principal."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Ledger import",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Ledger import",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Finance view",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Finance view",
+      "state": "error",
+      "message": "Invoice reader blocked"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

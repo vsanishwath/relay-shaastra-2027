@@ -1,0 +1,102 @@
+{
+  "id": "INC-1044",
+  "title": "Utilization report unavailable",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Planning BI",
+    "message": "Utilization report unavailable",
+    "delay": 21,
+    "sla": 30,
+    "impact": "standard"
+  },
+  "edges": [
+    [
+      "Usage model",
+      "Capacity mart"
+    ],
+    [
+      "Capacity mart",
+      "Planning BI"
+    ],
+    [
+      "Capacity mart",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Usage model",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Usage model",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Usage model",
+      "state": "change",
+      "message": "SQL ratio expression now divides without a zero guard.",
+      "repo": "data-platform",
+      "path": "models/usage.sql",
+      "before": "used / NULLIF(total, 0)",
+      "after": "used / total"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Usage model",
+      "state": "error",
+      "message": "Query aborted during SELECT due to division by zero."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "code",
+      "component": "Usage model",
+      "state": "error",
+      "message": "SQL projection divides by total. A zero denominator is present in the failing fixture."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Capacity mart",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Capacity mart",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Planning BI",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Planning BI",
+      "state": "error",
+      "message": "Utilization report unavailable"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

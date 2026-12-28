@@ -1,0 +1,191 @@
+{
+  "seed": 2701,
+  "fragments": 180,
+  "samples": 1080,
+  "validation": [
+    {
+      "kind": "Margin",
+      "chars": true,
+      "count": 36,
+      "correct": 36,
+      "macroF1": 1,
+      "loss": 0.04373197028277948,
+      "scale": 40
+    },
+    {
+      "kind": "Softmax",
+      "chars": true,
+      "count": 36,
+      "correct": 36,
+      "macroF1": 1,
+      "loss": 0.046680152213504224,
+      "scale": 40
+    },
+    {
+      "kind": "Softmax",
+      "chars": false,
+      "count": 36,
+      "correct": 36,
+      "macroF1": 1,
+      "loss": 0.054733132513368934,
+      "scale": 40
+    },
+    {
+      "kind": "Margin",
+      "chars": false,
+      "count": 36,
+      "correct": 35,
+      "macroF1": 0.9717813051146386,
+      "loss": 0.07068114919215568,
+      "scale": 40
+    },
+    {
+      "kind": "Centroid",
+      "chars": false,
+      "count": 36,
+      "correct": 35,
+      "macroF1": 0.9717813051146386,
+      "loss": 0.07977022050049887,
+      "scale": 40
+    },
+    {
+      "kind": "Centroid",
+      "chars": true,
+      "count": 36,
+      "correct": 35,
+      "macroF1": 0.9717813051146386,
+      "loss": 0.0858713676632417,
+      "scale": 40
+    }
+  ],
+  "test": {
+    "count": 54,
+    "correct": 50,
+    "accuracy": 0.9259259259259259,
+    "macroF1": 0.9266289266289266,
+    "loss": 0.16583158338450593,
+    "matrix": [
+      [
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5
+      ]
+    ],
+    "misses": [
+      {
+        "text": "No runs since the new cron expression went live",
+        "actual": 0,
+        "pred": 2
+      },
+      {
+        "text": "Customer ID changed from numeric to text",
+        "actual": 1,
+        "pred": 5
+      },
+      {
+        "text": "The project cannot reserve BigQuery slots",
+        "actual": 3,
+        "pred": 2
+      },
+      {
+        "text": "An index exceeded the length of the list",
+        "actual": 8,
+        "pred": 6
+      }
+    ]
+  }
+}

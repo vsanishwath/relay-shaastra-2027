@@ -1,0 +1,565 @@
+{
+  "version": 2,
+  "id": "INC-1044",
+  "title": "Utilization report unavailable",
+  "signal": {
+    "ref": "S1",
+    "component": "Planning BI",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Utilization report unavailable",
+    "impact": "standard",
+    "delay": 21,
+    "sla": 30,
+    "breach": false
+  },
+  "detected": "Incident",
+  "severity": "SEV 3",
+  "severityWhy": "standard business impact · within SLA · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "SQL transformation",
+  "firstAffected": {
+    "node": "Usage model",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Usage model",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "SQL ratio expression now divides without a zero guard.",
+        "ref": "E3"
+      },
+      {
+        "text": "Query aborted during SELECT due to division by zero.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "SQL transformation",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "code",
+          "run"
+        ]
+      },
+      {
+        "name": "Data quality",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "data",
+          "schema"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "Application defect",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "log"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Usage model",
+        "Capacity mart"
+      ],
+      [
+        "Capacity mart",
+        "Planning BI"
+      ],
+      [
+        "Capacity mart",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Capacity mart",
+      "Usage model"
+    ],
+    "chain": [
+      {
+        "node": "Usage model",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Capacity mart",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Planning BI",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Capacity mart",
+      "Planning BI",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/models/usage.sql",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Correct the failing query expression in isolation, preserving its intended output types and grain.",
+    "risk": "A query edit can change totals or hide rejected rows.",
+    "validation": "Dry-run the query, then compare counts and aggregates with a known-good snapshot.",
+    "rollback": "Restore the last verified query revision and materialization.",
+    "changeObserved": {
+      "before": "used / NULLIF(total, 0)",
+      "after": "used / total",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Usage model",
+      "downstream": [
+        {
+          "node": "Capacity mart",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Planning BI",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Planning BI",
+      "business": "standard",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/models/usage.sql",
+      "observed": "used / total",
+      "candidate": "used / NULLIF(total, 0)",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Dry-run the query, then compare counts and aggregates with a known-good snapshot.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 30 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "code"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [],
+      "canApprove": true
+    },
+    "disposition": "Ready for human review"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Usage model",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Usage model",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Usage model",
+      "state": "change",
+      "message": "SQL ratio expression now divides without a zero guard.",
+      "repo": "data-platform",
+      "path": "models/usage.sql",
+      "before": "used / NULLIF(total, 0)",
+      "after": "used / total"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Usage model",
+      "state": "error",
+      "message": "Query aborted during SELECT due to division by zero."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "code",
+      "component": "Usage model",
+      "state": "error",
+      "message": "SQL projection divides by total. A zero denominator is present in the failing fixture."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Capacity mart",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Capacity mart",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Planning BI",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Planning BI",
+      "state": "error",
+      "message": "Utilization report unavailable"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · SQL transformation, Infrastructure, Application defect",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, code",
+      "refs": [
+        "E3",
+        "E5"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, config, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Data quality",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "SQL transformation · Supported / Data quality · Unsupported / Infrastructure · Unsupported / Application defect · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 1 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · SQL transformation · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · SQL transformation · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude code · SQL transformation · Moderate confidence · 4 reads",
+      "refs": [
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 13.92,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [
+    {
+      "provider": "google_cloud",
+      "key": "riSP7URjvJ5yrdAV16Mo",
+      "date": "2022-09-27",
+      "domain": "SQL transformation",
+      "shared": [
+        "query",
+        "projection"
+      ],
+      "score": 0.1259881576697424
+    }
+  ],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "code"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "SQL transformation",
+        "component": "Usage model",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "SQL transformation",
+        "component": "Usage model",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "code"
+        ],
+        "domain": "SQL transformation",
+        "component": "Usage model",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "SQL transformation",
+    "alternative": "Infrastructure",
+    "margin": 5.872397982371949,
+    "terms": [
+      {
+        "word": "query",
+        "delta": 2.8940421474797535
+      },
+      {
+        "word": "division",
+        "delta": 1.500380019707528
+      },
+      {
+        "word": "zero",
+        "delta": 1.500380019707528
+      },
+      {
+        "word": "select",
+        "delta": 1.047372290405954
+      }
+    ]
+  }
+}

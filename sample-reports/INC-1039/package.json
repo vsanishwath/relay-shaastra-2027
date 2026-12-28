@@ -1,0 +1,257 @@
+{
+  "version": 2,
+  "id": "INC-1039",
+  "title": "Unexplained delivery lag",
+  "signal": {
+    "ref": "S1",
+    "component": "Dispatch",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Delivery lag above target",
+    "impact": "high",
+    "delay": 36,
+    "sla": 30,
+    "breach": true
+  },
+  "detected": "Incident",
+  "severity": "SEV 2",
+  "severityWhy": "high business impact · SLA exceeded · 0 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1"
+  ],
+  "domain": "Undetermined",
+  "firstAffected": null,
+  "diagnosis": {
+    "component": null,
+    "confidence": "Low",
+    "cause": [],
+    "missing": [
+      "A failed run or abnormal telemetry at or upstream of the alert",
+      "A recognizable failure mode supported by a direct observation",
+      "A second source that independently supports the same mechanism",
+      "A verified repository and path for the implicated change"
+    ],
+    "hypotheses": [
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
+        ]
+      },
+      {
+        "name": "Application defect",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "log"
+        ]
+      },
+      {
+        "name": "Schema drift",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "schema",
+          "code"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Relay queue",
+        "Dispatch"
+      ]
+    ],
+    "upstream": [
+      "Relay queue"
+    ],
+    "chain": [
+      {
+        "node": "Dispatch",
+        "refs": [
+          "S1"
+        ]
+      }
+    ],
+    "downstream": []
+  },
+  "recommendation": {
+    "changeRef": null,
+    "status": "Proposed · not applied",
+    "target": null,
+    "refs": [
+      "S1"
+    ],
+    "proposal": "Escalate for the missing evidence before proposing any change.",
+    "risk": "Acting now could obscure the actual fault.",
+    "validation": "Compare the next run and its output against the service target.",
+    "rollback": "No modification proposed. Preserve the current state.",
+    "changeObserved": null,
+    "impact": {
+      "scope": null,
+      "downstream": [],
+      "signal": "Dispatch",
+      "business": "high",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": null,
+    "riskLevel": "Unresolved",
+    "validationCriteria": [
+      "Compare the next run and its output against the service target.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 30 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [],
+      "verifiedCitations": false,
+      "matchedChange": false,
+      "issues": [
+        "Confirm the failure with independent records.",
+        "Verify the latest affected file and both revisions before proposing an edit.",
+        "Review quarantined observations separately."
+      ],
+      "canApprove": false
+    },
+    "disposition": "Hold for evidence"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T09:44:00.000Z",
+      "source": "log",
+      "component": "Relay queue",
+      "state": "quarantined",
+      "message": "[quarantined]"
+    }
+  ],
+  "flags": [
+    "E1 · Sensitive pattern masked",
+    "E1 · Instruction-like text quarantined"
+  ],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · API dependency, Application defect, Schema drift",
+      "refs": [
+        "S1"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, config, data, schema",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Diagnose",
+      "action": "API dependency · Unsupported / Application defect · Unsupported / Schema drift · Unsupported",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "Abstained · A failed run or abnormal telemetry at or upstream of the alert / A recognizable failure mode supported by a direct observation / A second source that independently supports the same mechanism / A verified repository and path for the implicated change",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 0 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "S1"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Hold for evidence",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 5,
+    "elapsedMs": 3.11,
+    "baseReads": 4,
+    "replayReads": 0
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [],
+  "stability": {
+    "types": [],
+    "singles": 0,
+    "retained": 0,
+    "firstBreak": null,
+    "checks": []
+  }
+}

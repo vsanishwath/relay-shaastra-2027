@@ -1,0 +1,555 @@
+{
+  "version": 2,
+  "id": "INC-1045",
+  "title": "Daily inventory missing",
+  "signal": {
+    "ref": "S1",
+    "component": "Inventory",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Daily inventory missing",
+    "impact": "high",
+    "delay": 54,
+    "sla": 60,
+    "breach": false
+  },
+  "detected": "Incident",
+  "severity": "SEV 2",
+  "severityWhy": "high business impact · within SLA · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "Pipeline scheduling",
+  "firstAffected": {
+    "node": "Task scheduler",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Task scheduler",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "Scheduler paused during backfill window.",
+        "ref": "E3"
+      },
+      {
+        "text": "DAG stalled. Scheduler missed two task triggers.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "Pipeline scheduling",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "run",
+          "config"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "Data quality",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "data",
+          "schema"
+        ]
+      },
+      {
+        "name": "Access & connectivity",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "log"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Task scheduler",
+        "Stock ingest"
+      ],
+      [
+        "Stock ingest",
+        "Inventory"
+      ],
+      [
+        "Stock ingest",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Stock ingest",
+      "Task scheduler"
+    ],
+    "chain": [
+      {
+        "node": "Task scheduler",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Stock ingest",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Inventory",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Stock ingest",
+      "Inventory",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/dags/stock.py",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Check the blocked task and restore the last verified scheduling or dependency setting if it changed. Checkpoint before any replay.",
+    "risk": "A duplicate run could double-load a partition.",
+    "validation": "Check one scheduled interval, its watermark and unique output count.",
+    "rollback": "Restore the former schedule and retain the last safe checkpoint.",
+    "changeObserved": {
+      "before": "paused = False",
+      "after": "paused = True",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Task scheduler",
+      "downstream": [
+        {
+          "node": "Stock ingest",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Inventory",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Inventory",
+      "business": "high",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/dags/stock.py",
+      "observed": "paused = True",
+      "candidate": "paused = False",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Check one scheduled interval, its watermark and unique output count.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 60 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "run"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [],
+      "canApprove": true
+    },
+    "disposition": "Ready for human review"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Task scheduler",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Task scheduler",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Task scheduler",
+      "state": "change",
+      "message": "Scheduler paused during backfill window.",
+      "repo": "data-platform",
+      "path": "dags/stock.py",
+      "before": "paused = False",
+      "after": "paused = True"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Task scheduler",
+      "state": "error",
+      "message": "DAG stalled. Scheduler missed two task triggers."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "run",
+      "component": "Task scheduler",
+      "state": "error",
+      "message": "Last scheduled run skipped. Executor queue empty."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Stock ingest",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Stock ingest",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Inventory",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Inventory",
+      "state": "error",
+      "message": "Daily inventory missing"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · Pipeline scheduling, Infrastructure, Access & connectivity",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, config",
+      "refs": [
+        "E3"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Data quality",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Data quality · Unsupported / Access & connectivity · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 0 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · Pipeline scheduling · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · Pipeline scheduling · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude run · Pipeline scheduling · Moderate confidence · 4 reads",
+      "refs": [
+        "E2",
+        "E5",
+        "E6"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 12.42,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "run"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "Pipeline scheduling",
+        "component": "Task scheduler",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "Pipeline scheduling",
+        "component": "Task scheduler",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "run"
+        ],
+        "domain": "Pipeline scheduling",
+        "component": "Task scheduler",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "Pipeline scheduling",
+    "alternative": "Infrastructure",
+    "margin": 5.892540522495521,
+    "terms": [
+      {
+        "word": "task",
+        "delta": 2.041516891408888
+      },
+      {
+        "word": "stalled",
+        "delta": 1.4910998969153386
+      },
+      {
+        "word": "missed",
+        "delta": 1.1382012709490226
+      },
+      {
+        "word": "dag",
+        "delta": 0.836673061036129
+      }
+    ]
+  }
+}

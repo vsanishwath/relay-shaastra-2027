@@ -1,0 +1,14 @@
+{
+  "name": "relay-incident-review",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node check.js",
+    "build": "node build.js",
+    "train": "python ml/reproduce.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

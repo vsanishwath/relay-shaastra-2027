@@ -1,0 +1,29 @@
+{
+  "id": "INC-1038",
+  "title": "Transient freshness warning",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Sales feed",
+    "message": "Freshness warning",
+    "delay": 4,
+    "sla": 30,
+    "impact": "standard"
+  },
+  "edges": [],
+  "events": [
+    {
+      "time": "2026-12-21T09:40:00.000Z",
+      "component": "Sales feed",
+      "state": "ok",
+      "source": "metric",
+      "message": "Watermark current within the last interval."
+    },
+    {
+      "time": "2026-12-21T09:41:00.000Z",
+      "component": "Sales feed",
+      "state": "ok",
+      "source": "run",
+      "message": "Batch completed and row counts reconciled."
+    }
+  ]
+}

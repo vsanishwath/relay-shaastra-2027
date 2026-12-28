@@ -1,0 +1,588 @@
+{
+  "version": 2,
+  "id": "INC-1046",
+  "title": "Warehouse load stopped",
+  "signal": {
+    "ref": "S1",
+    "component": "Order history",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Warehouse load stopped",
+    "impact": "critical",
+    "delay": 67,
+    "sla": 30,
+    "breach": true
+  },
+  "detected": "Incident",
+  "severity": "SEV 1",
+  "severityWhy": "critical business impact · SLA exceeded · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "Infrastructure",
+  "firstAffected": {
+    "node": "Load worker",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Load worker",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "Container memory limit reduced to 512 MiB.",
+        "ref": "E3"
+      },
+      {
+        "text": "Container OOMKilled at the memory limit.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "Infrastructure",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "Pipeline scheduling",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "run",
+          "config"
+        ]
+      },
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
+        ]
+      },
+      {
+        "name": "Application defect",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "log"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Load worker",
+        "Order staging"
+      ],
+      [
+        "Order staging",
+        "Order history"
+      ],
+      [
+        "Order staging",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Order staging",
+      "Load worker"
+    ],
+    "chain": [
+      {
+        "node": "Load worker",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Order staging",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Order history",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Order staging",
+      "Order history",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/deploy/worker.yaml",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Review the resource change against peak usage and restore the smallest known-good capacity or setting.",
+    "risk": "Extra capacity adds cost. Replacing workers may interrupt queued tasks.",
+    "validation": "Compare saturation, eviction rate and task completion on one isolated worker.",
+    "rollback": "Return to the saved manifest if the trial regresses.",
+    "changeObserved": {
+      "before": "memory: 2Gi",
+      "after": "memory: 512Mi",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Load worker",
+      "downstream": [
+        {
+          "node": "Order staging",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Order history",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Order history",
+      "business": "critical",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/deploy/worker.yaml",
+      "observed": "memory: 512Mi",
+      "candidate": "memory: 2Gi",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Compare saturation, eviction rate and task completion on one isolated worker.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 30 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "metric"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [],
+      "canApprove": true
+    },
+    "disposition": "Ready for human review"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Load worker",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Load worker",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Load worker",
+      "state": "change",
+      "message": "Container memory limit reduced to 512 MiB.",
+      "repo": "data-platform",
+      "path": "deploy/worker.yaml",
+      "before": "memory: 2Gi",
+      "after": "memory: 512Mi"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Load worker",
+      "state": "error",
+      "message": "Container OOMKilled at the memory limit."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "metric",
+      "component": "Load worker",
+      "state": "error",
+      "message": "Heap memory reached 511 MiB before pod eviction."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Order staging",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Order staging",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Order history",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Order history",
+      "state": "error",
+      "message": "Warehouse load stopped"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · Infrastructure, API dependency, Application defect",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, config",
+      "refs": [
+        "E3"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Pipeline scheduling",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "Infrastructure · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported / Application defect · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 3 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · Infrastructure · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · Infrastructure · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude metric · Infrastructure · Moderate confidence · 4 reads",
+      "refs": [
+        "E5",
+        "E8"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 14.03,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [
+    {
+      "provider": "atlassian",
+      "key": "483cm27lldl5",
+      "date": "2021-02-10",
+      "domain": "Infrastructure",
+      "shared": [
+        "limit",
+        "load"
+      ],
+      "score": 0.11785113019775793
+    },
+    {
+      "provider": "google_cloud",
+      "key": "w7D5XGtVfMGcdcg4Zzud",
+      "date": "2022-11-09",
+      "domain": "Infrastructure",
+      "shared": [
+        "reduced",
+        "load"
+      ],
+      "score": 0.11785113019775793
+    },
+    {
+      "provider": "atlassian",
+      "key": "0q4qyjyllz8d",
+      "date": "2015-05-19",
+      "domain": "Infrastructure",
+      "shared": [
+        "load",
+        "stopped"
+      ],
+      "score": 0.11322770341445956
+    }
+  ],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "metric"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "Infrastructure",
+        "component": "Load worker",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "Infrastructure",
+        "component": "Load worker",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "metric"
+        ],
+        "domain": "Infrastructure",
+        "component": "Load worker",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "Infrastructure",
+    "alternative": "API dependency",
+    "margin": 5.903802122489116,
+    "terms": [
+      {
+        "word": "memory",
+        "delta": 2.541043210326186
+      },
+      {
+        "word": "oomkilled",
+        "delta": 1.773046799719965
+      },
+      {
+        "word": "container",
+        "delta": 1.0689971188510652
+      },
+      {
+        "word": "limit",
+        "delta": 0.5207149935919003
+      }
+    ]
+  }
+}

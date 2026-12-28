@@ -1,0 +1,386 @@
+{
+  "groups": {
+    "paired": {
+      "correct": 8,
+      "total": 9,
+      "abstentions": 1
+    },
+    "single": {
+      "correct": 9,
+      "total": 9,
+      "abstentions": 9
+    },
+    "recovery": {
+      "correct": 9,
+      "total": 9,
+      "abstentions": 9
+    },
+    "healthy": {
+      "correct": 9,
+      "total": 9,
+      "abstentions": 0
+    }
+  },
+  "cases": [
+    {
+      "mode": "paired",
+      "expected": "Pipeline scheduling",
+      "actual": "Pipeline scheduling",
+      "component": "worker-0",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "Schema drift",
+      "actual": "Schema drift",
+      "component": "worker-1",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "SQL transformation",
+      "actual": "SQL transformation",
+      "component": "worker-2",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "GCP service",
+      "actual": "GCP service",
+      "component": "worker-3",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "Access & connectivity",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": false,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "Infrastructure",
+      "actual": "Infrastructure",
+      "component": "worker-5",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "API dependency",
+      "actual": "API dependency",
+      "component": "worker-6",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "Data quality",
+      "actual": "Data quality",
+      "component": "worker-7",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "paired",
+      "expected": "Application defect",
+      "actual": "Application defect",
+      "component": "worker-8",
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "single",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "recovery",
+      "expected": "Undetermined",
+      "actual": "Undetermined",
+      "component": null,
+      "correct": true,
+      "confidence": "Low",
+      "approved": false,
+      "applied": false
+    },
+    {
+      "mode": "healthy",
+      "expected": "False alarm",
+      "actual": "False alarm",
+      "component": null,
+      "correct": true,
+      "confidence": "Moderate",
+      "approved": false,
+      "applied": false
+    }
+  ]
+}

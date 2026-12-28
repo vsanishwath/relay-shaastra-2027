@@ -1,0 +1,260 @@
+{
+  "version": 2,
+  "id": "INC-1038",
+  "title": "Transient freshness warning",
+  "signal": {
+    "ref": "S1",
+    "component": "Sales feed",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Freshness warning",
+    "impact": "standard",
+    "delay": 4,
+    "sla": 30,
+    "breach": false
+  },
+  "detected": "Likely false alarm",
+  "severity": "SEV 4",
+  "severityWhy": "standard business impact · within SLA · 0 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1"
+  ],
+  "domain": "False alarm",
+  "firstAffected": null,
+  "diagnosis": {
+    "component": null,
+    "confidence": "Moderate",
+    "cause": [
+      {
+        "text": "Watermark current within the last interval.",
+        "ref": "E1"
+      },
+      {
+        "text": "Batch completed and row counts reconciled.",
+        "ref": "E2"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "Pipeline scheduling",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "run",
+          "config"
+        ]
+      },
+      {
+        "name": "Schema drift",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "schema",
+          "code"
+        ]
+      },
+      {
+        "name": "SQL transformation",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "run"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [],
+    "upstream": [],
+    "chain": [
+      {
+        "node": "Sales feed",
+        "refs": [
+          "S1"
+        ]
+      }
+    ],
+    "downstream": []
+  },
+  "recommendation": {
+    "changeRef": null,
+    "status": "Proposed · not applied",
+    "target": null,
+    "refs": [
+      "E1",
+      "E2"
+    ],
+    "proposal": "Keep monitoring through the next interval. No change recommended.",
+    "risk": "A transient recurrence could go unnoticed.",
+    "validation": "Compare the next run and its output against the service target.",
+    "rollback": "No modification proposed. Preserve the current state.",
+    "changeObserved": null,
+    "impact": {
+      "scope": null,
+      "downstream": [],
+      "signal": "Sales feed",
+      "business": "standard",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": null,
+    "riskLevel": "Unresolved",
+    "validationCriteria": [
+      "Compare the next run and its output against the service target.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 30 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [],
+      "verifiedCitations": false,
+      "matchedChange": false,
+      "issues": [
+        "Confirm the failure with independent records.",
+        "Verify the latest affected file and both revisions before proposing an edit."
+      ],
+      "canApprove": false
+    },
+    "disposition": "Hold for evidence"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T09:40:00.000Z",
+      "source": "metric",
+      "component": "Sales feed",
+      "state": "ok",
+      "message": "Watermark current within the last interval."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:41:00.000Z",
+      "source": "run",
+      "component": "Sales feed",
+      "state": "ok",
+      "message": "Batch completed and row counts reconciled."
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · Pipeline scheduling, Schema drift, SQL transformation",
+      "refs": [
+        "S1"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, config",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, data, schema",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Diagnose",
+      "action": "Pipeline scheduling · Unsupported / Schema drift · Unsupported / SQL transformation · Unsupported",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 0 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Hold for evidence",
+      "refs": [
+        "S1",
+        "G1",
+        "E1",
+        "E2"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 5,
+    "elapsedMs": 8.39,
+    "baseReads": 4,
+    "replayReads": 0
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [],
+  "stability": {
+    "types": [
+      "metric",
+      "run"
+    ],
+    "singles": 0,
+    "retained": 0,
+    "firstBreak": null,
+    "checks": []
+  }
+}

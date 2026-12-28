@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay · INC-1044</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;color:#102e2a;background:#f6f9f8;font:16px/1.55 "Segoe UI",Arial,sans-serif;--dark:#102e2a;--teal:#007b64;--muted:#536d68;--line:#dce7e3}button,input,textarea,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a{touch-action:manipulation}button{padding:0;border:0;background:none;font-weight:600}button:hover,a:hover{color:var(--teal)}a{color:inherit;text-decoration:none}svg{vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #29ac97;outline-offset:3px}h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.04em}h2{font-size:clamp(28px,3vw,42px)}h3{font-size:22px}p{color:var(--muted)}small,.meta{font-size:13px;color:var(--muted)}.wrap{width:min(1200px,88%);margin:auto}.flex,nav,.btn,.logo,.tag,.tools,.eyebrow,.tab,.search{display:flex;align-items:center;gap:10px}.split{justify-content:space-between}.tools{flex-wrap:wrap;gap:12px}.btn{justify-content:center;display:inline-flex;background:white;color:var(--dark);border:1px solid #cbdad6;border-radius:9px;padding:0 18px;min-height:44px;font-size:15px;box-shadow:0 2px 3px #13342c06;transition:.18s}.btn:hover{border-color:#70988c;background:#f0f9f5}.primary{background:#093f36;border-color:#093f36;color:#fff}.primary:hover{background:#006b57;color:white}.ic{width:19px;height:19px;flex:none}.logo{font-size:28px;letter-spacing:-1.4px;font-weight:700;gap:8px}.logo svg{width:35px;height:35px}header{background:#ffffffeb;border-bottom:1px solid var(--line)}header .wrap{height:80px}nav{gap:38px;color:#465e59;font-weight:500;font-size:15px}nav button{font-weight:500}.hero{background:radial-gradient(ellipse 45% 70% at 75% 47%,#d6f6edb0,transparent),linear-gradient(#fcfefd,#f6faf8);overflow:hidden}.grid{display:grid;grid-template-columns:48% 52%;align-items:center;min-height:clamp(480px,39vw,565px);padding:30px 0 35px}.art{width:108%;margin-left:-3%}.chip{width:100%;overflow:visible}.pulse{animation:flow 5s linear infinite}@keyframes flow{to{stroke-dashoffset:-525}}.eyebrow{font:600 13px/1.35 Consolas,monospace;letter-spacing:1.45px;text-transform:uppercase;color:var(--teal)}h1{font:600 clamp(60px,5.95vw,86px)/1.01 "Segoe UI",Arial,sans-serif;letter-spacing:-.063em;margin:20px 0 21px}h1 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;color:#008167;font-size:1.05em}.intro{position:relative;z-index:1}.intro p{font-size:clamp(17px,1.38vw,20px);line-height:1.58;max-width:485px}.intro .tools{margin-top:30px}.intro .btn{min-height:51px;font-size:16px;padding:0 23px}.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #07352d05,0 2px 4px #07352d03;overflow:hidden}.libhead{padding:24px 28px 20px;gap:20px;flex-wrap:wrap}.libhead h2{font-size:25px}.libhead .flex{gap:13px}.tag{font-size:13px;font-weight:600;color:#496660;background:#edf3f1;padding:4px 10px;border-radius:6px;display:inline-flex;gap:6px;line-height:1.5}.tag.green,.green,.ref{color:#00745a;background:#e2f6ee}.tag.orange,.orange{color:#ab490f;background:#fff0df}.tag.red,.red{color:#b23838;background:#ffeded}.violet{color:#6150bb;background:#f0edff}.blue{color:#2565ad;background:#e7f2ff}.search,select{border:1px solid #d4e0dc;border-radius:8px;height:40px;padding:0 12px;color:#49645e;font-size:14px;background:white}.search input{width:158px;border:0;min-width:0;outline:none;background:none}.search:focus-within{border-color:var(--teal)}select{appearance:none;padding-right:33px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%2337534d' stroke-width='1.6' d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}.row{display:grid;grid-template-columns:2.3fr 1.32fr .84fr 1fr 20px;align-items:center;text-align:left;gap:15px;padding:17px 28px;width:100%;border-top:1px solid #e5ece9;font-size:15px;font-weight:500}.row.head{font-size:13px;letter-spacing:.01em;padding-block:11px;background:#f7faf9;color:#516c65;font-weight:600}.row:hover:not(.head){background:#f6fcf9}.row b{display:block;font-size:16px;font-weight:600}.row small,code,.mono{font:13px/1.5 Consolas,monospace}.box{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;flex:none}.box .ic{width:22px;height:22px}.row .flex{gap:14px}.row .tag{justify-self:start;font:600 12px/1.5 Consolas,monospace}.row .ic:last-child{color:inherit}.bars{display:inline-flex;gap:3px;align-items:end;height:15px;margin-right:9px}.bars i{width:4px;border-radius:1px;background:#d4e4df;height:6px}.bars i:nth-child(2){height:10px}.bars i:nth-child(3){height:14px}.bars.high i,.bars.moderate i:nth-child(-n+2),.bars.low i:first-child{background:#069b78}.bars.low i:first-child{background:#df7c36}.bottom{padding:15px 28px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.link{color:var(--teal);font-size:15px;font-weight:600}.section{padding:88px 0}.section .eyebrow{margin-bottom:18px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:42px}.steps h3{margin:15px 0 10px}.steps .ic{color:var(--teal);height:28px;width:28px}.foot{padding:24px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.space{padding:36px 0 60px}.space h2{margin:11px 0 16px}.space .tools{margin-bottom:8px}.space .panel{padding:25px 28px;margin-top:20px;border-radius:14px}.space .panel h3{margin-bottom:13px}.summary{display:grid;grid-template-columns:1.08fr 1fr;gap:36px}.summary>div+div{border-left:1px solid var(--line);padding-left:35px}.summary p,.detail p{margin:8px 0 12px;overflow-wrap:anywhere}.summary .eyebrow{margin-bottom:14px}.summary code,.detail code{font-size:14px;overflow-wrap:anywhere}.summary h3{overflow-wrap:anywhere}.ref{border-radius:5px;padding:2px 6px;font:600 13px Consolas,monospace;margin:1px 3px}.ref:hover{background:#b1ebd6}.gate{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}.gate .tools{margin:0}.gate .btn{font-size:14px;min-height:40px}.tabs{display:flex;gap:24px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:20px}.tab{white-space:nowrap;font-size:15px;padding-bottom:13px;color:var(--muted);border-bottom:3px solid transparent}.tab.active{border-color:var(--teal);color:var(--teal)}.entry{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.entry:last-child{border:0}.entry:target,.focus{background:#edfcf5}.entry p{margin:4px 0}.track{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0}.node{border-left:3px solid #018569;padding:8px 16px;background:#f5faf8;border-radius:6px;overflow-wrap:anywhere;max-width:100%}.warning{border-left:3px solid #df7c36;padding:12px;background:#fff7ed;color:#86390c;margin-top:12px}.detail h4{margin-top:18px}.detail ul{color:var(--muted);padding-left:22px}.detail{overflow-wrap:anywhere}dialog{width:min(94%,620px);max-height:87vh;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 90px #00251d33;padding:28px;color:var(--dark)}dialog::backdrop{background:#062d2870;backdrop-filter:blur(5px)}dialog h3{font-size:26px}dialog p,dialog .tools,dialog h4{margin:16px 0 10px}dialog .entry{grid-template-columns:1fr auto}textarea{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #becfc9;resize:vertical;font-size:15px;margin:12px 0}.number{font-size:48px;letter-spacing:-.06em;color:var(--teal);font-weight:600}.empty{text-align:center;padding:36px}.workspace-title{margin:35px 0 26px}.workspace-title h2{margin-bottom:10px}.close{font-size:25px;width:34px}.detail pre,dialog pre{padding:15px;background:#f3f7f6;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:14px}.tiny{font-size:14px}.nowrap{white-space:nowrap}
+@media(max-width:1000px){.wrap{width:92%}nav{gap:20px}.grid{min-height:440px}h1{font-size:6.1vw}.intro .btn{padding:0 13px;font-size:15px}.row{grid-template-columns:2.2fr 1.2fr .8fr .9fr 16px;gap:9px;padding-inline:18px}.libhead{padding-inline:18px}.row b{font-size:15px}.art{width:105%}.gate{gap:18px}}
+@media(max-width:800px){header .wrap{height:68px}nav{display:none}.grid{display:flex;flex-direction:column;align-items:start;padding-top:48px;padding-bottom:8px}.art{width:100%;max-width:500px;margin:10px auto 0}.intro p{max-width:560px}.intro{width:100%}h1{font-size:clamp(46px,10vw,68px)}.steps,.summary{grid-template-columns:1fr;gap:25px}.summary>div+div{padding:22px 0 0;border-left:0;border-top:1px solid var(--line)}.steps{gap:36px}.libhead{gap:14px}.row,.row.head{grid-template-columns:1fr 70px 16px;gap:7px}.row>:nth-child(2),.row>:nth-child(4){display:none}.row .flex{gap:10px}.libhead .tools{width:100%}.search{flex:1;min-width:100px}.search input{width:100%}.libhead select{max-width:44%}.section{padding:55px 0}.space .panel{padding:20px}.entry{grid-template-columns:1fr;gap:8px}.gate .btn{padding:0 12px}.foot{flex-wrap:wrap}.space>.split{flex-wrap:wrap}.intro .tools{gap:9px}.btn{font-size:14px;padding:0 12px}.logo{font-size:24px}.libhead h2{font-size:22px}.wrap{width:90%}.hero{background:linear-gradient(#fff,#effaf6)}.row .box{width:32px;height:34px}.row .ic{width:17px}.bottom{padding:14px}.eyebrow{font-size:12px}.art text{font-weight:600}.space h2{overflow-wrap:anywhere}.intro .btn{min-height:46px}.intro .tools{margin-top:20px}}
+@media(max-width:440px){.intro .btn{font-size:14px;padding:0 11px;gap:6px}.row{padding-inline:12px}.row b{font-size:14px}.row .box{display:none}.libhead .tag{font-size:12px}.libhead{padding:17px 12px}.libhead .flex{gap:8px}.intro p{font-size:16px}.btn .ic{width:16px}.space .panel{padding:16px}.gate .tools{gap:6px}dialog{padding:18px}.tools{gap:8px}.summary .tag{font-size:12px}h1{letter-spacing:-.06em}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}@media print{header,.gate .tools,.tabs,.tools button,.foot{display:none}.wrap{width:100%}.panel{break-inside:auto;box-shadow:none}.entry{break-inside:avoid}}
+</style><main class="space wrap"><div class="eyebrow">Relay · INC-1044 · Pending review</div><h2>Utilization report unavailable</h2><b>SEV 3 · Incident</b> · standard business impact · within SLA · 3 downstream dependencies at risk<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a><section class="panel detail"><h3>SQL transformation · High confidence</h3><p>Usage model</p>SQL ratio expression now divides without a zero guard.<a class="ref" href="#E3">E3</a> Query aborted during SELECT due to division by zero.<a class="ref" href="#E4">E4</a><p></p><b>Proposed · not applied</b><p>Correct the failing query expression in isolation, preserving its intended output types and grain.<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></p><code>data-platform/models/usage.sql</code></section><section class="panel detail"><h3>Investigation</h3><div class="entry"><b>Initial classifier margin</b><div><pre>{
+  &quot;ref&quot;: &quot;E4&quot;,
+  &quot;leader&quot;: &quot;SQL transformation&quot;,
+  &quot;alternative&quot;: &quot;Infrastructure&quot;,
+  &quot;margin&quot;: 5.872397982371949,
+  &quot;terms&quot;: [
+    {
+      &quot;word&quot;: &quot;query&quot;,
+      &quot;delta&quot;: 2.8940421474797535
+    },
+    {
+      &quot;word&quot;: &quot;division&quot;,
+      &quot;delta&quot;: 1.500380019707528
+    },
+    {
+      &quot;word&quot;: &quot;zero&quot;,
+      &quot;delta&quot;: 1.500380019707528
+    },
+    {
+      &quot;word&quot;: &quot;select&quot;,
+      &quot;delta&quot;: 1.047372290405954
+    }
+  ]
+}</pre></div></div><div class="entry"><b>First failure</b><div>Usage model<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Usage model<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Capacity mart<a class="ref" href="#E6">E6</a> → Planning BI<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Capacity mart, Planning BI, Audit export</div></div><div class="entry"><b>SQL transformation</b><div>Supported · code, run<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Data quality</b><div>Unsupported · data, schema</div></div><div class="entry"><b>Infrastructure</b><div>Unsupported · config, metric</div></div><div class="entry"><b>Application defect</b><div>Unsupported · code, log</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
+  &quot;target&quot;: &quot;data-platform/models/usage.sql&quot;,
+  &quot;observed&quot;: &quot;used / total&quot;,
+  &quot;candidate&quot;: &quot;used / NULLIF(total, 0)&quot;,
+  &quot;ref&quot;: &quot;E3&quot;,
+  &quot;label&quot;: &quot;Prior value for isolated comparison only&quot;
+}</pre></div></div><div class="entry"><b>Impact</b><div><pre>{
+  &quot;scope&quot;: &quot;Usage model&quot;,
+  &quot;downstream&quot;: [
+    {
+      &quot;node&quot;: &quot;Capacity mart&quot;,
+      &quot;state&quot;: &quot;Observed signal&quot;,
+      &quot;refs&quot;: [
+        &quot;G1&quot;,
+        &quot;E6&quot;,
+        &quot;E7&quot;
+      ]
+    },
+    {
+      &quot;node&quot;: &quot;Planning BI&quot;,
+      &quot;state&quot;: &quot;Observed signal&quot;,
+      &quot;refs&quot;: [
+        &quot;G1&quot;,
+        &quot;E8&quot;,
+        &quot;E9&quot;,
+        &quot;S1&quot;
+      ]
+    },
+    {
+      &quot;node&quot;: &quot;Audit export&quot;,
+      &quot;state&quot;: &quot;Dependency only&quot;,
+      &quot;refs&quot;: [
+        &quot;G1&quot;
+      ]
+    }
+  ],
+  &quot;signal&quot;: &quot;Planning BI&quot;,
+  &quot;business&quot;: &quot;standard&quot;,
+  &quot;refs&quot;: [
+    &quot;S1&quot;,
+    &quot;G1&quot;
+  ]
+}</pre></div></div><div class="entry"><b>Validation criteria</b><div><pre>[
+  &quot;Dry-run the query, then compare counts and aggregates with a known-good snapshot.&quot;,
+  &quot;Compare row counts and control totals with a verified baseline.&quot;,
+  &quot;Confirm end-to-end freshness within 30 minutes.&quot;
+]</pre></div></div><div class="entry"><b>Stop condition</b><div>Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.</div></div><div class="entry"><b>Aggregate checks</b><div><pre>{
+  &quot;state&quot;: &quot;Unavailable&quot;,
+  &quot;checks&quot;: [],
+  &quot;failed&quot;: 0,
+  &quot;passed&quot;: 0,
+  &quot;scope&quot;: &quot;Supplied aggregate comparisons only. No system or patch ran.&quot;
+}</pre></div></div><div class="entry"><b>Review policy</b><div><pre>{
+  &quot;sources&quot;: [
+    &quot;change&quot;,
+    &quot;log&quot;,
+    &quot;code&quot;
+  ],
+  &quot;verifiedCitations&quot;: true,
+  &quot;matchedChange&quot;: true,
+  &quot;issues&quot;: [],
+  &quot;canApprove&quot;: true
+}</pre></div></div></section><section class="panel detail"><h3>Engineer review</h3><div class="entry"><b>Risk</b><div>A query edit can change totals or hide rejected rows.</div></div><div class="entry"><b>Validation</b><div>Dry-run the query, then compare counts and aggregates with a known-good snapshot.</div></div><div class="entry"><b>Rollback</b><div>Restore the last verified query revision and materialization.</div></div><div class="entry"><b>Decision</b><div>Pending. Approve, reject or request more investigation in the workspace. No change is applied.</div></div></section><section class="panel detail"><h3>Evidence</h3><details id="S1"><summary>S1 · Utilization report unavailable</summary><pre>{
+  &quot;ref&quot;: &quot;S1&quot;,
+  &quot;component&quot;: &quot;Planning BI&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:46:00.000Z&quot;,
+  &quot;message&quot;: &quot;Utilization report unavailable&quot;,
+  &quot;impact&quot;: &quot;standard&quot;,
+  &quot;delay&quot;: 21,
+  &quot;sla&quot;: 30,
+  &quot;breach&quot;: false
+}</pre></details><details id="G1"><summary>G1 · Dependency graph</summary><pre>{
+  &quot;ref&quot;: &quot;G1&quot;,
+  &quot;edges&quot;: [
+    [
+      &quot;Usage model&quot;,
+      &quot;Capacity mart&quot;
+    ],
+    [
+      &quot;Capacity mart&quot;,
+      &quot;Planning BI&quot;
+    ],
+    [
+      &quot;Capacity mart&quot;,
+      &quot;Audit export&quot;
+    ]
+  ]
+}</pre></details><details id="E1"><summary>E1 · Prior review requested a comparison against the last successful batch.</summary><pre>{
+  &quot;ref&quot;: &quot;E1&quot;,
+  &quot;time&quot;: &quot;2026-12-21T07:00:00.000Z&quot;,
+  &quot;source&quot;: &quot;history&quot;,
+  &quot;component&quot;: &quot;Usage model&quot;,
+  &quot;state&quot;: &quot;info&quot;,
+  &quot;message&quot;: &quot;Prior review requested a comparison against the last successful batch.&quot;
+}</pre></details><details id="E2"><summary>E2 · Previous run completed within its service target.</summary><pre>{
+  &quot;ref&quot;: &quot;E2&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:00:00.000Z&quot;,
+  &quot;source&quot;: &quot;run&quot;,
+  &quot;component&quot;: &quot;Usage model&quot;,
+  &quot;state&quot;: &quot;ok&quot;,
+  &quot;message&quot;: &quot;Previous run completed within its service target.&quot;
+}</pre></details><details id="E3"><summary>E3 · SQL ratio expression now divides without a zero guard.</summary><pre>{
+  &quot;ref&quot;: &quot;E3&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:05:00.000Z&quot;,
+  &quot;source&quot;: &quot;change&quot;,
+  &quot;component&quot;: &quot;Usage model&quot;,
+  &quot;state&quot;: &quot;change&quot;,
+  &quot;message&quot;: &quot;SQL ratio expression now divides without a zero guard.&quot;,
+  &quot;repo&quot;: &quot;data-platform&quot;,
+  &quot;path&quot;: &quot;models/usage.sql&quot;,
+  &quot;before&quot;: &quot;used / NULLIF(total, 0)&quot;,
+  &quot;after&quot;: &quot;used / total&quot;
+}</pre></details><details id="E4"><summary>E4 · Query aborted during SELECT due to division by zero.</summary><pre>{
+  &quot;ref&quot;: &quot;E4&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:07:00.000Z&quot;,
+  &quot;source&quot;: &quot;log&quot;,
+  &quot;component&quot;: &quot;Usage model&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;Query aborted during SELECT due to division by zero.&quot;
+}</pre></details><details id="E5"><summary>E5 · SQL projection divides by total. A zero denominator is present in the failing fixture.</summary><pre>{
+  &quot;ref&quot;: &quot;E5&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:08:00.000Z&quot;,
+  &quot;source&quot;: &quot;code&quot;,
+  &quot;component&quot;: &quot;Usage model&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;SQL projection divides by total. A zero denominator is present in the failing fixture.&quot;
+}</pre></details><details id="E6"><summary>E6 · Refresh blocked while waiting for upstream output.</summary><pre>{
+  &quot;ref&quot;: &quot;E6&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:12:00.000Z&quot;,
+  &quot;source&quot;: &quot;run&quot;,
+  &quot;component&quot;: &quot;Capacity mart&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;Refresh blocked while waiting for upstream output.&quot;
+}</pre></details><details id="E7"><summary>E7 · Refresh missed its scheduled interval.</summary><pre>{
+  &quot;ref&quot;: &quot;E7&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:24:00.000Z&quot;,
+  &quot;source&quot;: &quot;alert&quot;,
+  &quot;component&quot;: &quot;Capacity mart&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;Refresh missed its scheduled interval.&quot;
+}</pre></details><details id="E8"><summary>E8 · No new publication since the prior batch.</summary><pre>{
+  &quot;ref&quot;: &quot;E8&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:27:00.000Z&quot;,
+  &quot;source&quot;: &quot;metric&quot;,
+  &quot;component&quot;: &quot;Planning BI&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;No new publication since the prior batch.&quot;
+}</pre></details><details id="E9"><summary>E9 · Utilization report unavailable</summary><pre>{
+  &quot;ref&quot;: &quot;E9&quot;,
+  &quot;time&quot;: &quot;2026-12-21T09:31:00.000Z&quot;,
+  &quot;source&quot;: &quot;alert&quot;,
+  &quot;component&quot;: &quot;Planning BI&quot;,
+  &quot;state&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;Utilization report unavailable&quot;
+}</pre></details></section><section class="panel detail"><h3>Evidence sensitivity</h3><pre>{
+  &quot;types&quot;: [
+    &quot;change&quot;,
+    &quot;log&quot;,
+    &quot;code&quot;
+  ],
+  &quot;singles&quot;: 3,
+  &quot;retained&quot;: 3,
+  &quot;firstBreak&quot;: [
+    &quot;change&quot;,
+    &quot;log&quot;
+  ],
+  &quot;checks&quot;: [
+    {
+      &quot;removed&quot;: [
+        &quot;change&quot;
+      ],
+      &quot;domain&quot;: &quot;SQL transformation&quot;,
+      &quot;component&quot;: &quot;Usage model&quot;,
+      &quot;confidence&quot;: &quot;Moderate&quot;,
+      &quot;stable&quot;: true,
+      &quot;targetRetained&quot;: false,
+      &quot;gaps&quot;: [
+        &quot;A verified repository and path for the implicated change&quot;
+      ],
+      &quot;toolCalls&quot;: 4
+    },
+    {
+      &quot;removed&quot;: [
+        &quot;log&quot;
+      ],
+      &quot;domain&quot;: &quot;SQL transformation&quot;,
+      &quot;component&quot;: &quot;Usage model&quot;,
+      &quot;confidence&quot;: &quot;Moderate&quot;,
+      &quot;stable&quot;: true,
+      &quot;targetRetained&quot;: true,
+      &quot;gaps&quot;: [],
+      &quot;toolCalls&quot;: 4
+    },
+    {
+      &quot;removed&quot;: [
+        &quot;code&quot;
+      ],
+      &quot;domain&quot;: &quot;SQL transformation&quot;,
+      &quot;component&quot;: &quot;Usage model&quot;,
+      &quot;confidence&quot;: &quot;Moderate&quot;,
+      &quot;stable&quot;: true,
+      &quot;targetRetained&quot;: true,
+      &quot;gaps&quot;: [],
+      &quot;toolCalls&quot;: 4
+    },
+    {
+      &quot;removed&quot;: [
+        &quot;change&quot;,
+        &quot;log&quot;
+      ],
+      &quot;domain&quot;: &quot;Undetermined&quot;,
+      &quot;component&quot;: null,
+      &quot;confidence&quot;: &quot;Low&quot;,
+      &quot;stable&quot;: false,
+      &quot;targetRetained&quot;: false,
+      &quot;gaps&quot;: [
+        &quot;A second source that independently supports the same mechanism&quot;,
+        &quot;A verified repository and path for the implicated change&quot;
+      ],
+      &quot;toolCalls&quot;: 4
+    }
+  ]
+}</pre><pre>[
+  {
+    &quot;provider&quot;: &quot;google_cloud&quot;,
+    &quot;key&quot;: &quot;riSP7URjvJ5yrdAV16Mo&quot;,
+    &quot;date&quot;: &quot;2022-09-27&quot;,
+    &quot;domain&quot;: &quot;SQL transformation&quot;,
+    &quot;shared&quot;: [
+      &quot;query&quot;,
+      &quot;projection&quot;
+    ],
+    &quot;score&quot;: 0.1259881576697424
+  }
+]</pre></section><section class="panel detail"><h3>Trace and usage</h3><pre>{
+  &quot;model&quot;: &quot;Relay-Router 3.0&quot;,
+  &quot;kind&quot;: &quot;SVM&quot;,
+  &quot;seed&quot;: 2701,
+  &quot;tokens&quot;: 0,
+  &quot;externalServices&quot;: [],
+  &quot;toolCalls&quot;: 21,
+  &quot;elapsedMs&quot;: 13.92,
+  &quot;baseReads&quot;: 4,
+  &quot;replayReads&quot;: 16
+}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · SQL transformation, Infrastructure, Application defect<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, config, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Investigate</b><div>Open after cross-check · Data quality<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Diagnose</b><div>SQL transformation · Supported / Data quality · Unsupported / Infrastructure · Unsupported / Application defect · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 1 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude code · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>

@@ -1,0 +1,102 @@
+{
+  "id": "INC-1040",
+  "title": "Route analytics frozen",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Operations BI",
+    "message": "Route analytics frozen",
+    "delay": 16,
+    "sla": 30,
+    "impact": "standard"
+  },
+  "edges": [
+    [
+      "Route parser",
+      "Route events"
+    ],
+    [
+      "Route events",
+      "Operations BI"
+    ],
+    [
+      "Route events",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Route parser",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Route parser",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Route parser",
+      "state": "change",
+      "message": "Application serializer updated to use the new library method.",
+      "repo": "data-platform",
+      "path": "lib/parser.py",
+      "before": "item.get(\"zone\")",
+      "after": "item.zone"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Route parser",
+      "state": "error",
+      "message": "Python traceback. AttributeError in serializer method."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "code",
+      "component": "Route parser",
+      "state": "error",
+      "message": "Application code reads an object attribute from a dictionary. Fixture raises the same exception."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Route events",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Route events",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Operations BI",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Operations BI",
+      "state": "error",
+      "message": "Route analytics frozen"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "INC-1043",
+  "title": "Regional export failed",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Partner file",
+    "message": "Regional export failed",
+    "delay": 39,
+    "sla": 15,
+    "impact": "high"
+  },
+  "edges": [
+    [
+      "Export service",
+      "Archive job"
+    ],
+    [
+      "Archive job",
+      "Partner file"
+    ],
+    [
+      "Archive job",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Export service",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Export service",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Export service",
+      "state": "change",
+      "message": "BigQuery dataset location switched to EU.",
+      "repo": "data-platform",
+      "path": "gcp/export.tf",
+      "before": "location = US",
+      "after": "location = EU"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Export service",
+      "state": "error",
+      "message": "BigQuery job failed with a dataset location mismatch."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "config",
+      "component": "Export service",
+      "state": "error",
+      "message": "GCS bucket is in US but the dataset is in EU."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Archive job",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Archive job",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Partner file",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Partner file",
+      "state": "error",
+      "message": "Regional export failed"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

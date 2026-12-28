@@ -1,0 +1,130 @@
+{
+  "id": "INC-1047",
+  "title": "Shipment sync is falling behind",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Shipment API",
+    "message": "Shipment sync is falling behind",
+    "delay": 26,
+    "sla": 20,
+    "impact": "high"
+  },
+  "edges": [
+    [
+      "Carrier client",
+      "Tracking jobs"
+    ],
+    [
+      "Tracking jobs",
+      "Shipment API"
+    ],
+    [
+      "Tracking jobs",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Carrier client",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Carrier client",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Carrier client",
+      "state": "change",
+      "message": "API burst concurrency raised from 8 to 64 requests.",
+      "repo": "data-platform",
+      "path": "clients/carrier.yml",
+      "before": "parallel: 8",
+      "after": "parallel: 64"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Carrier client",
+      "state": "error",
+      "message": "HTTP 429 from partner endpoint. Retry after 60 seconds."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "metric",
+      "component": "Carrier client",
+      "state": "error",
+      "message": "Vendor rate limit reached at 600 requests per minute."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Tracking jobs",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Tracking jobs",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Shipment API",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Shipment API",
+      "state": "error",
+      "message": "Shipment sync is falling behind"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ],
+  "trial": {
+    "target": "data-platform/clients/carrier.yml",
+    "from": "parallel: 64",
+    "to": "parallel: 8",
+    "samples": [
+      [
+        1000,
+        1000,
+        2120,
+        2120,
+        8
+      ],
+      [
+        1500,
+        1489,
+        3600,
+        3550,
+        23
+      ],
+      [
+        1440,
+        1440,
+        3220,
+        3220,
+        9
+      ]
+    ]
+  }
+}

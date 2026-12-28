@@ -1,0 +1,24 @@
+const detector=require('../ml/detector.json'),{features,predict}=require('./telemetry')
+// The caller supplies ordered readings separately from incident labels. A detector alarm
+// adds one observation, never an independent cause or a change target.
+function metricMonitor(){
+ const series=new Map()
+ return event=>{
+   if(event?.source!=='metric'||!Number.isFinite(event.value)||!event.metric)return event
+   if(typeof event.metric!=='string'||event.metric.length>70||Math.abs(event.value)>1e50)throw Error('Metric format')
+   const key=JSON.stringify([event.component,event.metric])
+   if(!series.has(key)&&series.size>=100)throw Error('Too many metrics')
+   const a=series.get(key)||{v:[],last:-Infinity,n:0,time:-Infinity}
+   const stamp=Date.parse(event.time)
+   if(!Number.isFinite(stamp)||stamp<a.time)throw Error('Unordered readings')
+   a.time=stamp;a.v.push(event.value);a.n++
+   if(a.v.length>97)a.v.shift()
+   series.set(key,a)
+   if(a.v.length<97)return event
+   const score=predict(features(a.v,96),detector)
+   if(score<detector.threshold||a.n-a.last<detector.cooldown)return event
+   a.last=a.n
+   return {...event,state:'error',message:event.message+' · '+event.metric+' anomaly score '+score.toFixed(3)+' at '+event.value+' (NAB '+detector.name+')'}
+ }
+}
+module.exports=metricMonitor

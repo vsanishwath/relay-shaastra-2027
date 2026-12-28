@@ -1,0 +1,102 @@
+{
+  "id": "INC-1046",
+  "title": "Warehouse load stopped",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Order history",
+    "message": "Warehouse load stopped",
+    "delay": 67,
+    "sla": 30,
+    "impact": "critical"
+  },
+  "edges": [
+    [
+      "Load worker",
+      "Order staging"
+    ],
+    [
+      "Order staging",
+      "Order history"
+    ],
+    [
+      "Order staging",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Load worker",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Load worker",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Load worker",
+      "state": "change",
+      "message": "Container memory limit reduced to 512 MiB.",
+      "repo": "data-platform",
+      "path": "deploy/worker.yaml",
+      "before": "memory: 2Gi",
+      "after": "memory: 512Mi"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Load worker",
+      "state": "error",
+      "message": "Container OOMKilled at the memory limit."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "metric",
+      "component": "Load worker",
+      "state": "error",
+      "message": "Heap memory reached 511 MiB before pod eviction."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Order staging",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Order staging",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Order history",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Order history",
+      "state": "error",
+      "message": "Warehouse load stopped"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

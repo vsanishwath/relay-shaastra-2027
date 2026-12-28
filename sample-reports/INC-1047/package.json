@@ -1,0 +1,625 @@
+{
+  "version": 2,
+  "id": "INC-1047",
+  "title": "Shipment sync is falling behind",
+  "signal": {
+    "ref": "S1",
+    "component": "Shipment API",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Shipment sync is falling behind",
+    "impact": "high",
+    "delay": 26,
+    "sla": 20,
+    "breach": true
+  },
+  "detected": "Incident",
+  "severity": "SEV 2",
+  "severityWhy": "high business impact · SLA exceeded · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "API dependency",
+  "firstAffected": {
+    "node": "Carrier client",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Carrier client",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "API burst concurrency raised from 8 to 64 requests.",
+        "ref": "E3"
+      },
+      {
+        "text": "HTTP 429 from partner endpoint. Retry after 60 seconds.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "API dependency",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "log",
+          "metric"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "Access & connectivity",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "log"
+        ]
+      },
+      {
+        "name": "GCP service",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "metric",
+          "config"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Carrier client",
+        "Tracking jobs"
+      ],
+      [
+        "Tracking jobs",
+        "Shipment API"
+      ],
+      [
+        "Tracking jobs",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Tracking jobs",
+      "Carrier client"
+    ],
+    "chain": [
+      {
+        "node": "Carrier client",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Tracking jobs",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Shipment API",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Tracking jobs",
+      "Shipment API",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/clients/carrier.yml",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Respect the provider’s retry interval, cap concurrency and use bounded backoff for idempotent requests.",
+    "risk": "Repeated requests may duplicate effects or grow the backlog.",
+    "validation": "Check response codes and drain rate in a rate-limited canary.",
+    "rollback": "Restore the prior client policy and suspend the replay.",
+    "changeObserved": {
+      "before": "parallel: 8",
+      "after": "parallel: 64",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Carrier client",
+      "downstream": [
+        {
+          "node": "Tracking jobs",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Shipment API",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Shipment API",
+      "business": "high",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/clients/carrier.yml",
+      "observed": "parallel: 64",
+      "candidate": "parallel: 8",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Check response codes and drain rate in a rate-limited canary.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 20 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Failed",
+      "checks": [
+        {
+          "sample": 1,
+          "expected": 1000,
+          "actual": 1000,
+          "total": 2120,
+          "result": 2120,
+          "minutes": 8,
+          "failed": []
+        },
+        {
+          "sample": 2,
+          "expected": 1500,
+          "actual": 1489,
+          "total": 3600,
+          "result": 3550,
+          "minutes": 23,
+          "failed": [
+            "Row count",
+            "Control total",
+            "Freshness"
+          ]
+        },
+        {
+          "sample": 3,
+          "expected": 1440,
+          "actual": 1440,
+          "total": 3220,
+          "result": 3220,
+          "minutes": 9,
+          "failed": []
+        }
+      ],
+      "failed": 1,
+      "passed": 2,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "metric"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [
+        "Replay failed. Reconcile the mismatched samples and rerun validation."
+      ],
+      "canApprove": false
+    },
+    "disposition": "Hold for evidence"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Carrier client",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Carrier client",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Carrier client",
+      "state": "change",
+      "message": "API burst concurrency raised from 8 to 64 requests.",
+      "repo": "data-platform",
+      "path": "clients/carrier.yml",
+      "before": "parallel: 8",
+      "after": "parallel: 64"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Carrier client",
+      "state": "error",
+      "message": "HTTP 429 from partner endpoint. Retry after 60 seconds."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "metric",
+      "component": "Carrier client",
+      "state": "error",
+      "message": "Vendor rate limit reached at 600 requests per minute."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Tracking jobs",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Tracking jobs",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Shipment API",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Shipment API",
+      "state": "error",
+      "message": "Shipment sync is falling behind"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · API dependency, GCP service, Infrastructure",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change",
+      "refs": [
+        "E3"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, config, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Access & connectivity",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "API dependency · Supported / Infrastructure · Unsupported / Access & connectivity · Unsupported / GCP service · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 3 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · API dependency · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · API dependency · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude metric · API dependency · Moderate confidence · 4 reads",
+      "refs": [
+        "E5",
+        "E8"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Failed · 3 sample(s). Hold for evidence",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 12.23,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [
+    {
+      "provider": "atlassian",
+      "key": "wnkj12w7f6tx",
+      "date": "2020-06-11",
+      "domain": "API dependency",
+      "shared": [
+        "rate",
+        "limit",
+        "endpoint"
+      ],
+      "score": 0.21320071635561044
+    },
+    {
+      "provider": "atlassian",
+      "key": "999fdbj29gd0",
+      "date": "2021-02-04",
+      "domain": "API dependency",
+      "shared": [
+        "http",
+        "requests",
+        "rate",
+        "limit"
+      ],
+      "score": 0.1750752438129634
+    },
+    {
+      "provider": "atlassian",
+      "key": "wp2hfmkyzknl",
+      "date": "2023-09-25",
+      "domain": "API dependency",
+      "shared": [
+        "vendor",
+        "requests"
+      ],
+      "score": 0.10814761408717503
+    }
+  ],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "metric"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "API dependency",
+        "component": "Carrier client",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "API dependency",
+        "component": "Carrier client",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "metric"
+        ],
+        "domain": "API dependency",
+        "component": "Carrier client",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "API dependency",
+    "alternative": "GCP service",
+    "margin": 5.699534830519889,
+    "terms": [
+      {
+        "word": "retry",
+        "delta": 2.185500356049825
+      },
+      {
+        "word": "429",
+        "delta": 1.6834272986340673
+      },
+      {
+        "word": "http",
+        "delta": 1.5238363466004228
+      },
+      {
+        "word": "endpoint",
+        "delta": 0.3067708292355736
+      }
+    ]
+  }
+}

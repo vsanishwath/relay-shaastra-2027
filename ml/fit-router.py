@@ -1,0 +1,76 @@
+"""Select linear text classifiers on validation only. Export normalized weights for offline JS."""
+import json,sys,subprocess
+from pathlib import Path
+import numpy as np
+from sklearn.feature_extraction import DictVectorizer
+from sklearn.preprocessing import normalize
+from sklearn.svm import LinearSVC
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score,accuracy_score,confusion_matrix,log_loss
+from scipy.special import softmax
+home=Path(__file__).parent
+def node(code,data=''):
+ return json.loads(subprocess.check_output(['node','-e',code],input=data.encode()).decode())
+corpus=node("console.log(JSON.stringify(require('./ml/corpus')))")
+cloud=json.loads((Path(sys.argv[1])/'cloud.json').read_text(encoding='utf8'))
+base=json.loads((home/'scorecard.json').read_text())
+if 'previous' in base:
+ base['validation']=[base['previous']['validation']]
+ base['real']['test']=base['previous']['real']
+ base['test']={'correct':base['previous']['synthetic']}
+seed=2701
+def rows(split,real):
+ return [(r['text'],r['y']) for r in cloud if r['split']==split] if real else [(t,y) for y,group in enumerate(corpus[split]) for t in group]
+sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True)]
+texts,labels=zip(*sum(sets,[]))
+indices=np.split(np.arange(len(labels)),np.cumsum(list(map(len,sets)))[:-1])
+a,b,c,d,e,f=indices
+tr=np.r_[a,b]
+y=np.array(labels)
+raw=node("const {terms}=require('./src/predict');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(t=>Object.fromEntries(terms(t,true)))))",json.dumps(texts))
+def metrics(scores,ix,scale):
+ probs=softmax(scores[ix]*scale,axis=1)
+ pred=probs.argmax(axis=1)
+ actual=y[ix]
+ return dict(count=len(ix),correct=int(sum(pred==actual)),accuracy=float(accuracy_score(actual,pred)),macroF1=float(f1_score(actual,pred,labels=np.unique(actual),average='macro')),loss=float(log_loss(actual,probs,labels=range(9))),matrix=confusion_matrix(actual,pred,labels=range(9)).tolist())
+runs=[]
+best=None
+for chars in [False,True]:
+ items=[{k:v for k,v in row.items() if chars or not k.startswith('#')} for row in raw]
+ vect=DictVectorizer()
+ vect.fit([items[i] for i in tr])
+ keys=vect.get_feature_names_out().tolist()
+ counts=vect.transform(items)
+ for strength in [0,0.5,1]:
+  idf=np.round((1+np.log((len(tr)+1)/(1+np.asarray((counts[tr]>0).sum(axis=0)).ravel())))**strength,6)
+  X=normalize(counts.multiply(idf)).tocsr()
+  for realWeight in [0.5,1,2,4]:
+   weights=np.where(tr<len(a),1,realWeight)
+   for C in [.2,1,5,20]:
+    for method in ['SVM','Logistic']:
+     clf=(LinearSVC(C=C,fit_intercept=False,random_state=seed,max_iter=4000,dual='auto') if method=='SVM' else LogisticRegression(C=C,fit_intercept=False,max_iter=400,random_state=seed))
+     clf.fit(X[tr],y[tr],sample_weight=weights)
+     coefs=normalize(clf.coef_).round(6)
+     scores=X@coefs.T
+     scale=min([8,12,16,24,32,40],key=lambda t:log_loss(y[d],softmax(scores[d]*t,axis=1),labels=range(9)))
+     v=metrics(scores,d,scale)
+     short=metrics(scores,c,scale)
+     objective=.5*v['macroF1']+.3*v['accuracy']+.2*short['macroF1']
+     run=dict(kind=method,chars=chars,idfPower=strength,realWeight=realWeight,C=C,scale=scale,shortF1=short['macroF1'],objective=objective,**{k:v[k] for k in ('count','correct','macroF1','loss')})
+     runs.append(run)
+     rank=(objective,-v['loss'],-len(keys))
+     if best is None or rank>best[0]:
+      model=dict(version='Relay-Router 3.0',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
+      best=(rank,run,model,scores)
+rank,selection,model,scores=best
+print('Validation winner',selection)
+runs.sort(key=lambda r:(-r['objective'],r['loss']))
+base['previous']=dict(validation=base['validation'][0],real=base['real']['test'],synthetic=base['test']['correct'])
+base.update(samples=len(tr),validation=runs,test=metrics(scores,e,model['scale']))
+base['real']['test']=metrics(scores,f,model['scale'])
+print('Held-out',base['real']['test']['correct'],base['real']['test']['macroF1'],'synthetic',base['test']['correct'])
+for k,v in [('scorecard',base),('router',model)]:
+ (home/(k+'.json')).write_text(json.dumps(v,separators=(',',':')),encoding='utf8')
+# Re-score serialized weights with the actual browser implementation.
+pred=node("const {classify}=require('./src/predict'),m=require('./ml/router.json');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(t=>classify(t,m)[0].i)))",json.dumps(texts))
+assert np.array_equal(pred,scores.argmax(axis=1))

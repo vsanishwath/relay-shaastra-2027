@@ -1,0 +1,530 @@
+{
+  "version": 2,
+  "id": "INC-1043",
+  "title": "Regional export failed",
+  "signal": {
+    "ref": "S1",
+    "component": "Partner file",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Regional export failed",
+    "impact": "high",
+    "delay": 39,
+    "sla": 15,
+    "breach": true
+  },
+  "detected": "Incident",
+  "severity": "SEV 2",
+  "severityWhy": "high business impact · SLA exceeded · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "GCP service",
+  "firstAffected": {
+    "node": "Export service",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Export service",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "BigQuery dataset location switched to EU.",
+        "ref": "E3"
+      },
+      {
+        "text": "BigQuery job failed with a dataset location mismatch.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "GCP service",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "metric",
+          "config"
+        ]
+      },
+      {
+        "name": "SQL transformation",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "run"
+        ]
+      },
+      {
+        "name": "Pipeline scheduling",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "run",
+          "config"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Export service",
+        "Archive job"
+      ],
+      [
+        "Archive job",
+        "Partner file"
+      ],
+      [
+        "Archive job",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Archive job",
+      "Export service"
+    ],
+    "chain": [
+      {
+        "node": "Export service",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Archive job",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Partner file",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Archive job",
+      "Partner file",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/gcp/export.tf",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Check regional health, quota and resource location. Wait for service recovery or correct confirmed configuration drift before retrying.",
+    "risk": "Unbounded retries can consume quota and duplicate jobs.",
+    "validation": "Check provider status and verify a small idempotent job in the expected location.",
+    "rollback": "Retain the previous location and routing policy. Stop retries if errors persist.",
+    "changeObserved": {
+      "before": "location = US",
+      "after": "location = EU",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Export service",
+      "downstream": [
+        {
+          "node": "Archive job",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Partner file",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Partner file",
+      "business": "high",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/gcp/export.tf",
+      "observed": "location = EU",
+      "candidate": "location = US",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Check provider status and verify a small idempotent job in the expected location.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 15 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "config"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [],
+      "canApprove": true
+    },
+    "disposition": "Ready for human review"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Export service",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Export service",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Export service",
+      "state": "change",
+      "message": "BigQuery dataset location switched to EU.",
+      "repo": "data-platform",
+      "path": "gcp/export.tf",
+      "before": "location = US",
+      "after": "location = EU"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Export service",
+      "state": "error",
+      "message": "BigQuery job failed with a dataset location mismatch."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "config",
+      "component": "Export service",
+      "state": "error",
+      "message": "GCS bucket is in US but the dataset is in EU."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Archive job",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Archive job",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Partner file",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Partner file",
+      "state": "error",
+      "message": "Regional export failed"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · GCP service, Pipeline scheduling, SQL transformation",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, config",
+      "refs": [
+        "E3",
+        "E5"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, code, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Diagnose",
+      "action": "GCP service · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 0 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · GCP service · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · GCP service · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude config · GCP service · Moderate confidence · 4 reads",
+      "refs": [
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 13.29,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "config"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "GCP service",
+        "component": "Export service",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "GCP service",
+        "component": "Export service",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "config"
+        ],
+        "domain": "GCP service",
+        "component": "Export service",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "GCP service",
+    "alternative": "Pipeline scheduling",
+    "margin": 2.212751139324027,
+    "terms": [
+      {
+        "word": "location",
+        "delta": 1.6158688726492887
+      },
+      {
+        "word": "dataset",
+        "delta": 1.5714296238080483
+      },
+      {
+        "word": "mismatch",
+        "delta": 0.9744536536999489
+      }
+    ]
+  }
+}

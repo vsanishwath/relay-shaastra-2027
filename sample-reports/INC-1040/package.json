@@ -1,0 +1,553 @@
+{
+  "version": 2,
+  "id": "INC-1040",
+  "title": "Route analytics frozen",
+  "signal": {
+    "ref": "S1",
+    "component": "Operations BI",
+    "time": "2026-12-21T09:46:00.000Z",
+    "message": "Route analytics frozen",
+    "impact": "standard",
+    "delay": 16,
+    "sla": 30,
+    "breach": false
+  },
+  "detected": "Incident",
+  "severity": "SEV 3",
+  "severityWhy": "standard business impact · within SLA · 3 downstream dependencies at risk",
+  "groupedAlerts": [
+    "S1",
+    "E7",
+    "E9"
+  ],
+  "domain": "Application defect",
+  "firstAffected": {
+    "node": "Route parser",
+    "ref": "E4"
+  },
+  "diagnosis": {
+    "component": "Route parser",
+    "confidence": "High",
+    "cause": [
+      {
+        "text": "Application serializer updated to use the new library method.",
+        "ref": "E3"
+      },
+      {
+        "text": "Python traceback. AttributeError in serializer method.",
+        "ref": "E4"
+      }
+    ],
+    "missing": [],
+    "hypotheses": [
+      {
+        "name": "Application defect",
+        "status": "Supported",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "check": [
+          "code",
+          "log"
+        ]
+      },
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "Access & connectivity",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "log"
+        ]
+      }
+    ]
+  },
+  "lineage": {
+    "ref": "G1",
+    "edges": [
+      [
+        "Route parser",
+        "Route events"
+      ],
+      [
+        "Route events",
+        "Operations BI"
+      ],
+      [
+        "Route events",
+        "Audit export"
+      ]
+    ],
+    "upstream": [
+      "Route events",
+      "Route parser"
+    ],
+    "chain": [
+      {
+        "node": "Route parser",
+        "refs": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      {
+        "node": "Route events",
+        "refs": [
+          "E6"
+        ]
+      },
+      {
+        "node": "Operations BI",
+        "refs": [
+          "E8",
+          "S1"
+        ]
+      }
+    ],
+    "downstream": [
+      "Route events",
+      "Operations BI",
+      "Audit export"
+    ]
+  },
+  "recommendation": {
+    "changeRef": "E3",
+    "status": "Proposed · not applied",
+    "target": "data-platform/lib/parser.py",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "proposal": "Reproduce the exception in a fixture. Repair the failing code path or pin the last compatible version.",
+    "risk": "A rollback can reintroduce a different defect.",
+    "validation": "Test the failing input, adjacent edge cases and one complete job in isolation.",
+    "rollback": "Restore the previous tested build and dependency lock.",
+    "changeObserved": {
+      "before": "item.get(\"zone\")",
+      "after": "item.zone",
+      "ref": "E3"
+    },
+    "impact": {
+      "scope": "Route parser",
+      "downstream": [
+        {
+          "node": "Route events",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E6",
+            "E7"
+          ]
+        },
+        {
+          "node": "Operations BI",
+          "state": "Observed signal",
+          "refs": [
+            "G1",
+            "E8",
+            "E9",
+            "S1"
+          ]
+        },
+        {
+          "node": "Audit export",
+          "state": "Dependency only",
+          "refs": [
+            "G1"
+          ]
+        }
+      ],
+      "signal": "Operations BI",
+      "business": "standard",
+      "refs": [
+        "S1",
+        "G1"
+      ]
+    },
+    "preview": {
+      "target": "data-platform/lib/parser.py",
+      "observed": "item.zone",
+      "candidate": "item.get(\"zone\")",
+      "ref": "E3",
+      "label": "Prior value for isolated comparison only"
+    },
+    "riskLevel": "High",
+    "validationCriteria": [
+      "Test the failing input, adjacent edge cases and one complete job in isolation.",
+      "Compare row counts and control totals with a verified baseline.",
+      "Confirm end-to-end freshness within 30 minutes."
+    ],
+    "stopCondition": "Stop on any regression, unexpected access or mismatch. Preserve the previous verified snapshot.",
+    "replay": {
+      "state": "Unavailable",
+      "checks": [],
+      "failed": 0,
+      "passed": 0,
+      "scope": "Supplied aggregate comparisons only. No system or patch ran."
+    },
+    "reviewChecks": {
+      "sources": [
+        "change",
+        "log",
+        "code"
+      ],
+      "verifiedCitations": true,
+      "matchedChange": true,
+      "issues": [],
+      "canApprove": true
+    },
+    "disposition": "Ready for human review"
+  },
+  "evidence": [
+    {
+      "ref": "E1",
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Route parser",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "ref": "E2",
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Route parser",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "ref": "E3",
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Route parser",
+      "state": "change",
+      "message": "Application serializer updated to use the new library method.",
+      "repo": "data-platform",
+      "path": "lib/parser.py",
+      "before": "item.get(\"zone\")",
+      "after": "item.zone"
+    },
+    {
+      "ref": "E4",
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Route parser",
+      "state": "error",
+      "message": "Python traceback. AttributeError in serializer method."
+    },
+    {
+      "ref": "E5",
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "code",
+      "component": "Route parser",
+      "state": "error",
+      "message": "Application code reads an object attribute from a dictionary. Fixture raises the same exception."
+    },
+    {
+      "ref": "E6",
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Route events",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "ref": "E7",
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Route events",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "ref": "E8",
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Operations BI",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "ref": "E9",
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Operations BI",
+      "state": "error",
+      "message": "Route analytics frozen"
+    }
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "stage": "Observe",
+      "action": "Read signal and dependency graph",
+      "refs": [
+        "S1",
+        "G1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Detect",
+      "action": "Read alert, metric, run, log",
+      "refs": [
+        "E2",
+        "E4",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open candidates · Application defect, Infrastructure, Access & connectivity",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read change, code",
+      "refs": [
+        "E3",
+        "E5"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Loop 1 · Cross-check other sources and search for competing explanations",
+      "refs": [],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Read history, config, data, schema",
+      "refs": [
+        "E1"
+      ],
+      "tool": true
+    },
+    {
+      "stage": "Investigate",
+      "action": "Open after cross-check · API dependency",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Diagnose",
+      "action": "Application defect · Supported / API dependency · Unsupported / Infrastructure · Unsupported / Access & connectivity · Unsupported",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Investigate",
+      "action": "Compare with training history · 0 contextual matches. No votes added.",
+      "refs": [],
+      "tool": true
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change · Application defect · Moderate confidence · 4 reads",
+      "refs": [
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude log · Application defect · Moderate confidence · 4 reads",
+      "refs": [
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude code · Application defect · Moderate confidence · 4 reads",
+      "refs": [
+        "E5"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Sensitivity",
+      "action": "Exclude change + log · Undetermined · Low confidence · 4 reads",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Recommend",
+      "action": "Proposed · not applied",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Validate",
+      "action": "Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review",
+      "refs": [
+        "S1",
+        "G1",
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
+      "stage": "Review",
+      "action": "Awaiting engineer decision. No execution capability.",
+      "refs": [],
+      "tool": false
+    }
+  ],
+  "usage": {
+    "model": "Relay-Router 3.0",
+    "kind": "SVM",
+    "seed": 2701,
+    "tokens": 0,
+    "externalServices": [],
+    "toolCalls": 21,
+    "elapsedMs": 12.62,
+    "baseReads": 4,
+    "replayReads": 16
+  },
+  "review": {
+    "decision": "Pending",
+    "applied": false
+  },
+  "precedents": [],
+  "stability": {
+    "types": [
+      "change",
+      "log",
+      "code"
+    ],
+    "singles": 3,
+    "retained": 3,
+    "firstBreak": [
+      "change",
+      "log"
+    ],
+    "checks": [
+      {
+        "removed": [
+          "change"
+        ],
+        "domain": "Application defect",
+        "component": "Route parser",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": false,
+        "gaps": [
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "log"
+        ],
+        "domain": "Application defect",
+        "component": "Route parser",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "code"
+        ],
+        "domain": "Application defect",
+        "component": "Route parser",
+        "confidence": "Moderate",
+        "stable": true,
+        "targetRetained": true,
+        "gaps": [],
+        "toolCalls": 4
+      },
+      {
+        "removed": [
+          "change",
+          "log"
+        ],
+        "domain": "Undetermined",
+        "component": null,
+        "confidence": "Low",
+        "stable": false,
+        "targetRetained": false,
+        "gaps": [
+          "A second source that independently supports the same mechanism",
+          "A verified repository and path for the implicated change"
+        ],
+        "toolCalls": 4
+      }
+    ]
+  },
+  "routing": {
+    "ref": "E4",
+    "leader": "Application defect",
+    "alternative": "Infrastructure",
+    "margin": 6.841414370070741,
+    "terms": [
+      {
+        "word": "traceback",
+        "delta": 1.6284246488216039
+      },
+      {
+        "word": "attribute",
+        "delta": 1.5172877289319562
+      },
+      {
+        "word": "method",
+        "delta": 1.2370736115711294
+      },
+      {
+        "word": "serializer",
+        "delta": 1.2265293256090775
+      }
+    ]
+  }
+}

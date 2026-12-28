@@ -1,0 +1,102 @@
+{
+  "id": "INC-1045",
+  "title": "Daily inventory missing",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Inventory",
+    "message": "Daily inventory missing",
+    "delay": 54,
+    "sla": 60,
+    "impact": "high"
+  },
+  "edges": [
+    [
+      "Task scheduler",
+      "Stock ingest"
+    ],
+    [
+      "Stock ingest",
+      "Inventory"
+    ],
+    [
+      "Stock ingest",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "Task scheduler",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "Task scheduler",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "Task scheduler",
+      "state": "change",
+      "message": "Scheduler paused during backfill window.",
+      "repo": "data-platform",
+      "path": "dags/stock.py",
+      "before": "paused = False",
+      "after": "paused = True"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "Task scheduler",
+      "state": "error",
+      "message": "DAG stalled. Scheduler missed two task triggers."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "run",
+      "component": "Task scheduler",
+      "state": "error",
+      "message": "Last scheduled run skipped. Executor queue empty."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Stock ingest",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Stock ingest",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Inventory",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Inventory",
+      "state": "error",
+      "message": "Daily inventory missing"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}

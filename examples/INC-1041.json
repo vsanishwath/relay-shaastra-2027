@@ -1,0 +1,102 @@
+{
+  "id": "INC-1041",
+  "title": "Customer totals doubled",
+  "signal": {
+    "time": "2026-12-21T09:46:00.000Z",
+    "component": "Growth BI",
+    "message": "Customer totals doubled",
+    "delay": 23,
+    "sla": 45,
+    "impact": "standard"
+  },
+  "edges": [
+    [
+      "CRM extract",
+      "Customer model"
+    ],
+    [
+      "Customer model",
+      "Growth BI"
+    ],
+    [
+      "Customer model",
+      "Audit export"
+    ]
+  ],
+  "events": [
+    {
+      "time": "2026-12-21T07:00:00.000Z",
+      "source": "history",
+      "component": "CRM extract",
+      "state": "info",
+      "message": "Prior review requested a comparison against the last successful batch."
+    },
+    {
+      "time": "2026-12-21T09:00:00.000Z",
+      "source": "run",
+      "component": "CRM extract",
+      "state": "ok",
+      "message": "Previous run completed within its service target."
+    },
+    {
+      "time": "2026-12-21T09:05:00.000Z",
+      "source": "change",
+      "component": "CRM extract",
+      "state": "change",
+      "message": "Source export switched to overlapping batches.",
+      "repo": "data-platform",
+      "path": "sources/crm.yaml",
+      "before": "overlap: 0",
+      "after": "overlap: 1"
+    },
+    {
+      "time": "2026-12-21T09:07:00.000Z",
+      "source": "log",
+      "component": "CRM extract",
+      "state": "error",
+      "message": "Data quality check rejected duplicate keys in the latest source batch."
+    },
+    {
+      "time": "2026-12-21T09:08:00.000Z",
+      "source": "data",
+      "component": "CRM extract",
+      "state": "error",
+      "message": "Uniqueness test counted 412 duplicate rows in 8,140 records."
+    },
+    {
+      "time": "2026-12-21T09:12:00.000Z",
+      "source": "run",
+      "component": "Customer model",
+      "state": "error",
+      "message": "Refresh blocked while waiting for upstream output."
+    },
+    {
+      "time": "2026-12-21T09:24:00.000Z",
+      "source": "alert",
+      "component": "Customer model",
+      "state": "error",
+      "message": "Refresh missed its scheduled interval."
+    },
+    {
+      "time": "2026-12-21T09:27:00.000Z",
+      "source": "metric",
+      "component": "Growth BI",
+      "state": "error",
+      "message": "No new publication since the prior batch."
+    },
+    {
+      "time": "2026-12-21T09:31:00.000Z",
+      "source": "alert",
+      "component": "Growth BI",
+      "state": "error",
+      "message": "Customer totals doubled"
+    },
+    {
+      "time": "2026-12-21T09:34:00.000Z",
+      "source": "log",
+      "component": "Sandbox runner",
+      "state": "error",
+      "message": "Disk capacity exceeded on unrelated test node."
+    }
+  ]
+}
