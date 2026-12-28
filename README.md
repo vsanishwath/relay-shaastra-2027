@@ -2,6 +2,8 @@
 
 **Shaastra 2027 · IITM FedEx SMART Center · Levels 1 and 2**
 
+**[Open the live prototype](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)** · [Start the incident stream](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#stream) · [Review a blocked proposal](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-1)
+
 An alert says a dashboard is late. Relay follows its dependencies, compares competing explanations and shows the records behind each claim. An engineer reviews the proposed change, its risks and its rollback plan. Every decision closes the review. Relay has no execution path into the source environment.
 
 [Design PDF](docs/Relay-design.pdf) · [Sample review](sample-reports/INC-1048/package.json) · [Evaluation](docs/validation.md) · [Usage declaration](docs/usage.md)
