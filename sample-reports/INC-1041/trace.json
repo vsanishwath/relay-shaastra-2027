@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Data quality, Pipeline scheduling, Infrastructure",
+    "action": "Open candidates · Data quality, SQL transformation, Infrastructure",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open after cross-check · API dependency, Access & connectivity",
+    "action": "Open after cross-check · Access & connectivity",
     "refs": [
       "E4",
       "E5",
@@ -64,7 +64,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Data quality · Supported / API dependency · Unsupported / Access & connectivity · Unsupported / Pipeline scheduling · Unsupported / Infrastructure · Unsupported",
+    "action": "Data quality · Supported / Access & connectivity · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
     "refs": [
       "E3",
       "E4",

@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · SQL transformation, Infrastructure, Application defect",
+    "action": "Open candidates · SQL transformation, Application defect, Access & connectivity",
     "refs": [
       "E4"
     ],
@@ -53,18 +53,8 @@
     "tool": true
   },
   {
-    "stage": "Investigate",
-    "action": "Open after cross-check · Data quality",
-    "refs": [
-      "E4",
-      "E5",
-      "E3"
-    ],
-    "tool": false
-  },
-  {
     "stage": "Diagnose",
-    "action": "SQL transformation · Supported / Data quality · Unsupported / Infrastructure · Unsupported / Application defect · Unsupported",
+    "action": "SQL transformation · Supported / Application defect · Unsupported / Access & connectivity · Unsupported",
     "refs": [
       "E3",
       "E4",

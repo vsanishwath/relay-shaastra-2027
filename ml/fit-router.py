@@ -21,11 +21,20 @@ if 'previous' in base:
 seed=2701
 def rows(split,real):
  return [(r['text'],r['y']) for r in cloud if r['split']==split] if real else [(t,y) for y,group in enumerate(corpus[split]) for t in group]
-sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True)]
+audit=json.loads((Path(sys.argv[1])/'audit.json').read_text(encoding='utf8'))
+sql=json.loads((home/'duckdb.json').read_text())
+air=json.loads((home/'airflow.json').read_text())
+def issues(split):return [(' '.join(r['terms']),r['y']) for r in air if r['split']==split]
+longer=json.loads((Path(sys.argv[1])/'longer.json').read_text(encoding='utf8'))
+def cues(rows):return node("console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/concepts'))))",json.dumps(rows))
+weak=[]
+for r,counts in zip(longer,cues([r['text'] for r in longer])):
+ if sum(counts)>0 and max(counts)==sum(counts):weak.append((r['text'],int(np.argmax(counts))))
+sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True),issues('train')+[(' '.join(r['terms']),r['y']) for r in sql],weak,issues('test'),[(r['text'],r['y']) for r in audit]]
 texts,labels=zip(*sum(sets,[]))
 indices=np.split(np.arange(len(labels)),np.cumsum(list(map(len,sets)))[:-1])
-a,b,c,d,e,f=indices
-tr=np.r_[a,b]
+a,b,c,d,e,f,g,h,j,audit_ix=indices
+tr=np.r_[a,b,g,h]
 y=np.array(labels)
 raw=node("const {terms}=require('./src/predict');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(t=>Object.fromEntries(terms(t,true)))))",json.dumps(texts))
 def metrics(scores,ix,scale):
@@ -35,8 +44,13 @@ def metrics(scores,ix,scale):
  return dict(count=len(ix),correct=int(sum(pred==actual)),accuracy=float(accuracy_score(actual,pred)),macroF1=float(f1_score(actual,pred,labels=np.unique(actual),average='macro')),loss=float(log_loss(actual,probs,labels=range(9))),matrix=confusion_matrix(actual,pred,labels=range(9)).tolist())
 runs=[]
 best=None
-for chars in [False,True]:
+concepts=cues(texts)
+chars=False
+for cueWeight in [.5,1,2,4,8]:
  items=[{k:v for k,v in row.items() if chars or not k.startswith('#')} for row in raw]
+ for item,values in zip(items,concepts):
+  for i,n in enumerate(values):
+   if n:item['domain '+str(i+1)]=float(cueWeight*np.sqrt(n))
  vect=DictVectorizer()
  vect.fit([items[i] for i in tr])
  keys=vect.get_feature_names_out().tolist()
@@ -44,9 +58,10 @@ for chars in [False,True]:
  for strength in [0,0.5,1]:
   idf=np.round((1+np.log((len(tr)+1)/(1+np.asarray((counts[tr]>0).sum(axis=0)).ravel())))**strength,6)
   X=normalize(counts.multiply(idf)).tocsr()
-  for realWeight in [0.5,1,2,4]:
+  for realWeight in [.5,1,2]:
    weights=np.where(tr<len(a),1,realWeight)
-   for C in [.2,1,5,20]:
+   weights=np.where(tr>=g[0],.4,weights)
+   for C in [.2,1,5]:
     for method in ['SVM','Logistic']:
      clf=(LinearSVC(C=C,fit_intercept=False,random_state=seed,max_iter=4000,dual='auto') if method=='SVM' else LogisticRegression(C=C,fit_intercept=False,max_iter=400,random_state=seed))
      clf.fit(X[tr],y[tr],sample_weight=weights)
@@ -56,11 +71,11 @@ for chars in [False,True]:
      v=metrics(scores,d,scale)
      short=metrics(scores,c,scale)
      objective=.5*v['macroF1']+.3*v['accuracy']+.2*short['macroF1']
-     run=dict(kind=method,chars=chars,idfPower=strength,realWeight=realWeight,C=C,scale=scale,shortF1=short['macroF1'],objective=objective,**{k:v[k] for k in ('count','correct','macroF1','loss')})
+     run=dict(cueWeight=cueWeight,kind=method,chars=chars,idfPower=strength,realWeight=realWeight,C=C,scale=scale,shortF1=short['macroF1'],objective=objective,**{k:v[k] for k in ('count','correct','macroF1','loss')})
      runs.append(run)
      rank=(objective,-v['loss'],-len(keys))
      if best is None or rank>best[0]:
-      model=dict(version='Relay-Router 3.0',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
+      model=dict(cueWeight=cueWeight,version='Relay-Router 3.1',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
       best=(rank,run,model,scores)
 rank,selection,model,scores=best
 print('Validation winner',selection)
@@ -68,6 +83,12 @@ runs.sort(key=lambda r:(-r['objective'],r['loss']))
 base['previous']=dict(validation=base['validation'][0],real=base['real']['test'],synthetic=base['test']['correct'])
 base.update(samples=len(tr),validation=runs,test=metrics(scores,e,model['scale']))
 base['real']['test']=metrics(scores,f,model['scale'])
+base['airflow']=dict(train=len(g)-len(sql),test=metrics(scores,j,model['scale']))
+base['audit']=metrics(scores,audit_ix,model['scale'])
+print('Additional audit',base['audit']['correct'],len(audit_ix))
+base['weak']=len(h)
+base['duckdb']=len(sql)
+print('Airflow',base['airflow']['test']['correct'],len(j),'weak',len(h))
 print('Held-out',base['real']['test']['correct'],base['real']['test']['macroF1'],'synthetic',base['test']['correct'])
 for k,v in [('scorecard',base),('router',model)]:
  (home/(k+'.json')).write_text(json.dumps(v,separators=(',',':')),encoding='utf8')

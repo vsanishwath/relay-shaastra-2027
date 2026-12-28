@@ -13,7 +13,7 @@ for(const s of data){
  const signal=scan(s.values,model)
  const x=features(s.values,200)
  const forest=predict(x,{...model,policy:null})
- assert.equal(signal.scores[200],model.policy.weight*forest+(1-model.policy.weight)*x[14]/(x[14]+model.policy.k))
+ assert.equal(predict(x,model),model.policy.weight*forest+(1-model.policy.weight)*x[14]/(x[14]+model.policy.k))
  const expected=report.test.bySeries.find(r=>r.id===s.id)
  assert.deepEqual(signal.alerts,expected.alerts)
  const matched=new Set(),detect=monitor(),stream=[]
@@ -32,7 +32,17 @@ for(const s of data){
  }
 }
 assert.equal(hits,report.test.hits);assert.equal(falseAlarms,report.test.falseAlarms)
-assert.equal(model.threshold,report.calibration.best.threshold)
+assert.equal(model.threshold,report.test.threshold)
+assert.equal(report.comparison.hybrid.threshold,report.calibration.best.threshold)
+const keys=new Set(ann.map(x=>x.key))
+assert(require('../ml/audit-labels').every(x=>!keys.has(x.key)))
+for(const split of [stats.audit,stats.airflow.test,stats.real.test]){
+ assert.equal(split.correct,split.matrix.reduce((a,r,i)=>a+r[i],0))
+ assert.equal(split.count,split.matrix.flat().reduce((a,b)=>a+b))
+}
+const router=require('../ml/router'),{classify}=require('../src/predict')
+const air=require('../ml/airflow').filter(x=>x.split==='test')
+assert.equal(air.filter(r=>classify(r.terms.join(' '),router)[0].i===r.y).length,stats.airflow.test.correct)
 let series=0,points=0
 for(const group of Object.values(report.external)){
  series+=group.hybrid.bySeries.length

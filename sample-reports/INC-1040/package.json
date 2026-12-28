@@ -54,30 +54,21 @@
         ]
       },
       {
+        "name": "Pipeline scheduling",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "run",
+          "config"
+        ]
+      },
+      {
         "name": "API dependency",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "log",
           "metric"
-        ]
-      },
-      {
-        "name": "Infrastructure",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
-          "metric"
-        ]
-      },
-      {
-        "name": "Access & connectivity",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
-          "log"
         ]
       }
     ]
@@ -324,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Application defect, Infrastructure, Access & connectivity",
+      "action": "Open candidates · Application defect, Pipeline scheduling, API dependency",
       "refs": [
         "E4"
       ],
@@ -354,18 +345,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · API dependency",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "Application defect · Supported / API dependency · Unsupported / Infrastructure · Unsupported / Access & connectivity · Unsupported",
+      "action": "Application defect · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -442,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.62,
+    "elapsedMs": 13.38,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -529,24 +510,24 @@
   "routing": {
     "ref": "E4",
     "leader": "Application defect",
-    "alternative": "Infrastructure",
-    "margin": 6.841414370070741,
+    "alternative": "Pipeline scheduling",
+    "margin": 9.623748914593463,
     "terms": [
       {
-        "word": "traceback",
-        "delta": 1.6284246488216039
+        "word": "domain 9",
+        "delta": 7.543418570014349
       },
       {
         "word": "attribute",
-        "delta": 1.5172877289319562
+        "delta": 0.8477942396082516
       },
       {
         "word": "method",
-        "delta": 1.2370736115711294
+        "delta": 0.5083835649215497
       },
       {
-        "word": "serializer",
-        "delta": 1.2265293256090775
+        "word": "error",
+        "delta": 0.3876225033520307
       }
     ]
   }

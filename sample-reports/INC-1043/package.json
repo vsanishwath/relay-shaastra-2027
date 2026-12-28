@@ -54,12 +54,21 @@
         ]
       },
       {
-        "name": "SQL transformation",
+        "name": "Access & connectivity",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "code",
-          "run"
+          "config",
+          "log"
+        ]
+      },
+      {
+        "name": "Schema drift",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "schema",
+          "code"
         ]
       },
       {
@@ -315,7 +324,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · GCP service, Pipeline scheduling, SQL transformation",
+      "action": "Open candidates · GCP service, Access & connectivity, Pipeline scheduling",
       "refs": [
         "E4"
       ],
@@ -345,8 +354,18 @@
       "tool": true
     },
     {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Schema drift",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
       "stage": "Diagnose",
-      "action": "GCP service · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
+      "action": "GCP service · Supported / Access & connectivity · Unsupported / Schema drift · Unsupported / Pipeline scheduling · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +442,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 13.29,
+    "elapsedMs": 12.75,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -510,20 +529,24 @@
   "routing": {
     "ref": "E4",
     "leader": "GCP service",
-    "alternative": "Pipeline scheduling",
-    "margin": 2.212751139324027,
+    "alternative": "Access & connectivity",
+    "margin": 11.943087207083103,
     "terms": [
       {
-        "word": "location",
-        "delta": 1.6158688726492887
+        "word": "domain 4",
+        "delta": 11.03328171107058
       },
       {
         "word": "dataset",
-        "delta": 1.5714296238080483
+        "delta": 0.5657340399639635
       },
       {
         "word": "mismatch",
-        "delta": 0.9744536536999489
+        "delta": 0.3350592225546619
+      },
+      {
+        "word": "location",
+        "delta": 0.05817065394887993
       }
     ]
   }

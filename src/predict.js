@@ -1,3 +1,9 @@
+const cues=require('./concepts')
+function inputs(text,m){
+ const xs=terms(text,m.chars)
+ if(m.cueWeight)cues(text).forEach((n,i)=>{if(n)xs.set('domain '+(i+1),m.cueWeight*Math.sqrt(n))})
+ return xs
+}
 function terms(text,chars){
  const words=text.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().match(/[a-z]+|[0-9]{3}/g)||[]
  const out=new Map()
@@ -24,15 +30,15 @@ function scores(xs,m){
  return a
 }
 function classify(text,m){
- const xs=vector(terms(text,m.chars),m), raw=scores(xs,m), max=Math.max(...raw)
+ const xs=vector(inputs(text,m),m), raw=scores(xs,m), max=Math.max(...raw)
  const e=raw.map(v=>Math.exp((v-max)*m.scale)),sum=e.reduce((a,b)=>a+b)
  return e.map((v,i)=>({i,p:v/sum})).sort((a,b)=>b.p-a.p)
 }
 // Exact per-word contributions to the winning vs runner-up linear margin.
 function explain(text,m){
- const ordered=classify(text,m),xs=vector(terms(text,m.chars),m)
+ const ordered=classify(text,m),xs=vector(inputs(text,m),m)
  const [a,b]=ordered
  const rows=xs.map(([word,x])=>({word,delta:x*(m.weights[word][a.i]-m.weights[word][b.i])*m.scale}))
  return {leader:a.i,next:b.i,margin:rows.reduce((s,r)=>s+r.delta,0),terms:rows.filter(x=>x.delta>0).sort((u,v)=>v.delta-u.delta).slice(0,4)}
 }
-module.exports={terms,vector,scores,classify,explain}
+module.exports={terms,inputs,vector,scores,classify,explain}

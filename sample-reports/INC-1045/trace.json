@@ -24,7 +24,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Pipeline scheduling, Infrastructure, Access & connectivity",
+    "action": "Open candidates · Pipeline scheduling, Infrastructure, Schema drift",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open after cross-check · Data quality",
+    "action": "Open after cross-check · API dependency",
     "refs": [
       "E4",
       "E5",
@@ -64,7 +64,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Data quality · Unsupported / Access & connectivity · Unsupported",
+    "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / API dependency · Unsupported / Schema drift · Unsupported",
     "refs": [
       "E3",
       "E4",

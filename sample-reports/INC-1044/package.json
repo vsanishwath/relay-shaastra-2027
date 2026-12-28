@@ -54,29 +54,20 @@
         ]
       },
       {
-        "name": "Data quality",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "data",
-          "schema"
-        ]
-      },
-      {
-        "name": "Infrastructure",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
-          "metric"
-        ]
-      },
-      {
         "name": "Application defect",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "code",
+          "log"
+        ]
+      },
+      {
+        "name": "Access & connectivity",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
           "log"
         ]
       }
@@ -324,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · SQL transformation, Infrastructure, Application defect",
+      "action": "Open candidates · SQL transformation, Application defect, Access & connectivity",
       "refs": [
         "E4"
       ],
@@ -354,18 +345,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · Data quality",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "SQL transformation · Supported / Data quality · Unsupported / Infrastructure · Unsupported / Application defect · Unsupported",
+      "action": "SQL transformation · Supported / Application defect · Unsupported / Access & connectivity · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -442,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 13.92,
+    "elapsedMs": 13.31,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -541,24 +522,24 @@
   "routing": {
     "ref": "E4",
     "leader": "SQL transformation",
-    "alternative": "Infrastructure",
-    "margin": 5.872397982371949,
+    "alternative": "Application defect",
+    "margin": 18.492181678259183,
     "terms": [
       {
-        "word": "query",
-        "delta": 2.8940421474797535
+        "word": "domain 3",
+        "delta": 16.53629501952287
       },
       {
         "word": "division",
-        "delta": 1.500380019707528
+        "delta": 0.9912162989263379
       },
       {
         "word": "zero",
-        "delta": 1.500380019707528
+        "delta": 0.9912162989263379
       },
       {
-        "word": "select",
-        "delta": 1.047372290405954
+        "word": "query",
+        "delta": 0.2543597959309744
       }
     ]
   }

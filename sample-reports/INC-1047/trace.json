@@ -53,18 +53,8 @@
     "tool": true
   },
   {
-    "stage": "Investigate",
-    "action": "Open after cross-check · Access & connectivity",
-    "refs": [
-      "E4",
-      "E5",
-      "E3"
-    ],
-    "tool": false
-  },
-  {
     "stage": "Diagnose",
-    "action": "API dependency · Supported / Infrastructure · Unsupported / Access & connectivity · Unsupported / GCP service · Unsupported",
+    "action": "API dependency · Supported / GCP service · Unsupported / Infrastructure · Unsupported",
     "refs": [
       "E3",
       "E4",

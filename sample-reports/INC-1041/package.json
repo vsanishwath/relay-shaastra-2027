@@ -54,15 +54,6 @@
         ]
       },
       {
-        "name": "API dependency",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "log",
-          "metric"
-        ]
-      },
-      {
         "name": "Access & connectivity",
         "status": "Unsupported",
         "refs": [],
@@ -72,12 +63,12 @@
         ]
       },
       {
-        "name": "Pipeline scheduling",
+        "name": "SQL transformation",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "run",
-          "config"
+          "code",
+          "run"
         ]
       },
       {
@@ -333,7 +324,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Data quality, Pipeline scheduling, Infrastructure",
+      "action": "Open candidates · Data quality, SQL transformation, Infrastructure",
       "refs": [
         "E4"
       ],
@@ -364,7 +355,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open after cross-check · API dependency, Access & connectivity",
+      "action": "Open after cross-check · Access & connectivity",
       "refs": [
         "E4",
         "E5",
@@ -374,7 +365,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Data quality · Supported / API dependency · Unsupported / Access & connectivity · Unsupported / Pipeline scheduling · Unsupported / Infrastructure · Unsupported",
+      "action": "Data quality · Supported / Access & connectivity · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -451,13 +442,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.4,
+    "elapsedMs": 12.66,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -538,24 +529,24 @@
   "routing": {
     "ref": "E4",
     "leader": "Data quality",
-    "alternative": "Pipeline scheduling",
-    "margin": 6.536320932604155,
+    "alternative": "SQL transformation",
+    "margin": 6.7363662140112055,
     "terms": [
       {
+        "word": "domain 8",
+        "delta": 5.279790575257494
+      },
+      {
         "word": "source",
-        "delta": 1.8786271324719153
+        "delta": 0.8620743282056588
       },
       {
-        "word": "keys",
-        "delta": 1.3711125754385236
+        "word": "batch",
+        "delta": 0.4103275039296129
       },
       {
-        "word": "quality",
-        "delta": 1.2407006662680304
-      },
-      {
-        "word": "check",
-        "delta": 1.1621850688919755
+        "word": "data",
+        "delta": 0.12972311867120961
       }
     ]
   }

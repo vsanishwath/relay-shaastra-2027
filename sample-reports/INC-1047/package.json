@@ -54,30 +54,21 @@
         ]
       },
       {
-        "name": "Infrastructure",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
-          "metric"
-        ]
-      },
-      {
-        "name": "Access & connectivity",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
-          "log"
-        ]
-      },
-      {
         "name": "GCP service",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "metric",
           "config"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "config",
+          "metric"
         ]
       }
     ]
@@ -388,18 +379,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · Access & connectivity",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "API dependency · Supported / Infrastructure · Unsupported / Access & connectivity · Unsupported / GCP service · Unsupported",
+      "action": "API dependency · Supported / GCP service · Unsupported / Infrastructure · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -477,13 +458,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.23,
+    "elapsedMs": 12.61,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -602,23 +583,23 @@
     "ref": "E4",
     "leader": "API dependency",
     "alternative": "GCP service",
-    "margin": 5.699534830519889,
+    "margin": 4.336648655348434,
     "terms": [
       {
-        "word": "retry",
-        "delta": 2.185500356049825
+        "word": "domain 7",
+        "delta": 3.655504522618021
       },
       {
-        "word": "429",
-        "delta": 1.6834272986340673
+        "word": "retry",
+        "delta": 0.8039454049878777
       },
       {
         "word": "http",
-        "delta": 1.5238363466004228
+        "delta": 0.22882404942317636
       },
       {
-        "word": "endpoint",
-        "delta": 0.3067708292355736
+        "word": "429",
+        "delta": 0.13734119358388966
       }
     ]
   }

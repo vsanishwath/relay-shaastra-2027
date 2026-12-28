@@ -18,7 +18,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · API dependency, Application defect, Schema drift",
+    "action": "Open candidates · Application defect, Schema drift, API dependency",
     "refs": [
       "S1"
     ],
@@ -26,7 +26,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Read change",
+    "action": "Read change, code",
     "refs": [],
     "tool": true
   },
@@ -38,13 +38,13 @@
   },
   {
     "stage": "Investigate",
-    "action": "Read history, code, config, data, schema",
+    "action": "Read history, config, data, schema",
     "refs": [],
     "tool": true
   },
   {
     "stage": "Diagnose",
-    "action": "API dependency · Unsupported / Application defect · Unsupported / Schema drift · Unsupported",
+    "action": "Application defect · Unsupported / Schema drift · Unsupported / API dependency · Unsupported",
     "refs": [],
     "tool": false
   },

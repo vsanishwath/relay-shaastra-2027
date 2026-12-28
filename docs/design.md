@@ -1,5 +1,5 @@
 # Relay engineering design
-Version 3.0 • 28 December 2026
+Version 3.1 • 28 December 2026
 
 ## System boundary
 
@@ -29,7 +29,7 @@ A single primary cause, one path and one time window can miss concurrent inciden
 
 ### Historical incident routing
 
-Relay-Router 3.0 uses a linear SVM with normalized coefficients. Training uses 265 older CloudIR-Bench reports and 180 synthetic fragments. Selection compares 192 candidates on 37 real and 36 synthetic messages. On 50 later cause descriptions, matches rose from 26 to 29 and macro F1 from 0.422 to 0.454. Provisional labels and repeated evaluation limit this comparison. Word contributions explain the first error ranking only.
+Relay-Router 3.1 fits logistic regression to word and domain cues. Training uses 265 CloudIR reports, 57 weakly labeled excerpts, 117 public issue titles and 180 synthetic fragments. It matched 40/50 on a reused benchmark, 32/43 on additional reports and 16/28 on later Airflow titles. Labels are provisional. Word and domain contributions explain the first classification.
 
 ### Evidence sensitivity
 
@@ -41,7 +41,7 @@ Search only training records within the proposed domain. Rank by normalized over
 
 ### Streaming detector
 
-The Extra Trees detector consumes 21 features from 12, 48 and 96 prior measurements plus the current point. Average its score with z/(z+2) for absolute 96-point deviation z. Use a 0.669926 threshold and 72-reading cooldown. Ten AWS series trained the model, three guided model selection and four were reserved for testing. An alarm supplies one observation and cannot independently justify a root cause.
+Extra Trees and local deviation track 96 readings. Up to 1,024 prior values establish the range and jump scale. Smooth metrics also use recurring patterns. Alert at 0.67 with a 120-reading cooldown. An alarm counts as one observation and needs independent evidence.
 
 ### Threshold sensitivity
 
@@ -49,7 +49,7 @@ The browser recomputes a score after replacing one reading with the median of it
 
 ### Evaluation limits
 
-Six reference windows produced four matches and five extra alarms. The rolling z-score baseline had five matches and 20 extra alarms. Continue to use independent SLA checks. The validation report documents data licenses, the test split and scoring rules.
+The updated policy matched six AWS windows with three extra alerts. Other series produced 72/80 with 487 extras. We reviewed these benchmarks during development. Retain SLA checks and independent validation before use.
 
 ## Remediation and approval controls
 

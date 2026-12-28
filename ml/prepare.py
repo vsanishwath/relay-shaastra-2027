@@ -12,11 +12,15 @@ def load(name,sha):
 def save(p,a):
  p.write_text(json.dumps(a,separators=(',',':'),ensure_ascii=False),encoding='utf-8')
 z=load('CloudIR','4296dd5e10a04b49c5ac93a5964fbff703771c0c')
+# Longer historical accounts, separated from the original short reports.
+longer=[]
 rows=[]
 for f in z.namelist():
  if '/datasets/' not in f or not f.endswith('json'):continue
  for k,d in json.loads(z.read(f)).items():
   cause=' '.join(str(d.get('root_cause') or '').split())
+  if d['start_time'][:10]<'2024-02-10' and len(cause)>350 and 'http' not in cause:
+   longer.append(dict(key=k,text=cause[:350],date=d['start_time'][:10]))
   if 32<=len(cause)<=350 and 'http' not in cause:rows.append((d['start_time'],f.split('/')[-1][:-5],k,cause))
 rows.sort()
 assert len(rows)==519
@@ -49,6 +53,30 @@ for y,indices in groups.items():
   added.append(dict(provider=provider,key=key,date=t[:10],text=text,y=y-1,split='train'))
 records=sorted(records+added,key=lambda x:x['date'])
 assert len(records)==352
+extra_rows=[]
+for r in longer:
+ norm=re.sub('[^a-z ]','',r['text'].lower())
+ if any(SequenceMatcher(None,norm,n).quick_ratio()>=.8 and SequenceMatcher(None,norm,n).ratio()>=.8 for n in seen):continue
+ seen.append(norm)
+ extra_rows.append(r)
+save(tmp/'longer.json',extra_rows)
+# Additional audit frozen after development. Indices refer to descending dates.
+prior=[r['text'].lower() for r in records]
+audit=[]
+for f in sorted(z.namelist()):
+ if '/datasets/' not in f or not f.endswith('json'):continue
+ for k,row in json.loads(z.read(f)).items():
+  t=' '.join(str(row.get('root_cause') or '').split())
+  if row['start_time'][:10]<'2024-06-20' or not 32<=len(t)<=350 or 'http' in t:continue
+  if any(SequenceMatcher(None,t.lower(),v).quick_ratio()>=.78 and SequenceMatcher(None,t.lower(),v).ratio()>=.78 for v in prior):continue
+  prior.append(t.lower())
+  audit.append(dict(key=k,date=row['start_time'][:10],text=t))
+audit.sort(key=lambda r:r['date'],reverse=True)
+tags=[6,5,5,5,5,9,6,5,7,7,6,5,7,9,5,6,9,None,6,9,5,6,6,5,6,6,1,5,6,7,9,5,6,6,9,9,7,None,1,7,7,6,5,6,9]
+assert len(tags)==len(audit)
+audit=[dict(r,y=y-1) for r,y in zip(audit,tags) if y]
+save(tmp/'audit.json',audit)
+save(home/'audit-labels.json',[{k:v for k,v in r.items() if k!='text'} for r in audit])
 save(tmp/'cloud.json',records)
 save(home/'annotations.json',[{k:v for k,v in r.items() if k!='text'} for r in records])
 for split in ('train','validation','test'):

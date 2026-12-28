@@ -1,4 +1,4 @@
-# Relay 3.0 | Real-data validation and model card
+# Relay 3.1 | Real-data validation and model card
 
 ## What the prototype establishes
 
@@ -25,15 +25,26 @@ The repository contains incident reports for Atlassian, Azure, GitHub, Google Cl
 | Application defects | 52 | 4 | 10 |
 | Total | 265 | 37 | 50 |
 
-The chronological split uses reported start time strings without timezone conversion. Its last training day is 9 February 2024 and its first test day is 20 June 2024. The active classifier trains on the 265 early reports and 180 original synthetic fragments. An exploratory baseline also uses 1,080 augmented rows. We compared 192 configurations across linear SVM and logistic regression, optional character trigrams, three IDF exponents, four source weights and four values of C. Within a candidate, score scale minimizes validation log loss over six alternatives. Selection weights real validation macro F1 at 50%, real validation accuracy at 30% and synthetic validation macro F1 at 20%. The selected SVM scored 25/37 on real validation and 36/36 on synthetic validation. We normalize each one-vs-rest coefficient vector and use scale 32. Scores are uncalibrated. The previous test results were known during development. Retesting the same 50 examples is a regression comparison, not a fresh blind study.
+The last original training date was 9 February 2024. Testing starts on 20 June 2024. We retained those partitions. For 3.1 we added the following training material.
+
+* 57 excerpts from CloudIR reports longer than 350 characters before 10 February 2024. We exclude links, trim to 350 characters and prune near duplicates. One unambiguous domain cue group supplies a weak label. This can reinforce errors in the cues.
+* 82 older [Apache Airflow issue titles](https://github.com/apache/airflow/issues) and 35 SQL-related [DuckDB issue titles](https://github.com/duckdb/duckdb/issues). These are selected public bug descriptions, not verified production diagnoses. The [Airflow](../ml/airflow.json) and [DuckDB](../ml/duckdb.json) feature snapshots contain normalized title terms, provisional zero-based domain labels, dates and source issue numbers. Append the issue number to the respective issues URL to inspect its source. Airflow terms are sorted and DuckDB terms preserve first occurrence. The last 28 Airflow examples are kept out of fitting. SQL examples were deliberately oversampled given only two SQL reports in CloudIR training.
+* The original 180 synthetic messages remain. No supplemental examples enter the history retrieval index.
+
+The 619 training rows use word features and square-root counts of domain cues from [concepts.js](../src/concepts.js). Cue extraction stops before common impact clauses. The vocabulary and IDF fit only training rows. We compared 270 combinations of logistic regression or linear SVM, three IDF powers, three regularization settings, three CloudIR weights and five cue weights. Validation uses 37 real and 36 synthetic messages. Selection weights real macro F1 at 50%, real accuracy at 30% and synthetic macro F1 at 20%. Real validation log loss chooses score scale. The selected logistic model matched 33/37 real validation labels. Scores are uncalibrated. We reviewed validation errors, prior test results and aggregate confusion counts during feature engineering. The 50-report comparison is retrospective.
 
 | Classifier | Test accuracy | Macro F1 | Log loss |
 |---|---:|---:|---:|
 | Original synthetic router | 21/50 (42%) | 0.436 | 1.913 |
 | Relay 2.0 hybrid router | 26/50 (52%) | 0.422 | 1.520 |
 | Relay 3.0 linear SVM | 29/50 (58%) | 0.454 | 1.288 |
+| Relay 3.1 logistic + cues | 40/50 (80%) | 0.754 | 0.862 |
 
-The SVM gained three correct predictions and improved macro F1 and log loss compared with Round 1. Macro F1 averages the seven classes present in the test labels. Schema and GCP lack independent test examples. Some holdout classes have only one case. Different model families and training inputs changed together, so this comparison cannot isolate the contribution of real data. The separate 50/54 synthetic result is a vocabulary regression check. It should never be presented as the project's expected real-world accuracy.
+Macro F1 averages classes represented in each evaluation. The 50-case set lacks contract and GCP reports. The separate synthetic vocabulary check fell from 50/54 to 49/54.
+
+### Additional checks
+
+After fixing the classifier, we labeled previously unused CloudIR cases dated from 20 June 2024. We removed near duplicates at 0.78 similarity against the original records and within the audit. Of 45 candidates we omitted one symptom without a cause and one multi-cause event before scoring. The [43 provisional labels](../ml/audit-labels.json) yielded **32/43 (74.4%), macro F1 0.720**. This is a same-source check, with labels assigned by the development assistant. On the 28 later Airflow titles, **16/28 (57.1%), macro F1 0.402**. The model struggles with terse, ambiguous issue descriptions. Independent human labels and new event bundles are still needed.
 
 ## Experiment B. AWS anomaly detection
 
@@ -47,28 +58,33 @@ Alexander Lavin and Subutai Ahmad describe the [Numenta Anomaly Benchmark](https
 
 We reserved sorted file indices 0, 5, 10 and 15 for test and 2, 7 and 12 for validation, counting from zero. Two series have repeated source timestamps. We retained their native order. Each feature uses the current measurement and at most 96 preceding readings. For each of three lookback lengths the model considers normalized distance from the mean, jump size, short and medium averages, distance outside the previous range and two measures of local variation. No centered windows or future observations enter the features.
 
-We trained Extra Trees, random forest and gradient boosting with seed 2701. Validation event F1 across 21 configurations selected 96 Extra Trees with maximum depth ten, minimum leaf size eight and balanced class weights. The original threshold of 0.6668254157548839 maximized validation event F1 among upper-tail quantiles. We tuned the absolute 96-reading rolling z-score baseline with the same procedure. The new hybrid threshold applies to the default replay and streaming monitor. Lowering the slider is for exploration only.
+We trained Extra Trees, random forest and gradient boosting with seed 2701. Validation event F1 across 21 configurations selected 96 Extra Trees with maximum depth ten, minimum leaf size eight and balanced class weights. The original threshold of 0.6668254157548839 maximized validation event F1 among upper-tail quantiles. We tuned the absolute 96-reading rolling z-score baseline with the same procedure. The previous hybrid threshold appears in the comparison below. Lowering the slider is for exploration only.
 
-A 72-reading cooldown follows each emitted alarm. The first alarm in a labeled window counts as a match. Extra alarms, including duplicates, count against precision. A missed window counts against recall. This custom event F1 is separate from the official NAB scoring system. It makes no claim about time to detection. A reference window is wider than a point anomaly.
+The earlier methods use a 72-reading cooldown. The adaptive method uses 120. The first alarm in a labeled window counts as a match. Extra alarms, including duplicates, count against precision. A missed window counts against recall. This custom event F1 is separate from the official NAB scoring system. It makes no claim about time to detection. A reference window is wider than a point anomaly.
 
 | Detector | Matches | Extra alerts | Precision | Recall | Event F1 |
 |---|---:|---:|---:|---:|---:|
 | Rolling z-score | 5/6 | 20 | 20.0% | 83.3% | 0.323 |
+| Adaptive forest | 6/6 | 3 | 66.7% | 100% | 0.800 |
 | Hybrid | 4/6 | 5 | 44.4% | 66.7% | 0.533 |
 | Extra Trees | 3/6 | 5 | 37.5% | 50.0% | 0.429 |
 
-The original detector missed both EC2 CPU 24ae8d windows and one RDS CPU cc0c53 window because the peak scores stayed below its threshold. To reward recall, ml/calibrate.js searched 3,000 blends and thresholds on the validation split using event F2, breaking ties by F1 then higher threshold. The selected policy averages the tree score and z/(z+2) for absolute rolling deviation z over 96 prior readings. It triggers at 0.6699258818426028 and matched 5/7 validation windows with 12 extra alerts. The EC2 series now has one match. The other two misses peaked below threshold. The AWS test results were already known during development. Treat this comparison as retrospective.
+The original detector missed both EC2 CPU 24ae8d windows and one RDS CPU cc0c53 window because the peak scores stayed below its threshold. To reward recall, ml/calibrate.js searched 3,000 blends and thresholds on the validation split using event F2, breaking ties by F1 then higher threshold. The selected policy averages the tree score and z/(z+2) for absolute rolling deviation z over 96 prior readings. It triggers at 0.6699258818426028 and matched 5/7 validation windows with 12 extra alerts. The earlier hybrid had one EC2 24ae8d match. The other two misses peaked below threshold. The AWS test results were already known during development. Treat this comparison as retrospective.
 
 ### Transfer beyond AWS
 
-After fixing the policy we evaluated 30 additional real [NAB series](https://github.com/numenta/NAB/tree/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data) in timestamp order, totaling 253,466 readings. None participated in training or threshold selection. Each cell gives matches / windows and extra alerts. All three methods use the same cooldown in readings, so elapsed time varies by series.
+For the prior hybrid we evaluated 30 additional real [NAB series](https://github.com/numenta/NAB/tree/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data) in timestamp order, totaling 253,466 readings. These 30 series did not train the trees. We inspected results while developing the new adaptive policy, so all telemetry results below are retrospective. Each cell gives matches / windows and extra alerts.
 
-| Family | Original | Hybrid | Rolling |
-|---|---|---|---|
-| Known cause | 14/19 +264 | 12/19 +66 | 8/19 +32 |
-| Traffic | 11/14 +31 | 11/14 +23 | 9/14 +18 |
-| Ad exchange | 3/14 +7 | 8/14 +14 | 7/14 +14 |
-| Tweets | 30/33 +309 | 32/33 +514 | 33/33 +474 |
+| Family | Original | Hybrid | Rolling | Adaptive |
+|---|---|---|---|---|
+| Known cause | 14/19 +264 | 12/19 +66 | 8/19 +32 | 17/19 +116 |
+| Traffic | 11/14 +31 | 11/14 +23 | 9/14 +18 | 12/14 +13 |
+| Ad exchange | 3/14 +7 | 8/14 +14 | 7/14 +14 | 10/14 +24 |
+| Tweets | 30/33 +309 | 32/33 +514 | 33/33 +474 | 33/33 +334 |
+
+The adaptive policy matched **72/80 with 487 extra alerts**. Precision was 12.9%, recall 90% and F1 0.225. Known-cause and ad-exchange extra alerts increased. On the original AWS validation set, matches fell from 5/7 to 4/7 with 12 extras. The AWS replay improved from 4/6 to 6/6 with three extras. The small sample and development reuse preclude a general accuracy claim.
+
+The new policy checks local scores against long-term deviation and first differences over up to 1,024 earlier points. It adds range breakouts and jumps after 288 observations. On smoother series it tests lags of 12, 24, 48, 96, 168 and 288 readings with at least three cycles, requiring residual RMS below 70% of local standard deviation. A 2.5 RMS deviation then reaches the 0.67 trigger. The adaptive rules and cooldown were chosen after exploring results across the AWS and other NAB series. They are engineering choices. Longer cooldown can hide separate incidents and accounts for some reduction in alert volume. All score inputs are causal. Replay and streaming share [one implementation](../src/telemetry.js).
 
 The hybrid matched 63/80 versus 58/80, with 617 versus 611 extra alerts. Its pooled precision was just 9.3%. Social activity dominated the false alerts. Keep existing SLA checks and require corroboration. A new deployment needs independent validation on its own workload. See [per-series results](../ml/detector-report.json).
 

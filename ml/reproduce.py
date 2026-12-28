@@ -20,5 +20,6 @@ with TemporaryDirectory() as directory:
  run('node','ml/features.js',directory)
  run(sys.executable,'ml/train-metrics.py',directory)
  run('node','ml/calibrate.js',directory)
+ run('node','ml/adaptive.js',directory)
  run('node','build.js')
  for test in ['run','stream','real','review']:run('node','tests/'+test+'.js')

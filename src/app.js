@@ -155,13 +155,14 @@ $('file').onchange=async e=>{
 window.addEventListener('hashchange',route);route()
 
 function scorecard(){
- const {real:r}=metrics,t=detReport.test,base=detReport.baseline
- return `<p>Two local models use real data. These tests measure different tasks.</p><h4>Incident domain · CloudIR-Bench</h4><div class="scorepair"><div><strong>${r.old.correct} / 50</strong>Original router<small>Macro F1 ${r.old.macroF1.toFixed(3)}</small></div><div><strong>${r.test.correct} / 50</strong>Retrained router<small>Macro F1 ${r.test.macroF1.toFixed(3)}</small></div></div>
- <p>The linear SVM matches 58% of provisional labels across seven represented classes. The previous version matched 52%. It classifies published cause text. This does not measure diagnosis from raw alerts.</p>
- <p>265 real explanations and 180 synthetic fragments. We compared 192 linear models using 37 newer reports and 36 synthetic messages. The 50 most recent reports were also used to evaluate the earlier version.</p>
- <details><summary>Domain coverage and test results</summary><div class="bench"><b>Domain</b><b>Train</b><b>Validation</b><b>Correct / test</b>${books.map((b,i)=>'<span>'+b.name+'</span><span>'+r.counts[0][i]+'</span><span>'+r.counts[1][i]+'</span><span>'+(r.counts[2][i]?r.test.matrix[i][i]+' / '+r.counts[2][i]:'No cases')+'</span>').join('')}</div></details>
+ const {real:r}=metrics,t=detReport.test,base=detReport.comparison.hybrid
+ return `<p>Two local models use real data. These tests measure different tasks.</p><h4>Incident domain · CloudIR-Bench</h4><div class="scorepair"><div><strong>29 / 50</strong>Previous router<small>Macro F1 0.454</small></div><div><strong>${r.test.correct} / 50</strong>Retrained router<small>Macro F1 ${r.test.macroF1.toFixed(3)}</small></div></div>
+ <p>Logistic regression matched ${(100*r.test.accuracy).toFixed(0)}% of provisional labels across seven classes. This measures classification of published causes. It does not establish live diagnostic accuracy.</p>
+ <div class="scorepair"><div><strong>${metrics.audit.correct} / ${metrics.audit.count}</strong>Additional CloudIR audit<small>New reports scored after model selection</small></div><div><strong>${metrics.airflow.test.correct} / ${metrics.airflow.test.count}</strong>Airflow issue titles<small>Different vocabulary and class mix</small></div></div>
+ <p>Training used 265 CloudIR examples, ${metrics.weak} automatically labeled excerpts, 82 Airflow and 35 DuckDB titles, and 180 synthetic fragments. We compared ${metrics.validation.length} models. Earlier scores on the 50 reports informed development.</p>
+ <details><summary>Original CloudIR split and test results</summary><div class="bench"><b>Domain</b><b>Train</b><b>Validation</b><b>Correct / test</b>${books.map((b,i)=>'<span>'+b.name+'</span><span>'+r.counts[0][i]+'</span><span>'+r.counts[1][i]+'</span><span>'+(r.counts[2][i]?r.test.matrix[i][i]+' / '+r.counts[2][i]:'No cases')+'</span>').join('')}</div></details>
  <h4>Anomaly detection · AWS CloudWatch</h4><div class="scorepair"><div><strong>${t.hits} / ${t.windows}</strong>Windows detected<small>Baseline ${base.hits} / ${base.windows}</small></div><div><strong>${t.falseAlarms}</strong>Extra alerts<small>Baseline ${base.falseAlarms}</small></div></div>
- <p>The hybrid uses Extra Trees and a rolling deviation score. We held out four complete time series. Event F1 was ${t.f1.toFixed(3)} against ${base.f1.toFixed(3)} for the rolling z-score. Inspect missed windows in the replay.</p>
+ <p>Adaptive forest combines local spikes, historical range and recurring patterns. Event F1 rose from ${base.f1.toFixed(3)} to ${t.f1.toFixed(3)}. The cooldown increased from 72 to 120 readings. These are retrospective comparisons on familiar data.</p>
  ${desk.results()}<p class="tiny">The separate synthetic test scored ${metrics.test.correct}/54. No organizer bundles were available. Results on unseen hackathon incidents remain unknown.</p>
  <div class="tools">${btn('Open AWS replay','lab','pulse','primary')}${btn('Download metrics','metrics','down')}</div>`
 }

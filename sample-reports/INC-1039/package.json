@@ -32,15 +32,6 @@
     ],
     "hypotheses": [
       {
-        "name": "API dependency",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "log",
-          "metric"
-        ]
-      },
-      {
         "name": "Application defect",
         "status": "Unsupported",
         "refs": [],
@@ -56,6 +47,15 @@
         "check": [
           "schema",
           "code"
+        ]
+      },
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
         ]
       }
     ]
@@ -165,7 +165,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · API dependency, Application defect, Schema drift",
+      "action": "Open candidates · Application defect, Schema drift, API dependency",
       "refs": [
         "S1"
       ],
@@ -173,7 +173,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Read change",
+      "action": "Read change, code",
       "refs": [],
       "tool": true
     },
@@ -185,13 +185,13 @@
     },
     {
       "stage": "Investigate",
-      "action": "Read history, code, config, data, schema",
+      "action": "Read history, config, data, schema",
       "refs": [],
       "tool": true
     },
     {
       "stage": "Diagnose",
-      "action": "API dependency · Unsupported / Application defect · Unsupported / Schema drift · Unsupported",
+      "action": "Application defect · Unsupported / Schema drift · Unsupported / API dependency · Unsupported",
       "refs": [],
       "tool": false
     },
@@ -232,13 +232,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 5,
-    "elapsedMs": 3.11,
+    "elapsedMs": 3.76,
     "baseReads": 4,
     "replayReads": 0
   },

@@ -1,4 +1,4 @@
-const detector=require('../ml/detector.json'),{features,predict}=require('./telemetry')
+const detector=require('../ml/detector.json'),{assess}=require('./telemetry')
 // The caller supplies ordered readings separately from incident labels. A detector alarm
 // adds one observation, never an independent cause or a change target.
 function metricMonitor(){
@@ -12,10 +12,10 @@ function metricMonitor(){
    const stamp=Date.parse(event.time)
    if(!Number.isFinite(stamp)||stamp<a.time)throw Error('Unordered readings')
    a.time=stamp;a.v.push(event.value);a.n++
-   if(a.v.length>97)a.v.shift()
+   if(a.v.length>1025)a.v.shift()
    series.set(key,a)
    if(a.v.length<97)return event
-   const score=predict(features(a.v,96),detector)
+   const score=assess(a.v,a.v.length-1,detector)
    if(score<detector.threshold||a.n-a.last<detector.cooldown)return event
    a.last=a.n
    return {...event,state:'error',message:event.message+' · '+event.metric+' anomaly score '+score.toFixed(3)+' at '+event.value+' (NAB '+detector.name+')'}

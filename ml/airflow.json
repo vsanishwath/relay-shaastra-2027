@@ -1,0 +1,1764 @@
+[
+ {
+  "id": 13200,
+  "date": "2020-12-20",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "cli",
+   "fails",
+   "given",
+   "if",
+   "path",
+   "pid",
+   "pidfile",
+   "relative",
+   "scheduler",
+   "silently"
+  ]
+ },
+ {
+  "id": 13222,
+  "date": "2020-12-21",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "constraint",
+   "db",
+   "drop",
+   "failed",
+   "generic",
+   "my",
+   "sql",
+   "upgrade"
+  ]
+ },
+ {
+  "id": 13243,
+  "date": "2020-12-22",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "frequently",
+   "scheduler",
+   "stopping"
+  ]
+ },
+ {
+  "id": 13244,
+  "date": "2020-12-22",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "crash",
+   "scheduler",
+   "start",
+   "time",
+   "times",
+   "webserver",
+   "without",
+   "zone"
+  ]
+ },
+ {
+  "id": 13252,
+  "date": "2020-12-22",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "contrib",
+   "executors",
+   "missing",
+   "module"
+  ]
+ },
+ {
+  "id": 13263,
+  "date": "2020-12-22",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "broken",
+   "celery",
+   "executor",
+   "kubernetes"
+  ]
+ },
+ {
+  "id": 13311,
+  "date": "2020-12-25",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "exceptions",
+   "invalid",
+   "pendulum",
+   "timezone",
+   "tz",
+   "zoneinfo"
+  ]
+ },
+ {
+  "id": 13317,
+  "date": "2020-12-26",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "error",
+   "pickle",
+   "protocol",
+   "unsupported",
+   "value"
+  ]
+ },
+ {
+  "id": 13322,
+  "date": "2020-12-26",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "backfill",
+   "crashes",
+   "error",
+   "instance",
+   "key",
+   "retries",
+   "task"
+  ]
+ },
+ {
+  "id": 13325,
+  "date": "2020-12-27",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "being",
+   "leads",
+   "max",
+   "nothing",
+   "per",
+   "query",
+   "scheduled",
+   "tis"
+  ]
+ },
+ {
+  "id": 13342,
+  "date": "2020-12-28",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "datetime",
+   "error",
+   "json",
+   "nanoseconds",
+   "object",
+   "serializable",
+   "type",
+   "ui",
+   "xcom"
+  ]
+ },
+ {
+  "id": 13343,
+  "date": "2020-12-28",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "broken",
+   "gcs",
+   "logging",
+   "remote"
+  ]
+ },
+ {
+  "id": 13397,
+  "date": "2020-12-31",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "error",
+   "operational",
+   "sqlite",
+   "syntax"
+  ]
+ },
+ {
+  "id": 13414,
+  "date": "2020-12-31",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "dag",
+   "error",
+   "json",
+   "non",
+   "object",
+   "passing",
+   "raises",
+   "serializable",
+   "trigger",
+   "via"
+  ]
+ },
+ {
+  "id": 13434,
+  "date": "2021-01-02",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "causes",
+   "manual",
+   "run",
+   "scheduled",
+   "skip"
+  ]
+ },
+ {
+  "id": 13464,
+  "date": "2021-01-04",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "fails",
+   "if",
+   "removed",
+   "runtime",
+   "scheduler",
+   "task"
+  ]
+ },
+ {
+  "id": 13480,
+  "date": "2021-01-05",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "field",
+   "float",
+   "gcs",
+   "generating",
+   "mssql",
+   "operator",
+   "schema",
+   "support",
+   "types"
+  ]
+ },
+ {
+  "id": 13481,
+  "date": "2021-01-05",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "bucket",
+   "error",
+   "keys",
+   "name",
+   "object",
+   "sensor",
+   "unchanged"
+  ]
+ },
+ {
+  "id": 13483,
+  "date": "2021-01-05",
+  "y": 6,
+  "split": "train",
+  "terms": [
+   "404",
+   "airflow",
+   "client",
+   "error",
+   "logs",
+   "worker"
+  ]
+ },
+ {
+  "id": 13491,
+  "date": "2021-01-05",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "constraint",
+   "drop",
+   "fails",
+   "my",
+   "sql",
+   "upgrade"
+  ]
+ },
+ {
+  "id": 13495,
+  "date": "2021-01-05",
+  "y": 6,
+  "split": "train",
+  "terms": [
+   "360",
+   "api",
+   "campaign",
+   "exceed",
+   "fail",
+   "if",
+   "listing",
+   "manager",
+   "operator",
+   "quotas",
+   "reports",
+   "will"
+  ]
+ },
+ {
+  "id": 13504,
+  "date": "2021-01-06",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "dag",
+   "find",
+   "scheduler",
+   "serialized",
+   "table",
+   "unable"
+  ]
+ },
+ {
+  "id": 13507,
+  "date": "2021-01-06",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "daskexecutor",
+   "scheduler",
+   "startup",
+   "use"
+  ]
+ },
+ {
+  "id": 13529,
+  "date": "2021-01-07",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "deadlock",
+   "ends",
+   "failed",
+   "marks",
+   "scheduler",
+   "task",
+   "up"
+  ]
+ },
+ {
+  "id": 13535,
+  "date": "2021-01-07",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "bytes",
+   "docker",
+   "error",
+   "json",
+   "object",
+   "operator",
+   "serializable",
+   "type",
+   "xcom"
+  ]
+ },
+ {
+  "id": 13542,
+  "date": "2021-01-07",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "all",
+   "executing",
+   "nothing",
+   "or",
+   "pool",
+   "queued",
+   "scheduled",
+   "slots",
+   "state",
+   "stuck",
+   "task"
+  ]
+ },
+ {
+  "id": 13573,
+  "date": "2021-01-08",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "auth",
+   "failing",
+   "google",
+   "invalid",
+   "python",
+   "response"
+  ]
+ },
+ {
+  "id": 13603,
+  "date": "2021-01-11",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "error",
+   "found",
+   "http",
+   "module",
+   "named",
+   "providers"
+  ]
+ },
+ {
+  "id": 13625,
+  "date": "2021-01-12",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "dagfile",
+   "dying",
+   "hanging",
+   "killing",
+   "process",
+   "processor",
+   "scheduler",
+   "warning"
+  ]
+ },
+ {
+  "id": 13637,
+  "date": "2021-01-12",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "100",
+   "cpu",
+   "execution",
+   "scheduler",
+   "takes",
+   "task",
+   "without"
+  ]
+ },
+ {
+  "id": 15559,
+  "date": "2021-04-28",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dag",
+   "scheduled",
+   "started",
+   "success",
+   "tasks",
+   "yet"
+  ]
+ },
+ {
+  "id": 15575,
+  "date": "2021-04-28",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "anymore",
+   "connection",
+   "does",
+   "sqlalchemy",
+   "string",
+   "username",
+   "work"
+  ]
+ },
+ {
+  "id": 15588,
+  "date": "2021-04-29",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "restart",
+   "retried",
+   "scheduler",
+   "task"
+  ]
+ },
+ {
+  "id": 15596,
+  "date": "2021-04-29",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "being",
+   "causes",
+   "dag",
+   "dags",
+   "deleted",
+   "file",
+   "manager",
+   "prevents",
+   "processor",
+   "recreated",
+   "slas",
+   "timeouts",
+   "using"
+  ]
+ },
+ {
+  "id": 15645,
+  "date": "2021-05-04",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "date",
+   "gets",
+   "mode",
+   "reschedule",
+   "same",
+   "sensor",
+   "start",
+   "try",
+   "updated"
+  ]
+ },
+ {
+  "id": 15654,
+  "date": "2021-05-04",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "connections",
+   "database",
+   "due",
+   "issues",
+   "performance",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 15698,
+  "date": "2021-05-06",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "called",
+   "hook",
+   "importing",
+   "instance",
+   "models",
+   "mutation",
+   "scheduler",
+   "task",
+   "taskinstance"
+  ]
+ },
+ {
+  "id": 15724,
+  "date": "2021-05-07",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "cluster",
+   "error",
+   "import",
+   "lock",
+   "mysql",
+   "waits"
+  ]
+ },
+ {
+  "id": 15732,
+  "date": "2021-05-08",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "contains",
+   "dictionary",
+   "duplicate",
+   "keys",
+   "python"
+  ]
+ },
+ {
+  "id": 15753,
+  "date": "2021-05-10",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "ex",
+   "exit",
+   "getting",
+   "ok",
+   "os",
+   "scheduler",
+   "stop",
+   "sys"
+  ]
+ },
+ {
+  "id": 15793,
+  "date": "2021-05-12",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "consideration",
+   "does",
+   "into",
+   "pools",
+   "queued",
+   "scheduler",
+   "slots",
+   "take"
+  ]
+ },
+ {
+  "id": 15883,
+  "date": "2021-05-16",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "executor",
+   "id",
+   "job",
+   "kubernetes",
+   "never",
+   "recived",
+   "scheduler",
+   "task"
+  ]
+ },
+ {
+  "id": 15931,
+  "date": "2021-05-19",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "attribute",
+   "connections",
+   "error",
+   "fails",
+   "import"
+  ]
+ },
+ {
+  "id": 15946,
+  "date": "2021-05-19",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "denied",
+   "displaying",
+   "error",
+   "fails",
+   "file",
+   "log",
+   "permission",
+   "run",
+   "task",
+   "temporary",
+   "ui",
+   "user",
+   "using",
+   "web"
+  ]
+ },
+ {
+  "id": 15948,
+  "date": "2021-05-19",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "connections",
+   "correctly",
+   "do",
+   "sensor",
+   "snowflake",
+   "sql",
+   "work"
+  ]
+ },
+ {
+  "id": 15965,
+  "date": "2021-05-20",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "dag",
+   "error",
+   "operational",
+   "sqlite",
+   "such",
+   "table"
+  ]
+ },
+ {
+  "id": 17888,
+  "date": "2021-08-29",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "authentication",
+   "available",
+   "methods",
+   "operator",
+   "ssh"
+  ]
+ },
+ {
+  "id": 17943,
+  "date": "2021-08-31",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "change",
+   "dagrun",
+   "full",
+   "mysql",
+   "query",
+   "scan",
+   "state",
+   "tis",
+   "triggers",
+   "without"
+  ]
+ },
+ {
+  "id": 17994,
+  "date": "2021-09-02",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "abnormal",
+   "airflow",
+   "behavior",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 18010,
+  "date": "2021-09-03",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "characters",
+   "contains",
+   "crashes",
+   "dag",
+   "enabled",
+   "id",
+   "scheduler",
+   "statsd",
+   "unexpected"
+  ]
+ },
+ {
+  "id": 18050,
+  "date": "2021-09-06",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "connection",
+   "constraint",
+   "duplicating",
+   "error",
+   "gives",
+   "integrity",
+   "probably",
+   "same",
+   "twice",
+   "unique"
+  ]
+ },
+ {
+  "id": 18051,
+  "date": "2021-09-07",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dag",
+   "dags",
+   "leaving",
+   "only",
+   "other",
+   "queued",
+   "scheduling",
+   "state",
+   "time"
+  ]
+ },
+ {
+  "id": 18053,
+  "date": "2021-09-07",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "app",
+   "authentication",
+   "conn",
+   "fails",
+   "hook",
+   "role",
+   "uri",
+   "using",
+   "vault"
+  ]
+ },
+ {
+  "id": 18096,
+  "date": "2021-09-08",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "exceptions",
+   "exiting",
+   "gracefully",
+   "major",
+   "process",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 20672,
+  "date": "2022-01-05",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "connection",
+   "fails",
+   "hook",
+   "iam",
+   "make",
+   "postgresql",
+   "redshift",
+   "role",
+   "using"
+  ]
+ },
+ {
+  "id": 20734,
+  "date": "2022-01-06",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "api",
+   "dag",
+   "experimental",
+   "run",
+   "running",
+   "state",
+   "stuck",
+   "triggered",
+   "via"
+  ]
+ },
+ {
+  "id": 20911,
+  "date": "2022-01-17",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "apt",
+   "client",
+   "due",
+   "fails",
+   "gpg",
+   "incorrect",
+   "install",
+   "key",
+   "my",
+   "sql"
+  ]
+ },
+ {
+  "id": 20956,
+  "date": "2022-01-19",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "crashes",
+   "due",
+   "duplicate",
+   "entry",
+   "error",
+   "integrity",
+   "my",
+   "scheduler",
+   "sqldb"
+  ]
+ },
+ {
+  "id": 20982,
+  "date": "2022-01-20",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "because",
+   "instances",
+   "killed",
+   "orphaned",
+   "scheduler",
+   "task",
+   "tasks",
+   "they",
+   "triggered",
+   "ui",
+   "web"
+  ]
+ },
+ {
+  "id": 21005,
+  "date": "2022-01-21",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "create",
+   "do",
+   "instance",
+   "process",
+   "run",
+   "trigger",
+   "triggerer"
+  ]
+ },
+ {
+  "id": 21065,
+  "date": "2022-01-24",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "access",
+   "csrf",
+   "google",
+   "issue",
+   "mismatching",
+   "oauth",
+   "state",
+   "token",
+   "warning"
+  ]
+ },
+ {
+  "id": 21082,
+  "date": "2022-01-25",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "dag",
+   "error",
+   "hangs",
+   "high",
+   "load",
+   "patch",
+   "scheduler",
+   "serialization",
+   "under"
+  ]
+ },
+ {
+  "id": 21087,
+  "date": "2022-01-25",
+  "y": 6,
+  "split": "train",
+  "terms": [
+   "410",
+   "errors",
+   "failing",
+   "http",
+   "job",
+   "jobs",
+   "kubernetes",
+   "scheduled",
+   "state",
+   "stuck",
+   "watcher"
+  ]
+ },
+ {
+  "id": 21089,
+  "date": "2022-01-25",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "changed",
+   "dags",
+   "have",
+   "loading",
+   "scheduler",
+   "that"
+  ]
+ },
+ {
+  "id": 21110,
+  "date": "2022-01-25",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "azure",
+   "banner",
+   "connecting",
+   "data",
+   "doesn",
+   "factory",
+   "fails",
+   "give",
+   "giving",
+   "reason",
+   "red"
+  ]
+ },
+ {
+  "id": 21128,
+  "date": "2022-01-26",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "before",
+   "complete",
+   "dag",
+   "ends",
+   "monthly",
+   "period",
+   "schedule",
+   "triggers"
+  ]
+ },
+ {
+  "id": 21163,
+  "date": "2022-01-27",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "autocomplete",
+   "breeze",
+   "denied",
+   "fails",
+   "permission",
+   "setup"
+  ]
+ },
+ {
+  "id": 21166,
+  "date": "2022-01-27",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dag",
+   "delayed",
+   "error",
+   "file",
+   "manager",
+   "processor",
+   "schedule",
+   "tasks"
+  ]
+ },
+ {
+  "id": 21171,
+  "date": "2022-01-27",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "db",
+   "metadata",
+   "mssql",
+   "non",
+   "schedules",
+   "server",
+   "tasks",
+   "timezone",
+   "utc",
+   "wrong"
+  ]
+ },
+ {
+  "id": 21265,
+  "date": "2022-02-02",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "crashes",
+   "dag",
+   "processing",
+   "scheduler",
+   "timeout"
+  ]
+ },
+ {
+  "id": 21276,
+  "date": "2022-02-02",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "api",
+   "calling",
+   "closes",
+   "connection",
+   "long",
+   "minutes",
+   "remote",
+   "running"
+  ]
+ },
+ {
+  "id": 23838,
+  "date": "2022-05-20",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "aip",
+   "breaks",
+   "follow",
+   "mapped",
+   "mini",
+   "scheduler",
+   "tasks"
+  ]
+ },
+ {
+  "id": 23842,
+  "date": "2022-05-21",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "add",
+   "connection",
+   "defined",
+   "mac",
+   "mysql",
+   "name",
+   "os"
+  ]
+ },
+ {
+  "id": 23885,
+  "date": "2022-05-24",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "adopt",
+   "cannot",
+   "failed",
+   "pod",
+   "pods",
+   "running",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 23948,
+  "date": "2022-05-26",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "crashing",
+   "keeps",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 24027,
+  "date": "2022-05-30",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "breaks",
+   "depends",
+   "dynamic",
+   "past",
+   "scheduler",
+   "tasks"
+  ]
+ },
+ {
+  "id": 24072,
+  "date": "2022-06-01",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dag",
+   "does",
+   "executions",
+   "match",
+   "schedule"
+  ]
+ },
+ {
+  "id": 24120,
+  "date": "2022-06-02",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "alchemy",
+   "conn",
+   "database",
+   "env",
+   "honored",
+   "sql",
+   "var"
+  ]
+ },
+ {
+  "id": 24339,
+  "date": "2022-06-09",
+  "y": 2,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "celery",
+   "cleanup",
+   "db",
+   "errors",
+   "failed",
+   "psycopg",
+   "sql",
+   "taskmeta",
+   "transaction"
+  ]
+ },
+ {
+  "id": 24364,
+  "date": "2022-06-10",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "bigquery",
+   "failing",
+   "gcs",
+   "operator"
+  ]
+ },
+ {
+  "id": 24507,
+  "date": "2022-06-16",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "ca",
+   "certificate",
+   "connection",
+   "fails",
+   "hook",
+   "self",
+   "signed",
+   "ssl",
+   "tableau",
+   "using"
+  ]
+ },
+ {
+  "id": 24525,
+  "date": "2022-06-17",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "error",
+   "keys",
+   "mini",
+   "none",
+   "object",
+   "raises",
+   "scheduler",
+   "type"
+  ]
+ },
+ {
+  "id": 27131,
+  "date": "2022-10-19",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "actual",
+   "different",
+   "runtime",
+   "scheduled",
+   "totally"
+  ]
+ },
+ {
+  "id": 27140,
+  "date": "2022-10-19",
+  "y": 5,
+  "split": "test",
+  "terms": [
+   "dag",
+   "invalid",
+   "liveness",
+   "probe",
+   "processor",
+   "standalone"
+  ]
+ },
+ {
+  "id": 27186,
+  "date": "2022-10-21",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "airflow",
+   "current",
+   "next",
+   "run",
+   "schedule",
+   "skips"
+  ]
+ },
+ {
+  "id": 27232,
+  "date": "2022-10-24",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "attribute",
+   "configured",
+   "does",
+   "error",
+   "external",
+   "field",
+   "have",
+   "operator",
+   "path",
+   "python",
+   "template"
+  ]
+ },
+ {
+  "id": 27249,
+  "date": "2022-10-25",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "cmd",
+   "operator",
+   "regression",
+   "ssh",
+   "timeout"
+  ]
+ },
+ {
+  "id": 27259,
+  "date": "2022-10-25",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "airflow",
+   "crashing",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 27299,
+  "date": "2022-10-26",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "dag",
+   "exception",
+   "fails",
+   "index",
+   "operator",
+   "range",
+   "reset",
+   "run",
+   "task",
+   "trigger",
+   "trying",
+   "while"
+  ]
+ },
+ {
+  "id": 27300,
+  "date": "2022-10-26",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "database",
+   "encounters",
+   "endless",
+   "error",
+   "gets",
+   "healthy",
+   "loop",
+   "scheduler",
+   "shows",
+   "still",
+   "stuck",
+   "then",
+   "update",
+   "yet"
+  ]
+ },
+ {
+  "id": 27328,
+  "date": "2022-10-27",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "api",
+   "arg",
+   "len",
+   "object",
+   "plain",
+   "sftpoperator",
+   "taskflow",
+   "throws",
+   "type",
+   "using",
+   "xcom"
+  ]
+ },
+ {
+  "id": 27345,
+  "date": "2022-10-28",
+  "y": 7,
+  "split": "test",
+  "terms": [
+   "cloud",
+   "duplicate",
+   "lines",
+   "log",
+   "upgrade",
+   "watch"
+  ]
+ },
+ {
+  "id": 27384,
+  "date": "2022-10-30",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "acknowledge",
+   "airflow",
+   "argument",
+   "call",
+   "error",
+   "got",
+   "hook",
+   "keyword",
+   "metadata",
+   "method",
+   "option",
+   "provided",
+   "pub",
+   "retry",
+   "sub",
+   "unexpected"
+  ]
+ },
+ {
+  "id": 27427,
+  "date": "2022-11-01",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "async",
+   "celery",
+   "executor",
+   "queued",
+   "task",
+   "triggerer",
+   "worker",
+   "zero"
+  ]
+ },
+ {
+  "id": 27476,
+  "date": "2022-11-02",
+  "y": 5,
+  "split": "test",
+  "terms": [
+   "dag",
+   "enabled",
+   "key",
+   "missing",
+   "persistence",
+   "secret",
+   "ssh",
+   "volume"
+  ]
+ },
+ {
+  "id": 27478,
+  "date": "2022-11-02",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "clear",
+   "crash",
+   "mapped",
+   "normal",
+   "previous",
+   "run",
+   "scheduler",
+   "task",
+   "that"
+  ]
+ },
+ {
+  "id": 27479,
+  "date": "2022-11-03",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "add",
+   "error",
+   "existing",
+   "key",
+   "role",
+   "user",
+   "userinfoedit",
+   "webserver"
+  ]
+ },
+ {
+  "id": 27488,
+  "date": "2022-11-03",
+  "y": 3,
+  "split": "test",
+  "terms": [
+   "buckets",
+   "fails",
+   "files",
+   "gcssynchronize",
+   "large",
+   "operator",
+   "second",
+   "timeout"
+  ]
+ },
+ {
+  "id": 27499,
+  "date": "2022-11-04",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "argument",
+   "callback",
+   "error",
+   "failure",
+   "got",
+   "init",
+   "keyword",
+   "logger",
+   "slackoperator",
+   "type",
+   "unexpected"
+  ]
+ },
+ {
+  "id": 27545,
+  "date": "2022-11-07",
+  "y": 5,
+  "split": "test",
+  "terms": [
+   "git",
+   "key",
+   "missing",
+   "ssh",
+   "sync",
+   "volumes"
+  ]
+ },
+ {
+  "id": 27555,
+  "date": "2022-11-08",
+  "y": 4,
+  "split": "test",
+  "terms": [
+   "logs",
+   "reachable",
+   "running",
+   "webserver",
+   "while",
+   "worker"
+  ]
+ },
+ {
+  "id": 27582,
+  "date": "2022-11-09",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "creating",
+   "cron",
+   "dag",
+   "doesn",
+   "first",
+   "job",
+   "run",
+   "scheduled",
+   "timetable",
+   "trigger"
+  ]
+ },
+ {
+  "id": 27589,
+  "date": "2022-11-10",
+  "y": 5,
+  "split": "test",
+  "terms": [
+   "airflow",
+   "leak",
+   "memory",
+   "pods",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 27593,
+  "date": "2022-11-10",
+  "y": 1,
+  "split": "test",
+  "terms": [
+   "back",
+   "cause",
+   "crash",
+   "detecting",
+   "jobs",
+   "json",
+   "loop",
+   "object",
+   "pod",
+   "scheduler",
+   "serializable",
+   "type",
+   "zombie"
+  ]
+ },
+ {
+  "id": 27610,
+  "date": "2022-11-10",
+  "y": 2,
+  "split": "test",
+  "terms": [
+   "allowing",
+   "file",
+   "multiple",
+   "operator",
+   "run",
+   "sql",
+   "statements",
+   "trino"
+  ]
+ },
+ {
+  "id": 27617,
+  "date": "2022-11-11",
+  "y": 8,
+  "split": "test",
+  "terms": [
+   "500",
+   "cause",
+   "errors",
+   "get",
+   "http",
+   "mapped",
+   "restarting",
+   "state",
+   "stuck",
+   "tasks"
+  ]
+ },
+ {
+  "id": 27622,
+  "date": "2022-11-11",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "airflow",
+   "changed",
+   "crashing",
+   "dag",
+   "exception",
+   "if",
+   "integrity",
+   "loop",
+   "scheduler",
+   "scheduling",
+   "verify"
+  ]
+ },
+ {
+  "id": 27657,
+  "date": "2022-11-14",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "detected",
+   "do",
+   "restart",
+   "retry",
+   "service",
+   "sometimes",
+   "tasks",
+   "zombie"
+  ]
+ },
+ {
+  "id": 27676,
+  "date": "2022-11-15",
+  "y": 6,
+  "split": "test",
+  "terms": [
+   "404",
+   "airflow",
+   "apache",
+   "client",
+   "com",
+   "constraints",
+   "error",
+   "found",
+   "githubusercontent",
+   "https",
+   "raw",
+   "txt",
+   "url"
+  ]
+ },
+ {
+  "id": 27708,
+  "date": "2022-11-16",
+  "y": 0,
+  "split": "test",
+  "terms": [
+   "bag",
+   "couldn",
+   "dag",
+   "db",
+   "each",
+   "error",
+   "find",
+   "scheduler",
+   "startup",
+   "throws"
+  ]
+ }
+]

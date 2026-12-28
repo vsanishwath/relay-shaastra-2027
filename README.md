@@ -39,7 +39,17 @@ Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, wi
 | Independent policy checks | [Reviewer](src/reviewer.js) · [tests](tests/review.js) · [36 synthetic probes](docs/challenge.json) |
 | Inputs and research | [Examples](examples/) · [background and requirements](docs/research.md) |
 
-CloudIR-Bench routing improved from 26 to **29 of 50** provisional labels. The AWS detector improved from **3 to 4 of 6** reference windows with five extra alarms in both runs. Event F1 rose from 0.429 to 0.533. On 30 additional real NAB series, it matched 63/80 windows with 617 extra alerts, including 514 on social activity. Keep the detector advisory. Open [AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) to inspect missed windows and [validation](docs/validation.md) for the comparison. These component metrics do not estimate end-to-end organizer accuracy. The additional synthetic suite identified eight of nine paired cases and abstained on one. See the model card for limitations.
+### Model results
+
+| Benchmark | Previous | Current |
+|---|---:|---:|
+| CloudIR published causes | 29/50 | **40/50** |
+| Additional CloudIR audit | — | 32/43 |
+| Later Airflow titles | — | 16/28 |
+| AWS windows and extra alerts | 4/6 + 5 | **6/6 + 3** |
+| Other NAB windows and extra alerts | 63/80 + 617 | **72/80 + 487** |
+
+The original classification and telemetry benchmarks guided development. The new CloudIR audit used previously unused reports with provisional labels. Neither task measures live root cause accuracy. Extra alerts remain a major limitation, especially on social activity. [Methods, data sources and failure analysis](docs/validation.md) · [AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay)
 
 ![Three successive assessments from one signal](docs/stream.png)
 

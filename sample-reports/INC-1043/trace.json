@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · GCP service, Pipeline scheduling, SQL transformation",
+    "action": "Open candidates · GCP service, Access & connectivity, Pipeline scheduling",
     "refs": [
       "E4"
     ],
@@ -53,8 +53,18 @@
     "tool": true
   },
   {
+    "stage": "Investigate",
+    "action": "Open after cross-check · Schema drift",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "tool": false
+  },
+  {
     "stage": "Diagnose",
-    "action": "GCP service · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
+    "action": "GCP service · Supported / Access & connectivity · Unsupported / Schema drift · Unsupported / Pipeline scheduling · Unsupported",
     "refs": [
       "E3",
       "E4",

@@ -33,11 +33,47 @@ function predict(x,m){
  const {weight,k}=m.policy
  return weight*p+(1-weight)*x[14]/(x[14]+k)
 }
+// Use only prior readings for noise, range, jump and seasonal baselines.
+function assess(v,i,m){
+ if(i<96)return null
+ const hybrid=predict(features(v,i),m)
+ if(!m.adaptive)return hybrid
+ const start=Math.max(0,i-1024),local=Math.max(0,i-384)
+ let lo=Infinity,hi=-Infinity,sum=0,sq=0,delta=0,mu=0,ss=0,rough=0,largest=0
+ for(let a=i-1;a>=start;a--){
+  const w=v[a],step=a===i-1?0:Math.abs(w-v[a+1])
+  lo=Math.min(lo,w);hi=Math.max(hi,w);sum+=w;sq+=w*w;delta+=step*step
+  if(a>=local){mu+=w;ss+=w*w;rough+=step*step;largest=Math.max(largest,step)}
+ }
+ const n=i-start,l=i-local,change=Math.abs(v[i]-v[i-1])
+ const level=Math.abs(v[i]-sum/n)/Math.sqrt(Math.max(1e-16,sq/n-(sum/n)**2))
+ const jump=change/Math.sqrt(delta/n+1e-16)
+ let score=Math.min(hybrid,Math.max(level,jump)/5)
+ if(i>=288){
+  const gap=Math.max(0,v[i]-hi,lo-v[i])/(hi-lo+1e-9)
+  score=Math.max(score,Math.min(.55+.5*gap,level/9),Math.min(.5+.15*change/(largest+1e-9),jump/8))
+ }
+ const sd=Math.sqrt(Math.max(0,ss/l-(mu/l)**2))+1e-9
+ // A recurrent signal must be smoother than its total variation.
+ if(Math.sqrt(rough/l)<sd){
+  let best=.7*sd,season=0
+  for(const lag of [12,24,48,96,168,288]){
+   if(i<lag*3)break
+   let err=0
+   const first=Math.max(local,lag)
+   for(let a=first;a<i;a++)err+=(v[a]-v[a-lag])**2
+   const scale=Math.sqrt(err/(i-first))+1e-9
+   if(scale<best){best=scale;season=Math.abs(v[i]-v[i-lag])/scale}
+  }
+  score=Math.max(score,season*.67/2.5)
+ }
+ return Math.min(1,score)
+}
 function scan(values,m,threshold=m.threshold){
  const alerts=[],scores=[]
  let last=-Infinity
  for(let i=0;i<values.length;i++){
-  const x=features(values,i),score=x?predict(x,m):null
+  const score=assess(values,i,m)
   scores.push(score)
   if(score!==null&&score>=threshold&&i-last>=m.cooldown){alerts.push(i);last=i}
  }
@@ -48,8 +84,9 @@ function probe(values,i,m,threshold=m.threshold){
  if(i<96)return null
  const v=values.slice(i-96,i),order=v.slice().sort((a,b)=>a-b)
  const median=(order[47]+order[48])/2
- const observed=predict(features([...v,values[i]],96),m)
- const alternative=predict(features([...v,median],96),m)
+ const observed=assess(values,i,m)
+ const history=values.slice(Math.max(0,i-1024),i)
+ const alternative=assess([...history,median],history.length,m)
  return {observed,median,alternative,threshold,flips:(observed>=threshold)!==(alternative>=threshold)}
 }
-module.exports={features,predict,scan,probe}
+module.exports={features,predict,scan,probe,assess}

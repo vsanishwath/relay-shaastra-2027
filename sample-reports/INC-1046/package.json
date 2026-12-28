@@ -70,15 +70,6 @@
           "log",
           "metric"
         ]
-      },
-      {
-        "name": "Application defect",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "code",
-          "log"
-        ]
       }
     ]
   },
@@ -325,7 +316,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Infrastructure, API dependency, Application defect",
+      "action": "Open candidates · Infrastructure, API dependency, Pipeline scheduling",
       "refs": [
         "E4"
       ],
@@ -354,18 +345,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · Pipeline scheduling",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "Infrastructure · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported / Application defect · Unsupported",
+      "action": "Infrastructure · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -443,13 +424,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 14.03,
+    "elapsedMs": 12.78,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -565,23 +546,23 @@
     "ref": "E4",
     "leader": "Infrastructure",
     "alternative": "API dependency",
-    "margin": 5.903802122489116,
+    "margin": 6.735301054267531,
     "terms": [
       {
-        "word": "memory",
-        "delta": 2.541043210326186
-      },
-      {
-        "word": "oomkilled",
-        "delta": 1.773046799719965
-      },
-      {
-        "word": "container",
-        "delta": 1.0689971188510652
+        "word": "domain 6",
+        "delta": 7.7013848914390355
       },
       {
         "word": "limit",
-        "delta": 0.5207149935919003
+        "delta": 0.251325522569877
+      },
+      {
+        "word": "memory",
+        "delta": 0.17622777775521206
+      },
+      {
+        "word": "oomkilled",
+        "delta": 0.06786241423035178
       }
     ]
   }

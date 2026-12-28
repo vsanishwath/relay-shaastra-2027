@@ -54,29 +54,20 @@
         ]
       },
       {
-        "name": "Data quality",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "data",
-          "schema"
-        ]
-      },
-      {
-        "name": "Infrastructure",
+        "name": "Access & connectivity",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "config",
-          "metric"
+          "log"
         ]
       },
       {
-        "name": "GCP service",
+        "name": "Pipeline scheduling",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "metric",
+          "run",
           "config"
         ]
       }
@@ -361,7 +352,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Schema drift, Infrastructure, GCP service",
+      "action": "Open candidates · Schema drift, Access & connectivity, Pipeline scheduling",
       "refs": [
         "E4"
       ],
@@ -391,18 +382,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · Data quality",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "Schema drift · Supported / Data quality · Unsupported / Infrastructure · Unsupported / GCP service · Unsupported",
+      "action": "Schema drift · Supported / Access & connectivity · Unsupported / Pipeline scheduling · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -479,13 +460,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 13.8,
+    "elapsedMs": 12.52,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -566,24 +547,24 @@
   "routing": {
     "ref": "E4",
     "leader": "Schema drift",
-    "alternative": "Infrastructure",
-    "margin": 5.270594241183629,
+    "alternative": "Access & connectivity",
+    "margin": 13.316804417548004,
     "terms": [
       {
-        "word": "contract",
-        "delta": 1.962654317183946
+        "word": "domain 2",
+        "delta": 11.581149648372936
       },
       {
         "word": "integer",
-        "delta": 0.9013937258577411
+        "delta": 0.5879028661283863
       },
       {
         "word": "string",
-        "delta": 0.9013937258577411
+        "delta": 0.5820461698191906
       },
       {
         "word": "received",
-        "delta": 0.6142457154652567
+        "delta": 0.41488835758130727
       }
     ]
   }

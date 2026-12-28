@@ -6,26 +6,26 @@
   &quot;ref&quot;: &quot;E4&quot;,
   &quot;leader&quot;: &quot;Access &amp; connectivity&quot;,
   &quot;alternative&quot;: &quot;API dependency&quot;,
-  &quot;margin&quot;: 6.521598192963769,
+  &quot;margin&quot;: 11.282538569269875,
   &quot;terms&quot;: [
     {
-      &quot;word&quot;: &quot;denied&quot;,
-      &quot;delta&quot;: 1.5872761738767103
+      &quot;word&quot;: &quot;domain 5&quot;,
+      &quot;delta&quot;: 11.41906019761456
     },
     {
-      &quot;word&quot;: &quot;access&quot;,
-      &quot;delta&quot;: 1.5495631113818658
+      &quot;word&quot;: &quot;lacks&quot;,
+      &quot;delta&quot;: 0.48742443223941256
     },
     {
       &quot;word&quot;: &quot;permission&quot;,
-      &quot;delta&quot;: 1.3729455858604946
+      &quot;delta&quot;: 0.11993843579233655
     },
     {
-      &quot;word&quot;: &quot;account&quot;,
-      &quot;delta&quot;: 1.1360134670548077
+      &quot;word&quot;: &quot;denied&quot;,
+      &quot;delta&quot;: 0.02804895128650697
     }
   ]
-}</pre></div></div><div class="entry"><b>First failure</b><div>Reader identity<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Reader identity<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Ledger import<a class="ref" href="#E6">E6</a> → Finance view<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Ledger import, Finance view, Audit export</div></div><div class="entry"><b>Access &amp; connectivity</b><div>Supported · config, log<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Schema drift</b><div>Unsupported · schema, code</div></div><div class="entry"><b>Infrastructure</b><div>Unsupported · config, metric</div></div><div class="entry"><b>API dependency</b><div>Unsupported · log, metric</div></div><div class="entry"><b>GCP service</b><div>Unsupported · metric, config</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
+}</pre></div></div><div class="entry"><b>First failure</b><div>Reader identity<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Reader identity<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Ledger import<a class="ref" href="#E6">E6</a> → Finance view<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Ledger import, Finance view, Audit export</div></div><div class="entry"><b>Access &amp; connectivity</b><div>Supported · config, log<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>API dependency</b><div>Unsupported · log, metric</div></div><div class="entry"><b>Infrastructure</b><div>Unsupported · config, metric</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
   &quot;target&quot;: &quot;data-platform/iam/reader.tf&quot;,
   &quot;observed&quot;: &quot;reader = false&quot;,
   &quot;candidate&quot;: &quot;reader = true&quot;,
@@ -260,13 +260,13 @@
     &quot;score&quot;: 0.08838834764831843
   }
 ]</pre></section><section class="panel detail"><h3>Trace and usage</h3><pre>{
-  &quot;model&quot;: &quot;Relay-Router 3.0&quot;,
-  &quot;kind&quot;: &quot;SVM&quot;,
+  &quot;model&quot;: &quot;Relay-Router 3.1&quot;,
+  &quot;kind&quot;: &quot;Logistic&quot;,
   &quot;seed&quot;: 2701,
   &quot;tokens&quot;: 0,
   &quot;externalServices&quot;: [],
   &quot;toolCalls&quot;: 21,
-  &quot;elapsedMs&quot;: 12.78,
+  &quot;elapsedMs&quot;: 12.91,
   &quot;baseReads&quot;: 4,
   &quot;replayReads&quot;: 16
-}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · Access &amp; connectivity, API dependency, GCP service<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, config<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, code, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Investigate</b><div>Open after cross-check · Schema drift, Infrastructure<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Diagnose</b><div>Access &amp; connectivity · Supported / Schema drift · Unsupported / Infrastructure · Unsupported / API dependency · Unsupported / GCP service · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 1 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude config · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>
+}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · Access &amp; connectivity, API dependency, Infrastructure<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, config<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, code, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>Access &amp; connectivity · Supported / API dependency · Unsupported / Infrastructure · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 1 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude config · Access &amp; connectivity · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>

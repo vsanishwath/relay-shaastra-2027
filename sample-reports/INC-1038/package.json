@@ -45,21 +45,21 @@
         ]
       },
       {
-        "name": "Schema drift",
+        "name": "Access & connectivity",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "schema",
-          "code"
+          "config",
+          "log"
         ]
       },
       {
-        "name": "SQL transformation",
+        "name": "GCP service",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "code",
-          "run"
+          "metric",
+          "config"
         ]
       }
     ]
@@ -168,7 +168,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Pipeline scheduling, Schema drift, SQL transformation",
+      "action": "Open candidates · Pipeline scheduling, Access & connectivity, GCP service",
       "refs": [
         "S1"
       ],
@@ -194,7 +194,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Pipeline scheduling · Unsupported / Schema drift · Unsupported / SQL transformation · Unsupported",
+      "action": "Pipeline scheduling · Unsupported / Access & connectivity · Unsupported / GCP service · Unsupported",
       "refs": [],
       "tool": false
     },
@@ -232,13 +232,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.0",
-    "kind": "SVM",
+    "model": "Relay-Router 3.1",
+    "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 5,
-    "elapsedMs": 8.39,
+    "elapsedMs": 9.59,
     "baseReads": 4,
     "replayReads": 0
   },

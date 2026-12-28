@@ -1,0 +1,496 @@
+[
+ {
+  "id": 4907,
+  "date": "2022-10-07",
+  "terms": [
+   "incorrect",
+   "results",
+   "where",
+   "clause",
+   "querying",
+   "parquet",
+   "file"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5585,
+  "date": "2022-12-04",
+  "terms": [
+   "sql",
+   "raise",
+   "error",
+   "internal",
+   "logical",
+   "operator",
+   "type",
+   "get",
+   "dependent",
+   "join"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4445,
+  "date": "2022-08-19",
+  "terms": [
+   "recursive",
+   "cte",
+   "union",
+   "right",
+   "join",
+   "sigsegv"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5788,
+  "date": "2022-12-25",
+  "terms": [
+   "error",
+   "trying",
+   "join",
+   "alias"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5584,
+  "date": "2022-12-04",
+  "terms": [
+   "sql",
+   "array",
+   "return",
+   "wrong",
+   "result"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2577,
+  "date": "2021-11-10",
+  "terms": [
+   "duck",
+   "db",
+   "crash",
+   "preparing",
+   "too",
+   "long",
+   "sql"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4952,
+  "date": "2022-10-11",
+  "terms": [
+   "fuzzer",
+   "group",
+   "query",
+   "verification",
+   "error"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2554,
+  "date": "2021-11-06",
+  "terms": [
+   "recursive",
+   "cte",
+   "sql",
+   "works",
+   "sqlite",
+   "reports",
+   "within",
+   "error",
+   "duckdb"
+  ],
+  "y": 2
+ },
+ {
+  "id": 3186,
+  "date": "2022-03-05",
+  "terms": [
+   "tpch",
+   "queries",
+   "run",
+   "significantly",
+   "slower",
+   "through",
+   "python",
+   "compared",
+   "benchmark",
+   "runner"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2874,
+  "date": "2022-01-06",
+  "terms": [
+   "tpch",
+   "query",
+   "times",
+   "slower",
+   "than",
+   "benchmark"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2902,
+  "date": "2022-01-11",
+  "terms": [
+   "query",
+   "slow",
+   "testing",
+   "tcp",
+   "sf",
+   "workload",
+   "parquet"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2669,
+  "date": "2021-11-25",
+  "terms": [
+   "query",
+   "dev",
+   "slower",
+   "than",
+   "about"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2327,
+  "date": "2021-09-24",
+  "terms": [
+   "left",
+   "join",
+   "query",
+   "doesn",
+   "include",
+   "all",
+   "rows"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5200,
+  "date": "2022-11-04",
+  "terms": [
+   "cte",
+   "sql",
+   "cause",
+   "internal",
+   "error",
+   "recursive",
+   "detected",
+   "within",
+   "node",
+   "then",
+   "fatal",
+   "failed",
+   "database",
+   "been",
+   "invalidated"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5335,
+  "date": "2022-11-14",
+  "terms": [
+   "query",
+   "profiler",
+   "join",
+   "intermediates",
+   "inconsistent"
+  ],
+  "y": 2
+ },
+ {
+  "id": 3525,
+  "date": "2022-04-28",
+  "terms": [
+   "incorrect",
+   "join",
+   "ordering",
+   "due",
+   "node",
+   "cost",
+   "calculation"
+  ],
+  "y": 2
+ },
+ {
+  "id": 3254,
+  "date": "2022-03-18",
+  "terms": [
+   "incorrect",
+   "join",
+   "order",
+   "hive",
+   "partitioned",
+   "arrow",
+   "datasets"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2709,
+  "date": "2021-12-01",
+  "terms": [
+   "recursive",
+   "query",
+   "returns",
+   "incorrect",
+   "results"
+  ],
+  "y": 2
+ },
+ {
+  "id": 3821,
+  "date": "2022-06-10",
+  "terms": [
+   "setting",
+   "default",
+   "collation",
+   "nocase",
+   "modifies",
+   "values",
+   "group",
+   "queries"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4466,
+  "date": "2022-08-22",
+  "terms": [
+   "process",
+   "exits",
+   "crashes",
+   "info",
+   "or",
+   "error",
+   "join",
+   "query",
+   "windows",
+   "other",
+   "oses"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5370,
+  "date": "2022-11-15",
+  "terms": [
+   "inner",
+   "joins",
+   "exits",
+   "node",
+   "js",
+   "process"
+  ],
+  "y": 2
+ },
+ {
+  "id": 2351,
+  "date": "2021-09-28",
+  "terms": [
+   "dbplyr",
+   "translation",
+   "median",
+   "appears",
+   "using",
+   "wrong",
+   "sql",
+   "function"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4292,
+  "date": "2022-08-04",
+  "terms": [
+   "set",
+   "operations",
+   "big",
+   "dataframes",
+   "query",
+   "failure"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5161,
+  "date": "2022-11-01",
+  "terms": [
+   "node",
+   "js",
+   "executing",
+   "bad",
+   "query",
+   "terminate",
+   "process"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4802,
+  "date": "2022-09-26",
+  "terms": [
+   "duck",
+   "db",
+   "freezes",
+   "or",
+   "crashes",
+   "deeply",
+   "nested",
+   "query",
+   "api"
+  ],
+  "y": 2
+ },
+ {
+  "id": 4815,
+  "date": "2022-09-27",
+  "terms": [
+   "inconsistent",
+   "results",
+   "distinct",
+   "queries"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5669,
+  "date": "2022-12-12",
+  "terms": [
+   "lateral",
+   "join",
+   "window",
+   "functions",
+   "issue"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5762,
+  "date": "2022-12-22",
+  "terms": [
+   "type",
+   "error",
+   "cross",
+   "join",
+   "range"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5714,
+  "date": "2022-12-15",
+  "terms": [
+   "adding",
+   "lateral",
+   "join",
+   "causes",
+   "results",
+   "change"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5630,
+  "date": "2022-12-07",
+  "terms": [
+   "using",
+   "multiple",
+   "inner",
+   "joins",
+   "causes",
+   "significant",
+   "slow",
+   "down"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5800,
+  "date": "2022-12-29",
+  "terms": [
+   "insert",
+   "returning",
+   "doesn",
+   "return",
+   "values",
+   "tables",
+   "integer",
+   "or",
+   "float",
+   "datatypes",
+   "parameterized",
+   "query"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5097,
+  "date": "2022-10-27",
+  "terms": [
+   "explain",
+   "cann",
+   "runout",
+   "inner",
+   "outer",
+   "join",
+   "tables"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5390,
+  "date": "2022-11-17",
+  "terms": [
+   "segmentation",
+   "fault",
+   "rowid",
+   "left",
+   "right",
+   "join"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5447,
+  "date": "2022-11-22",
+  "terms": [
+   "same",
+   "cte",
+   "sql",
+   "different",
+   "where",
+   "condition",
+   "runs",
+   "cost",
+   "time"
+  ],
+  "y": 2
+ },
+ {
+  "id": 5190,
+  "date": "2022-11-03",
+  "terms": [
+   "intermittent",
+   "errors",
+   "doing",
+   "parquet",
+   "query"
+  ],
+  "y": 2
+ }
+]

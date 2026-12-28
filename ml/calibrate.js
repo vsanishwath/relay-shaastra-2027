@@ -58,7 +58,7 @@ for(const group of ['realKnownCause','realTraffic','realAdExchange','realTweets'
  const data=read('external').filter(s=>s.group===group).map(cache)
  external[group]=both(data)
 }
-const model={...base,name:'Extra Trees + deviation',policy:{weight,k},originalThreshold:base.threshold,threshold}
+const model={...base,adaptive:false,cooldown:72,name:'Extra Trees + deviation',policy:{weight,k},originalThreshold:base.threshold,threshold}
 const results={...report,name:model.name,calibration:selected,comparison,external,test:comparison.hybrid}
 for(const [label,r] of Object.entries({AWS:comparison,...external}))console.log(label,Object.values(r).map(x=>[x.hits,x.windows,x.falseAlarms,x.f1.toFixed(3)]))
 fs.writeFileSync('ml/detector.json',JSON.stringify(model))

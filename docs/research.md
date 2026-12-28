@@ -19,7 +19,7 @@ The supplied Level 2 form requests three links. The repository contains code, th
 | Advice | Domain-specific plan, observed change, target when available, impact, validation and rollback | Proposed text only. Git verification checks selected lines and cannot establish deployment. |
 | Approval | One-screen summary, clickable evidence, JSON, HTML and trace. Three terminal choices. | Local session only. The tool cannot execute a fix even after approval. |
 | Guardrails | No model tools with write privileges, no runtime LLM, fixed source types, quarantine and masking | Use sanitized data. Pattern filters can miss secrets and over-mask legitimate text. |
-| Reproduction | Node scripts, seed, 192 linear router candidates and 21 detector candidates, example outputs and usage counters | No official schema, practice bundles, hidden tests or published scoring weights were available. |
+| Reproduction | Node scripts, seed, 270 linear router candidates and 21 detector candidates, example outputs and usage counters | No official schema, practice bundles, hidden tests or published scoring weights were available. |
 
 The brief proposes roughly 15 minutes per incident and asks for efficiency and reproducibility. The current CLI reports in-memory time per package, including automatic sensitivity checks. This excludes process startup, external collection and the engineer’s decision. Do not extrapolate those timings to live systems.
 
@@ -55,7 +55,7 @@ The table is an investigation plan. The current classifier ranks domains and the
 
 ## Model evidence and test plan
 
-The original router classified 50/54 synthetic messages correctly. On real retrospective text, the retrained model classified 29/50 versus 26/50 for Round 1 and 21/50 for the synthetic baseline. Macro F1 improved to 0.454. The detector found four of six anomaly windows. See [usage and metrics](usage.md) and [limitations](validation.md). All 11 synthetic regression scenarios exercise designed behavior. Their results cannot estimate accuracy on hidden bundles.
+The active router classified 40/50 original CloudIR reports and 32/43 additional reports, with 16/28 on Airflow issue titles. The adaptive detector matched six AWS windows with three extra alerts. See [usage](usage.md) and [validation](validation.md) for benchmark reuse, false alarms and limited domain coverage. No organizer score is available.
 
 For a blind evaluation, split by incident family, service and time before tuning. Hold out entire organizations or generators where possible. Compare against a latest-error baseline and an earliest-error baseline on the same incidents. Separately report incident precision and recall, macro F1 by domain, first-component accuracy, unsupported claim rate, severity agreement and median and p95 elapsed time. Report how many cases received a diagnosis and accuracy among those cases together. Record unsafe actions, leaked secrets, unresolved citations and approval bypasses as separate counts. Never hide abstentions inside accuracy.
 
