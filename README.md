@@ -1,20 +1,88 @@
-![Relay — read-only incident investigation](docs/relay.svg)
+[![Relay investigates pipeline failures and stops at human review. Open the prototype.](docs/readme/relay.png)](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)
 
-# Relay · Incident investigation and human review
+**[Open Relay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)** · [Investigate a billing failure](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-0) · [Try AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) · [Run live SQLite](#run-a-live-pipeline-in-one-command)
 
-**Shaastra 2027 · IITM FedEx SMART Center · Levels 1 and 2**
+**Shaastra 2027 · IITM FedEx SMART Center · Round 2**
 
-**[Open the live prototype](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)** · [Start the incident stream](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#stream) · [Review a blocked proposal](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-1)
+A revenue dashboard is 48 minutes late. The team expects a refresh within 15 minutes. Should an engineer restart the dashboard or check the data feeding it?
 
-An alert says a dashboard is late. Relay follows its dependencies, compares competing explanations and shows the records behind each claim. An engineer reviews the proposed change, its risks and its rollback plan. Every decision closes the review. Relay has no execution path into the source environment.
+In this simulated case, Relay traces the failure to a billing field that changed type. It shows the records behind that conclusion, tests what happens if evidence goes missing and prepares a repair proposal. **Relay cannot apply a fix.** The engineer decides what happens next.
 
-[Design PDF](docs/Relay-design.pdf) · [Sample review](sample-reports/INC-1048/package.json) · [Evaluation](docs/validation.md) · [Usage declaration](docs/usage.md)
+[Architecture](#system-architecture) · [Investigation](#level-1-investigation) · [Human review](#level-2-human-review) · [Evaluation](#classification-results) · [Submission files](#repository-checklist)
 
-![Operations overview with AWS replay, guided incident and review queue](docs/home.png)
+[![Relay operations overview with the AWS chart, guided billing incident and review queue](docs/home.png)](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)
 
-**Start with the billing case.** The finance dashboard is 48 minutes late against a 15-minute target. Select **Investigate demo**, open the source citations, then select **Review plan**. A change in the billing feed explains why the downstream report stopped refreshing.
+## System architecture
 
-[Operator handbook](docs/operator.md) · [Alert policies](#alert-policies) · [Training results](#classification-results) · [Submission files](#repository-checklist) · [CLI](#cli)
+The browser and command line share the [investigation engine](src/engine.js). Both models run locally on the CPU. The browser demo uses examples, archived telemetry or files you select. The [live adapter](docs/live.md) runs on your machine.
+
+![Live SQLite, file and AWS inputs feed detection, investigation and verification. Independent checks precede human review. There is no write path back to the source.](docs/readme/architecture.png)
+
+| Component | What it checks | Implementation |
+|---|---|---|
+| Signal detection | Explicit errors, missed deadlines and unusual readings against prior values | [Telemetry](src/telemetry.js) · [Monitor](src/monitor.js) |
+| Incident classification | A logistic regression model ranks nine possible failure categories | [Classifier](src/predict.js) · [Training](ml/fit-router.py) |
+| Root cause investigation | Which upstream component failed first and whether independent sources agree | [Engine](src/engine.js) · [Evidence tests](src/robustness.js) |
+| Approval checks | Whether citations support the target, the change matches and supplied comparisons pass | [Reviewer](src/reviewer.js) · [Playbooks](src/books.js) |
+
+## Level 1 investigation
+
+[Open incident INC-1048](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-0) and select **Evidence**. Compare **E3**, the change to `amount`, with **E4**, the reader error two minutes later. The dashboard alert came 24 minutes after that error.
+
+![Billing incident in UTC. The schema changed at 09:05, the reader failed at 09:07, the revenue mart waited at 09:12 and Finance alerted at 09:31.](docs/readme/timeline.png)
+
+The reader expected an integer and received text. Relay identifies **schema drift in the billing feed**. The revenue mart and Finance BI show downstream symptoms. The audit export depends on the feed, but no record confirms that it failed.
+
+![The prototype cites E3 and E4 in the diagnosis and marks the recommended action as proposed, not applied.](docs/readme/diagnosis.png)
+
+<details>
+<summary><strong>Inspect the agent trace and competing explanations</strong></summary>
+
+**Agent trace** shows the records Relay read, the hypotheses it compared and the checks it repeated. In this case the records support schema drift over a SQL transformation error or scheduling failure. [Read the full trace](sample-reports/INC-1048/trace.json).
+
+![Investigation trace with source references, competing explanations and sensitivity checks](docs/readme/trace.png)
+
+</details>
+
+### Would the diagnosis survive missing evidence?
+
+Select **Evidence stress test** and then **Show first breaking combination**. Removing one source at a time preserves the diagnosis in all three checks. Hiding both the change record and error log leaves too little evidence. Relay withdraws the file target and returns **Undetermined**. The original review stays intact.
+
+![With change and log hidden in the prototype, confidence falls to low and Relay requests independent evidence.](docs/readme/stress.png)
+
+## Level 2 human review
+
+Open **Remediation**. Relay proposes restoring the integer field or introducing a compatibility mapping. A conversion could silently lose billing values. The reviewer can compare row counts, control totals and refresh times before considering the proposal.
+
+| Review question | Evidence in the billing example |
+|---|---|
+| What could change? | The `amount` field in `data-platform/contracts/invoice.avsc`. The panel shows both recorded versions. |
+| What passed? | Four supplied batches matched their expected counts and totals. All met the 15-minute target. This comparison does not execute the fix. |
+| What if the target tightens? | Move the simulation slider to 10 minutes. Only two batches qualify. |
+| When should the engineer roll back? | If results diverge, revert the mapping and retain the previous reader and schema. |
+
+![Human approval workflow. Passing checks allow review. Missing evidence or failed comparisons block approval. Every decision ends without execution.](docs/readme/gate.png)
+
+[Inspect the approval package](sample-reports/INC-1048/package.json) · [Open a blocked proposal](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-1) · [Read the review policy](src/reviewer.js)
+
+<details>
+<summary><strong>See the remediation panel and exported decision fields</strong></summary>
+
+![The remediation screen shows the observed change, affected consumers, risk and batch comparison.](docs/plan.png)
+
+Export **JSON** for a structured record or **Save report** for a readable copy. The decision lives in the browser tab until you reload. Even after approval, `review.applied` stays `false`.
+
+</details>
+
+### Contract Lab — Why approval can be blocked
+
+In [Relay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html), open **Contract lab** and run the default synthetic shipment batch. A whole-number conversion drops **6.5 units** from batch two. Its row count falls from four to three and its control total falls from 2,650 to 2,000 hundredths. More time cannot recover a missing row.
+
+![Failed comparison in Contract Lab. The second batch fails both row count and control total.](docs/readme/contract.png)
+
+Choose **Run again**, then **Whole numbers only**. This changes the test input. Both batches now pass and an engineer can review the proposal.
+
+![With whole-number input, both batches preserve every row and match their expected totals.](docs/readme/whole.png)
 
 ## Run a live pipeline in one command
 
@@ -30,14 +98,16 @@ Open [Incident stream on this machine](http://127.0.0.1:4182/#stream) and choose
 
 The demo process writes only to its own temporary database. Relay opens that database read-only. No mutation endpoint exists. The public GitHub Pages build has no access to this local database. For an existing source, follow the [SQLite adapter guide](docs/live.md). Do not run a second server on the same port.
 
-## How the investigation works
+<details>
+<summary><strong>Replay the billing stream without a database</strong></summary>
 
-![Billing incident from first observation to human review](docs/workflow.svg)
+Open [Incident stream](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#stream) and select **Replay billing incident**. Three snapshots show how the conclusion changes as evidence arrives. You can also choose **Open NDJSON** and load [the same event frames](examples/stream.ndjson).
 
-| Follow the evidence | Check the proposed response |
-|---|---|
-| [![Diagnosis with cited evidence](docs/case.png)](docs/case.png) | [![Remediation and validation panel](docs/plan.png)](docs/plan.png) |
-| Identify the first failing component and test competing explanations. | Inspect the change, affected consumers, risk, validation and rollback. |
+![Three snapshots progress from unconfirmed cause to a reviewable proposal.](docs/stream.png)
+
+In supported browsers, **Follow local file** polls an append-only, newline-terminated file every 1.2 seconds. Limits are 2 MB per file, 16 KiB per frame, 2,500 frames and 30 signals per intake. Truncating the file stops intake. Select **Stop** or leave the page to end monitoring.
+
+</details>
 
 ## Alert policies
 
@@ -45,7 +115,7 @@ The demo process writes only to its own temporary database. Relay opens that dat
 
 ![Precision, recall and extra alerts on 30 real series](docs/policies.svg)
 
-**Priority is the default.** It uses up to 32,768 previous values and checks recent activity over 4,096 readings. Select **Strict** before connecting to SQLite for fewer extra alerts. Both need 288 readings. **Watch** in replay uses the broader detector with a 96-reading warm-up. All policies have a 120-reading cooldown. Known-cause recall is just 6/19 with Priority and Strict versus 17/19 with Watch. Keep independent SLA checks.
+**Priority is the default.** On 30 additional series it reduced extra alerts from 487 to 33 compared with Watch, but detected 50 of 80 windows instead of 72. It uses up to 32,768 previous values and checks recent activity over 4,096 readings. Select **Strict** before connecting to SQLite for fewer extra alerts. Both need 288 readings. **Watch** in replay uses the broader detector with a 96-reading warm-up. All policies have a 120-reading cooldown. Known-cause recall is just 6/19 with Priority and Strict versus 17/19 with Watch. Keep independent SLA checks.
 
 | Archived telemetry | Detected | Extra alerts | Precision | Recall | Event F1 |
 |---|---:|---:|---:|---:|---:|
@@ -68,7 +138,12 @@ The policy was developed using these benchmarks. Precision counts matched window
 
 ## Classification results
 
+Relay matched **132 of 154 labels (85.7%)** on five development sets and **37 of 55 (67.3%)** on a separate 2025 sample. These are provisional category labels, not a measure of live root cause accuracy.
+
 The CPU classifier uses **1,035 examples**, up from 848. Of these, 855 come from public reports or issue titles and 180 are synthetic. The classifier assigns a domain to a written explanation. End-to-end diagnosis also requires upstream evidence, timing and safe abstention.
+
+<details>
+<summary><strong>Compare releases, evaluation sets and all nine categories</strong></summary>
 
 | Evaluation | Relay 3.3 | Relay 3.4 |
 |---|---:|---:|
@@ -97,48 +172,11 @@ The five development sets informed revisions. The 2025 titles were excluded from
 
 Infrastructure precision was 29/33 (87.9%). Several classes have five or fewer examples. On the separate titles, infrastructure recall was 8/11 and application recall was 16/27.
 
+![Relay model report with development, infrastructure and separate sample results](docs/readme/results.png)
+
+</details>
+
 [Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
-
-## Run locally without a data source
-
-Open [dist/index.html](dist/index.html) from the extracted repository or run this command with Node.js 24.
-
-~~~sh
-node serve.js
-~~~
-
-Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, with no npm install, GPU, keys or hosted inference. Run `node check.js` for offline verification. Use `node build.js` after source changes and restart the preview server.
-
-## How review decisions work
-
-```mermaid
-flowchart LR
-  A[Read observations] --> B{Evidence sufficient?}
-  B -->|No| C[Hold for evidence]
-  B -->|Yes| D[Propose action and rollback]
-  D --> E{Independent checks pass?}
-  E -->|No| C
-  E -->|Yes| F[Human review]
-  C --> G[Reject or request investigation]
-  F --> H[Approve, reject or request investigation]
-  G --> I[Record decision and stop]
-  H --> I
-  style I fill:#12364a,color:#fff
-  style C fill:#fee7ca,color:#5a3006
-```
-
-Approval records intent. Relay never applies a fix. Export the package before reloading.
-
-## Live walkthrough
-
-1. **Run billing demo.** Inspect E3 and E4, then open **Review plan**. Compare the producer change with the prior value. Two consumers have observed signals. The audit export is only a dependency. Move the freshness slider from 15 to 10 minutes. Two of four batches still meet the simulated target. The original package stays intact.
-2. **Stress-test evidence.** Remove change history. The proposed file disappears. Remove logs as well. Relay withholds the diagnosis and lists what would support it.
-3. **Try the contract lab.** Return home through the Relay logo. Run the default quantities and examine the second batch. Strict integer conversion would lose 6.5 units. A failed comparison blocks approval even if the simulated time allowance increases. Choose Run again, then Whole numbers only. With a passing comparison, select Approve, Reject or Investigate more. Export JSON and HTML before reloading. Confirm that `review.applied` stays false.
-4. **AWS replay.** Inspect an archived cloud metric and replace the selected point with its trailing median in the sensitivity view. Open the alert. One signal cannot justify a confident cause. The model report exposes missed windows and extra alerts.
-5. **Incident stream.** Select Replay billing incident. One alert receives three separate reviews as evidence arrives. Compare the read-only snapshots for low, moderate and high confidence. Try [the same frames](examples/stream.ndjson) through Open NDJSON or the CLI. On supported browsers, Follow local file polls a selected append-only, newline-terminated file every 1.2 seconds. Limits per browser session are 2 MB per file, 16 KiB per frame, 2,500 frames and 30 signals per intake. File truncation stops intake. Navigate away or press Stop to end monitoring.
-6. **Try a new bundle.** Import a de-identified JSON file or stream normalized observations to the CLI. The lab uses synthetic input. The replay uses archived readings. No external production account is connected.
-
-![Three successive assessments of the same billing incident](docs/stream.png)
 
 ## Repository checklist
 
@@ -150,6 +188,16 @@ Approval records intent. Relay never applies a fix. Export the package before re
 | Independent policy checks | [Reviewer](src/reviewer.js) · [tests](tests/review.js) · [36 synthetic probes](docs/challenge.json) |
 | Inputs and research | [Examples](examples/) · [background and requirements](docs/research.md) |
 
+## Run locally without a data source
+
+Open [dist/index.html](dist/index.html) from the extracted repository or run this command with Node.js 24.
+
+~~~sh
+node serve.js
+~~~
+
+Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, with no npm install, GPU, keys or hosted inference. Run `node check.js` for offline verification. Use `node build.js` after source changes and restart the preview server.
+
 ## CLI
 
 ~~~sh
@@ -158,6 +206,9 @@ node cli.js examples/INC-1048.json results-1048
 ~~~
 
 The last command requires a **new** directory. It creates package.json (the review payload), review.html and trace.json. Omit the directory for JSON on stdout. Use a dash in place of the input path to read JSON from stdin. Run once per case. Frozen demonstration packages are in sample-reports. The interactive workspace takes input bundles, not completed review packages.
+
+<details>
+<summary><strong>Input contract and stream examples</strong></summary>
 
 ## Input contract
 
@@ -184,6 +235,8 @@ See [the billing example](examples/INC-1048.json). Keep real imports outside thi
 ~~~
 
 **Optional Git verification.** Use a trusted local repository with both versions already available. Run `node verify-git.js INPUT CHECKOUT OLD_FULL_HASH NEW_FULL_HASH RELATIVE_FILE`. Tested with Git 2.56. The operator specifies the path separately. The adapter reads two local Git blobs using cat-file, compares changed whole lines and drops unsupported target claims on that file. A match proves a line changed, not whether the revision ran in production. The result goes to stdout. Use only text files up to 1 MiB. Git is unnecessary for the standard workflow.
+
+</details>
 
 ## Repository map and limits
 
