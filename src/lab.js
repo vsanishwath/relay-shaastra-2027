@@ -1,7 +1,7 @@
 const {scan,probe}=require('./telemetry'),m=require('../ml/detector.json'),series=require('../ml/replay.json'),test=require('../ml/detector-report.json')
 const names=['EC2 CPU · 24ae8d','EC2 CPU · ac20cd','EC2 network in · 257a54','RDS CPU · cc0c53']
 let pending=null
-let ix=3,threshold=m.threshold,showLabels=true,cursor=0,result,progress=1,timer
+let priority=true,ix=3,threshold=m.threshold,showLabels=true,cursor=0,result,progress=1,timer
 const $=id=>document.getElementById(id)
 const fmt=n=>Number(n.toPrecision(4)).toLocaleString('en-US',{maximumFractionDigits:5})
 function cancel(){clearInterval(timer);timer=undefined}
@@ -34,9 +34,10 @@ function draw(){
  for(let k=a+1;k<=end;k++)if(result.scores[k]>result.scores[peak])peak=k
  const triggered=alerts.find(i=>i>=a&&i<=b)
  const state=triggered!==undefined?'Detected':end<b?'In progress':'Missed'
- const why=triggered!==undefined?'Alert '+s.times[triggered].slice(11,16):result.scores[peak]<threshold?'Below threshold':'In cooldown'
+ const why=triggered!==undefined?'Alert '+s.times[triggered].slice(11,16):result.scores[peak]<threshold?'Below threshold':priority&&['Building history','Watch only'].includes(result.reasons[peak])?result.reasons[peak]:'In cooldown'
  return '<button class="win '+(state==='Missed'?'miss':'')+'" data-peak="'+peak+'"><b>'+s.times[a].slice(5,10)+' · '+state+'</b><span>Peak '+result.scores[peak].toFixed(3)+' · '+why+'</span></button>'
  }).join('')+'</div>':''
+ $('reason').textContent=priority?(result.reasons[cursor]||'No threshold crossing'):'Watch · broader coverage'
  const what=probe(s.values,cursor,m,threshold)
  $('what').innerHTML=what?'<h4>Would a typical reading change the result?</h4><p>Replacing just this point with the median of the previous 96 readings ('+fmt(what.median)+') changes the score from <b>'+what.observed.toFixed(3)+'</b> to <b>'+what.alternative.toFixed(3)+'</b>. <b class="mint">'+(what.flips?'The threshold decision flips.':'The threshold decision stays the same.')+'</b></p><small>Local simulation only. It tests model sensitivity before alert cooldown, without changing the recorded data.</small>':'<p>The first 96 samples establish the baseline.</p>'
  $('inspect').disabled=!alerts.includes(cursor)
@@ -44,22 +45,26 @@ function draw(){
  $('playback').textContent=timer?'Pause':progress>=1?'Play replay':'Resume'
 }
 function recalc(){
- cancel();progress=1;result=scan(series[ix].values,m,threshold);cursor=result.alerts[0]??series[ix].values.length-1;draw()
+ cancel();progress=1;result=scan(series[ix].values,{...m,priority},threshold);cursor=result.alerts[0]??series[ix].values.length-1;draw()
 }
-function select(index,when){ix=index;pending=when;threshold=m.threshold;showLabels=true}
+function select(index,when){priority=true;ix=index;pending=when;threshold=m.threshold;showLabels=true}
 function mount(open){
  $('lab').innerHTML=`<div class="flex split tools"><div><div class="eyebrow">Real telemetry · AWS replay</div><h2>Replay an anomaly</h2></div><select id="sensor" aria-label="Metric series">${names.map((n,i)=>'<option value="'+i+'" '+(i===ix?'selected':'')+'>'+n+'</option>').join('')}</select></div>
  <p>Run the trained detector on CloudWatch readings. Hide the reference windows to test it blind, then reveal them to see what it missed.</p>
  <section class="panel"><div class="tools split"><div class="tools tiny"><b class="mint">━ Reading</b><b class="coral">● Model alert</b><label><input type="checkbox" id="labels" ${showLabels?'checked':''}> Reference windows</label></div><button class="btn" id="playback">Play replay</button></div>
  <div id="graph"></div><input type="range" id="scrub" aria-label="Selected reading" min="0"><div class="readings" id="point"></div>
+ <div class="tools split"><label>Alert policy <select id="policy"><option value="priority">Priority</option><option value="watch">Watch</option></select></label><span id="reason" class="tag green"></span></div>
+ <p class="tiny">Priority checks for unusual levels and jumps after 288 readings. Watch lists all threshold crossings after warm-up, subject to the same 120-reading cooldown. The median test below evaluates the score alone.</p>
  <div id="windowList"></div><div id="what" class="proof"></div><div class="threshold tools"><label for="threshold">Detection threshold <b id="readout"></b></label><input type="range" id="threshold" min=".3" max=".95" step=".001" value="${threshold}"><button class="link" id="restore">Restore trained threshold</button></div>
  <div class="tools split"><h3>Inspect an alert</h3><button id="inspect" class="btn primary">Investigate selected alert</button></div><div class="tools" id="alerts"></div>
  <p class="tiny">An alert needs supporting logs or run history before Relay can name a cause. A low threshold increases sensitivity. After an alert, the detector waits 120 readings before raising another.</p></section>
  <section class="panel"><h3>Benchmark results at the default threshold</h3><p>Four AWS series used during policy development. Earlier models used a 72-reading cooldown. Interactive changes above do not affect these results.</p>
  <div class="bench"><b>Detector</b><b>Windows found</b><b>Extra alerts</b><b>Event F1</b>
- ${[[m.name,test.test],['Prior hybrid',test.comparison.hybrid],['Original forest',test.comparison.original],['Rolling z-score',test.baseline]].map(([name,r])=>'<span>'+name+'</span><b>'+r.hits+' / '+r.windows+'</b><span>'+r.falseAlarms+'</span><span>'+r.f1.toFixed(3)+'</span>').join('')}</div>
+ ${[[m.name,test.test],['Watch',test.comparison.adaptive],['Prior hybrid',test.comparison.hybrid],['Original forest',test.comparison.original],['Rolling z-score',test.baseline]].map(([name,r])=>'<span>'+name+'</span><b>'+r.hits+' / '+r.windows+'</b><span>'+r.falseAlarms+'</span><span>'+r.f1.toFixed(3)+'</span>').join('')}</div>
  ${require('./desk').results()}<p class="tiny">Source · Numenta Anomaly Benchmark, realAWSCloudwatch. A window matches once. The detector sees only current and past readings. Dates use the source clock.</p></section>`
  $('windowList').onclick=e=>{const b=e.target.closest('[data-peak]');if(b){cancel();cursor=+b.dataset.peak;draw()}}
+ $('policy').value=priority?'priority':'watch'
+ $('policy').onchange=e=>{priority=e.target.value==='priority';recalc()}
  $('sensor').onchange=e=>{ix=+e.target.value;recalc()}
  $('threshold').oninput=e=>{threshold=+e.target.value;recalc()}
  $('restore').onclick=()=>{threshold=m.threshold;$('threshold').value=threshold;recalc()}
@@ -77,7 +82,7 @@ function mount(open){
     cancel()
     const s=series[ix],component=names[ix],time=s.times[cursor]+'Z',value=s.values[cursor]
     const score=result.scores[cursor].toFixed(4)
-    open({id:'NAB-'+ix+'-'+cursor,title:'Anomalous '+component+' reading',signal:{time,component,message:'Metric alarm on '+s.id},edges:[],events:[{component,time,source:'metric',state:'error',message:m.name+' anomaly score '+score+' crossed '+threshold.toFixed(4)+'. Observed '+value+' at sample '+cursor+' in '+s.id+'. Source clock treated as UTC.'}]},{series:s.id,offset:cursor,value,score:+score,threshold,model:m.name,probe:probe(s.values,cursor,m,threshold)})
+    open({id:'NAB-'+ix+'-'+cursor,title:'Anomalous '+component+' reading',signal:{time,component,message:'Metric alarm on '+s.id},edges:[],events:[{component,time,source:'metric',state:'error',message:(priority?m.name:'Watch replay')+' anomaly score '+score+' crossed '+threshold.toFixed(4)+'. Observed '+value+' at sample '+cursor+' in '+s.id+'. Source clock treated as UTC.'}]},{series:s.id,offset:cursor,value,score:+score,threshold,model:priority?m.name:'Watch replay',probe:probe(s.values,cursor,m,threshold)})
  }
  recalc()
  if(pending!==null){cursor=pending;pending=null;draw()}

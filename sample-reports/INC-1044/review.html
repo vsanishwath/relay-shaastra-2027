@@ -5,27 +5,27 @@
 </style><main class="space wrap"><div class="eyebrow">Relay · INC-1044 · Pending review</div><h2>Utilization report unavailable</h2><b>SEV 3 · Incident</b> · standard business impact · within SLA · 3 downstream dependencies at risk<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a><section class="panel detail"><h3>SQL transformation · High confidence</h3><p>Usage model</p>SQL ratio expression now divides without a zero guard.<a class="ref" href="#E3">E3</a> Query aborted during SELECT due to division by zero.<a class="ref" href="#E4">E4</a><p></p><b>Proposed · not applied</b><p>Correct the failing query expression in isolation, preserving its intended output types and grain.<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></p><code>data-platform/models/usage.sql</code></section><section class="panel detail"><h3>Investigation</h3><div class="entry"><b>Initial classifier margin</b><div><pre>{
   &quot;ref&quot;: &quot;E4&quot;,
   &quot;leader&quot;: &quot;SQL transformation&quot;,
-  &quot;alternative&quot;: &quot;Application defect&quot;,
-  &quot;margin&quot;: 18.492181678259183,
+  &quot;alternative&quot;: &quot;GCP service&quot;,
+  &quot;margin&quot;: 15.330893175173548,
   &quot;terms&quot;: [
     {
       &quot;word&quot;: &quot;domain 3&quot;,
-      &quot;delta&quot;: 16.53629501952287
+      &quot;delta&quot;: 13.881986362162113
     },
     {
       &quot;word&quot;: &quot;division&quot;,
-      &quot;delta&quot;: 0.9912162989263379
+      &quot;delta&quot;: 0.7780988912767179
     },
     {
       &quot;word&quot;: &quot;zero&quot;,
-      &quot;delta&quot;: 0.9912162989263379
+      &quot;delta&quot;: 0.6908305234750266
     },
     {
-      &quot;word&quot;: &quot;query&quot;,
-      &quot;delta&quot;: 0.2543597959309744
+      &quot;word&quot;: &quot;due&quot;,
+      &quot;delta&quot;: 0.06298010487060583
     }
   ]
-}</pre></div></div><div class="entry"><b>First failure</b><div>Usage model<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Usage model<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Capacity mart<a class="ref" href="#E6">E6</a> → Planning BI<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Capacity mart, Planning BI, Audit export</div></div><div class="entry"><b>SQL transformation</b><div>Supported · code, run<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Application defect</b><div>Unsupported · code, log</div></div><div class="entry"><b>Access &amp; connectivity</b><div>Unsupported · config, log</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
+}</pre></div></div><div class="entry"><b>First failure</b><div>Usage model<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Usage model<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Capacity mart<a class="ref" href="#E6">E6</a> → Planning BI<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Capacity mart, Planning BI, Audit export</div></div><div class="entry"><b>SQL transformation</b><div>Supported · code, run<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>GCP service</b><div>Unsupported · metric, config</div></div><div class="entry"><b>Application defect</b><div>Unsupported · code, log</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
   &quot;target&quot;: &quot;data-platform/models/usage.sql&quot;,
   &quot;observed&quot;: &quot;used / total&quot;,
   &quot;candidate&quot;: &quot;used / NULLIF(total, 0)&quot;,
@@ -260,13 +260,13 @@
     &quot;score&quot;: 0.1259881576697424
   }
 ]</pre></section><section class="panel detail"><h3>Trace and usage</h3><pre>{
-  &quot;model&quot;: &quot;Relay-Router 3.1&quot;,
+  &quot;model&quot;: &quot;Relay-Router 3.2&quot;,
   &quot;kind&quot;: &quot;Logistic&quot;,
   &quot;seed&quot;: 2701,
   &quot;tokens&quot;: 0,
   &quot;externalServices&quot;: [],
   &quot;toolCalls&quot;: 21,
-  &quot;elapsedMs&quot;: 13.31,
+  &quot;elapsedMs&quot;: 14.58,
   &quot;baseReads&quot;: 4,
   &quot;replayReads&quot;: 16
-}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · SQL transformation, Application defect, Access &amp; connectivity<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, config, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>SQL transformation · Supported / Application defect · Unsupported / Access &amp; connectivity · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 1 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude code · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>
+}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · SQL transformation, GCP service, Application defect<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, config, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>SQL transformation · Supported / GCP service · Unsupported / Application defect · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 1 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude code · SQL transformation · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Unavailable · 0 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>

@@ -55,7 +55,7 @@ The table is an investigation plan. The current classifier ranks domains and the
 
 ## Model evidence and test plan
 
-The active router classified 40/50 original CloudIR reports and 32/43 additional reports, with 16/28 on Airflow issue titles. The adaptive detector matched six AWS windows with three extra alerts. See [usage](usage.md) and [validation](validation.md) for benchmark reuse, false alarms and limited domain coverage. No organizer score is available.
+The 3.2 router classified 41/50 original CloudIR reports, 34/43 additional reports and 21/28 Airflow titles. Performance on a later Airflow sample was 8/16. Priority matched six AWS windows with two extra alerts. On other families, priority reduced extra alerts from 487 to 54 but detected 22 fewer windows. See [usage](usage.md) and [validation](validation.md). No organizer score is available.
 
 For a blind evaluation, split by incident family, service and time before tuning. Hold out entire organizations or generators where possible. Compare against a latest-error baseline and an earliest-error baseline on the same incidents. Separately report incident precision and recall, macro F1 by domain, first-component accuracy, unsupported claim rate, severity agreement and median and p95 elapsed time. Report how many cases received a diagnosis and accuracy among those cases together. Record unsafe actions, leaked secrets, unresolved citations and approval bypasses as separate counts. Never hide abstentions inside accuracy.
 

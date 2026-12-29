@@ -54,11 +54,11 @@
         ]
       },
       {
-        "name": "Access & connectivity",
+        "name": "Application defect",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "config",
+          "code",
           "log"
         ]
       },
@@ -355,7 +355,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open after cross-check · Access & connectivity",
+      "action": "Open after cross-check · Application defect",
       "refs": [
         "E4",
         "E5",
@@ -365,7 +365,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Data quality · Supported / Access & connectivity · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
+      "action": "Data quality · Supported / Application defect · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -442,13 +442,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.66,
+    "elapsedMs": 14.53,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -530,23 +530,23 @@
     "ref": "E4",
     "leader": "Data quality",
     "alternative": "SQL transformation",
-    "margin": 6.7363662140112055,
+    "margin": 7.357409444110159,
     "terms": [
       {
         "word": "domain 8",
-        "delta": 5.279790575257494
+        "delta": 5.8415020756533655
       },
       {
         "word": "source",
-        "delta": 0.8620743282056588
+        "delta": 0.8575827168595557
       },
       {
         "word": "batch",
-        "delta": 0.4103275039296129
+        "delta": 0.4246588316946449
       },
       {
         "word": "data",
-        "delta": 0.12972311867120961
+        "delta": 0.21916763072070183
       }
     ]
   }

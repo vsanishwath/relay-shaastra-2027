@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · SQL transformation, Application defect, Access & connectivity",
+    "action": "Open candidates · SQL transformation, GCP service, Application defect",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "SQL transformation · Supported / Application defect · Unsupported / Access & connectivity · Unsupported",
+    "action": "SQL transformation · Supported / GCP service · Unsupported / Application defect · Unsupported",
     "refs": [
       "E3",
       "E4",

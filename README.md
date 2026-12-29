@@ -1,4 +1,6 @@
-# Relay • read-only incident investigation
+![Relay — read-only incident investigation](docs/relay.svg)
+
+# Relay · Incident investigation and human review
 
 **Shaastra 2027 · IITM FedEx SMART Center · Levels 1 and 2**
 
@@ -7,6 +9,61 @@
 An alert says a dashboard is late. Relay follows its dependencies, compares competing explanations and shows the records behind each claim. An engineer reviews the proposed change, its risks and its rollback plan. Every decision closes the review. Relay has no execution path into the source environment.
 
 [Design PDF](docs/Relay-design.pdf) · [Sample review](sample-reports/INC-1048/package.json) · [Evaluation](docs/validation.md) · [Usage declaration](docs/usage.md)
+
+![Operations overview with AWS replay, guided incident and review queue](docs/home.png)
+
+**Start with the billing case.** The finance dashboard is 48 minutes late against a 15-minute target. Select **Investigate demo**, open the source citations, then select **Review plan**. A change in the billing feed explains why the downstream report stopped refreshing.
+
+[Operator handbook](docs/operator.md) · [Alert policies](#priority-or-watch) · [Training results](#classification-results) · [Submission files](#repository-checklist) · [CLI](#cli)
+
+## How the investigation works
+
+![Billing incident from first observation to human review](docs/workflow.svg)
+
+| Follow the evidence | Check the proposed response |
+|---|---|
+| [![Diagnosis with cited evidence](docs/case.png)](docs/case.png) | [![Remediation and validation panel](docs/plan.png)](docs/plan.png) |
+| Identify the first failing component and test competing explanations. | Inspect the change, affected consumers, risk, validation and rollback. |
+
+## Priority or Watch?
+
+[Open the real AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) and select **EC2 network**. Change the alert policy. Watch shows two alerts. Priority keeps the one that matches the labeled window. No reference labels enter scoring.
+
+![Precision, recall and extra alerts on 30 real series](docs/policies.svg)
+
+**The live numeric detector uses Priority.** It waits for 288 prior readings, then checks each candidate against up to 4,096 historical measurements. Watch is available in replay. It preserves the broader 3.1 detector with a 96-reading warm-up. Both modes wait 120 readings between alerts. Keep independent SLA checks active. In the known-cause subset, Priority detected only 4/19 events versus 17/19 for Watch.
+
+| Archived telemetry | Detected | Extra alerts | Precision | Recall | Event F1 |
+|---|---:|---:|---:|---:|---:|
+| AWS · Watch | 6/6 | 3 | 66.7% | 100% | 0.800 |
+| AWS · Priority | 6/6 | 2 | 75.0% | 100% | 0.857 |
+| Other 30 series · Watch | 72/80 | 487 | 12.9% | 90.0% | 0.225 |
+| Other 30 series · Priority | 50/80 | 54 | 48.1% | 62.5% | 0.543 |
+
+The policy was developed using these benchmarks. Precision counts matched windows divided by all emitted alerts. Duplicate alerts count against precision. A missed window counts against recall.
+
+<details>
+<summary>View the AWS replay and model comparison</summary>
+
+![AWS replay with alert policy and score inspection](docs/replay.png)
+
+![Benchmark report showing the precision and recall tradeoff](docs/priority.png)
+
+</details>
+
+## Classification results
+
+The CPU classifier uses 737 training examples, including 557 derived from public reports and issue titles. Its task is to categorize a written explanation. End-to-end diagnosis also needs the correct upstream component, timing, independent evidence and safe abstention.
+
+| Dataset | Relay 3.1 | Relay 3.2 |
+|---|---:|---:|
+| Original CloudIR reports | 40/50 | **41/50 (82.0%)** |
+| Additional CloudIR audit | 32/43 | **34/43 (79.1%)** |
+| Airflow issue titles | 16/28 | **21/28 (75.0%)** |
+| Later Airflow sample | — | 8/16 (50.0%) |
+| Synthetic vocabulary check | 49/54 | 45/54 |
+
+Labels are provisional. The original comparisons informed revisions. The later sample shows why these percentages cannot predict performance on new incidents. [Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
 
 ## Run locally
 
@@ -18,16 +75,36 @@ node serve.js
 
 Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, with no npm install, GPU, keys or hosted inference. Run `node check.js` for offline verification. Use `node build.js` after source changes and restart the preview server.
 
-![Remediation plan, referenced dependency impact and batch checks](docs/plan.png)
+## How review decisions work
+
+```mermaid
+flowchart LR
+  A[Read observations] --> B{Evidence sufficient?}
+  B -->|No| C[Hold for evidence]
+  B -->|Yes| D[Propose action and rollback]
+  D --> E{Independent checks pass?}
+  E -->|No| C
+  E -->|Yes| F[Human review]
+  C --> G[Reject or request investigation]
+  F --> H[Approve, reject or request investigation]
+  G --> I[Record decision and stop]
+  H --> I
+  style I fill:#12364a,color:#fff
+  style C fill:#fee7ca,color:#5a3006
+```
+
+Approval records intent. Relay never applies a fix. Export the package before reloading.
 
 ## Live walkthrough
 
 1. **Run billing demo.** Inspect E3 and E4, then open **Review plan**. Compare the producer change with the prior value. Two consumers have observed signals. The audit export is only a dependency. Move the freshness slider from 15 to 10 minutes. Two of four batches still meet the simulated target. The original package stays intact.
 2. **Stress-test evidence.** Remove change history. The proposed file disappears. Remove logs as well. Relay withholds the diagnosis and lists what would support it.
 3. **Try the contract lab.** Return home through the Relay logo. Run the default quantities and examine the second batch. Strict integer conversion would lose 6.5 units. A failed comparison blocks approval even if the simulated time allowance increases. Choose Run again, then Whole numbers only. With a passing comparison, select Approve, Reject or Investigate more. Export JSON and HTML before reloading. Confirm that `review.applied` stays false.
-4. **AWS replay.** Inspect a held-out cloud metric and replace the selected point with its trailing median in the sensitivity view. Open the alert. One signal cannot justify a confident cause. The model report exposes missed windows and extra alerts.
+4. **AWS replay.** Inspect an archived cloud metric and replace the selected point with its trailing median in the sensitivity view. Open the alert. One signal cannot justify a confident cause. The model report exposes missed windows and extra alerts.
 5. **Incident stream.** Select Replay billing incident. One alert receives three separate reviews as evidence arrives. Compare the read-only snapshots for low, moderate and high confidence. Try [the same frames](examples/stream.ndjson) through Open NDJSON or the CLI. On supported browsers, Follow local file polls a selected append-only, newline-terminated file every 1.2 seconds. Limits per browser session are 2 MB per file, 16 KiB per frame, 2,500 frames and 30 signals per intake. File truncation stops intake. Navigate away or press Stop to end monitoring.
 6. **Try a new bundle.** Import a de-identified JSON file or stream normalized observations to the CLI. The lab uses synthetic input. The replay uses archived readings. No external production account is connected.
+
+![Three successive assessments of the same billing incident](docs/stream.png)
 
 ## Repository checklist
 
@@ -38,20 +115,6 @@ Open [Relay on this computer](http://127.0.0.1:4182/). The app works offline, wi
 | Models, runtime costs and training | [Usage](docs/usage.md) · [model card](docs/validation.md) · [source and weights](ml/) |
 | Independent policy checks | [Reviewer](src/reviewer.js) · [tests](tests/review.js) · [36 synthetic probes](docs/challenge.json) |
 | Inputs and research | [Examples](examples/) · [background and requirements](docs/research.md) |
-
-### Model results
-
-| Benchmark | Previous | Current |
-|---|---:|---:|
-| CloudIR published causes | 29/50 | **40/50** |
-| Additional CloudIR audit | — | 32/43 |
-| Later Airflow titles | — | 16/28 |
-| AWS windows and extra alerts | 4/6 + 5 | **6/6 + 3** |
-| Other NAB windows and extra alerts | 63/80 + 617 | **72/80 + 487** |
-
-The original classification and telemetry benchmarks guided development. The new CloudIR audit used previously unused reports with provisional labels. Neither task measures live root cause accuracy. Extra alerts remain a major limitation, especially on social activity. [Methods, data sources and failure analysis](docs/validation.md) · [AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay)
-
-![Three successive assessments from one signal](docs/stream.png)
 
 ## CLI
 

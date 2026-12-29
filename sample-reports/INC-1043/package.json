@@ -70,15 +70,6 @@
           "schema",
           "code"
         ]
-      },
-      {
-        "name": "Pipeline scheduling",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "run",
-          "config"
-        ]
       }
     ]
   },
@@ -324,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · GCP service, Access & connectivity, Pipeline scheduling",
+      "action": "Open candidates · GCP service, Access & connectivity, Schema drift",
       "refs": [
         "E4"
       ],
@@ -354,18 +345,8 @@
       "tool": true
     },
     {
-      "stage": "Investigate",
-      "action": "Open after cross-check · Schema drift",
-      "refs": [
-        "E4",
-        "E5",
-        "E3"
-      ],
-      "tool": false
-    },
-    {
       "stage": "Diagnose",
-      "action": "GCP service · Supported / Access & connectivity · Unsupported / Schema drift · Unsupported / Pipeline scheduling · Unsupported",
+      "action": "GCP service · Supported / Access & connectivity · Unsupported / Schema drift · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -442,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.75,
+    "elapsedMs": 13.97,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -530,23 +511,23 @@
     "ref": "E4",
     "leader": "GCP service",
     "alternative": "Access & connectivity",
-    "margin": 11.943087207083103,
+    "margin": 10.789595368430385,
     "terms": [
       {
         "word": "domain 4",
-        "delta": 11.03328171107058
+        "delta": 9.638440447445635
       },
       {
         "word": "dataset",
-        "delta": 0.5657340399639635
+        "delta": 0.3866336351054154
+      },
+      {
+        "word": "big",
+        "delta": 0.25352399031577544
       },
       {
         "word": "mismatch",
-        "delta": 0.3350592225546619
-      },
-      {
-        "word": "location",
-        "delta": 0.05817065394887993
+        "delta": 0.2489402102597706
       }
     ]
   }

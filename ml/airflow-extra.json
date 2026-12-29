@@ -1,0 +1,1556 @@
+[
+ {
+  "id": 14175,
+  "date": "2021-02-10",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "error",
+   "failing",
+   "job",
+   "kubernetes",
+   "unknown",
+   "watcher"
+  ]
+ },
+ {
+  "id": 14205,
+  "date": "2021-02-12",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "active",
+   "dag",
+   "deadlocks",
+   "itself",
+   "max",
+   "per",
+   "reached",
+   "retry",
+   "runs",
+   "scheduler",
+   "tasks",
+   "up"
+  ]
+ },
+ {
+  "id": 14259,
+  "date": "2021-02-16",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "gaps",
+   "jobs",
+   "kubernetes",
+   "logging",
+   "long",
+   "running",
+   "times"
+  ]
+ },
+ {
+  "id": 14261,
+  "date": "2021-02-16",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "crashing",
+   "liveness",
+   "probe",
+   "scheduler",
+   "version"
+  ]
+ },
+ {
+  "id": 14264,
+  "date": "2021-02-17",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dag",
+   "deleted",
+   "exception",
+   "external",
+   "id",
+   "references",
+   "zipped"
+  ]
+ },
+ {
+  "id": 14265,
+  "date": "2021-02-17",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "being",
+   "cleared",
+   "dag",
+   "dagrun",
+   "fails",
+   "if",
+   "manually",
+   "run",
+   "scheduled",
+   "set",
+   "successful",
+   "timeout"
+  ]
+ },
+ {
+  "id": 14267,
+  "date": "2021-02-17",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "big",
+   "cloud",
+   "data",
+   "duplicate",
+   "generate",
+   "google",
+   "happen",
+   "issue",
+   "network",
+   "operator",
+   "query",
+   "storage"
+  ]
+ },
+ {
+  "id": 14272,
+  "date": "2021-02-17",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "bash",
+   "end",
+   "error",
+   "fatal",
+   "git",
+   "hung",
+   "operator",
+   "remote",
+   "unexpectedly",
+   "up"
+  ]
+ },
+ {
+  "id": 14327,
+  "date": "2021-02-20",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "break",
+   "graph",
+   "kubernetes",
+   "objects",
+   "serializable",
+   "ui",
+   "view"
+  ]
+ },
+ {
+  "id": 14352,
+  "date": "2021-02-22",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "cannot",
+   "gcp",
+   "gcs",
+   "log",
+   "read",
+   "remote"
+  ]
+ },
+ {
+  "id": 14374,
+  "date": "2021-02-23",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "conf",
+   "crashed",
+   "dag",
+   "filter",
+   "runs",
+   "search"
+  ]
+ },
+ {
+  "id": 14377,
+  "date": "2021-02-23",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "based",
+   "enterprise",
+   "github",
+   "issue",
+   "oauth"
+  ]
+ },
+ {
+  "id": 14384,
+  "date": "2021-02-23",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "crashes",
+   "dag",
+   "error",
+   "ocassionally",
+   "run",
+   "scheduler",
+   "state",
+   "type",
+   "updating"
+  ]
+ },
+ {
+  "id": 14422,
+  "date": "2021-02-24",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "callback",
+   "deletion",
+   "does",
+   "eviction",
+   "failure",
+   "fire",
+   "pod",
+   "seem"
+  ]
+ },
+ {
+  "id": 14423,
+  "date": "2021-02-24",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "api",
+   "docker",
+   "quick",
+   "rest",
+   "returns",
+   "start",
+   "unauthorized"
+  ]
+ },
+ {
+  "id": 14556,
+  "date": "2021-03-02",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "fails",
+   "pod",
+   "queued",
+   "start",
+   "state",
+   "stuck",
+   "task"
+  ]
+ },
+ {
+  "id": 14559,
+  "date": "2021-03-02",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "because",
+   "container",
+   "init",
+   "pods",
+   "slow",
+   "starts",
+   "very",
+   "worker"
+  ]
+ },
+ {
+  "id": 14586,
+  "date": "2021-03-03",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "backend",
+   "cls",
+   "database",
+   "error",
+   "object",
+   "task"
+  ]
+ },
+ {
+  "id": 16967,
+  "date": "2021-07-13",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "destination",
+   "false",
+   "gcs",
+   "gcsto",
+   "object",
+   "operator",
+   "replace",
+   "source",
+   "working"
+  ]
+ },
+ {
+  "id": 16992,
+  "date": "2021-07-14",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "ascii",
+   "characters",
+   "contains",
+   "dag",
+   "executor",
+   "fails",
+   "name",
+   "non",
+   "or",
+   "pod",
+   "run",
+   "task"
+  ]
+ },
+ {
+  "id": 17035,
+  "date": "2021-07-15",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "file",
+   "found",
+   "kubernetes",
+   "operator",
+   "pod",
+   "template",
+   "upgrading"
+  ]
+ },
+ {
+  "id": 17063,
+  "date": "2021-07-17",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "403",
+   "botocore",
+   "calling",
+   "client",
+   "error",
+   "exceptions",
+   "forbidden",
+   "head",
+   "object",
+   "occurred",
+   "operation"
+  ]
+ },
+ {
+  "id": 17129,
+  "date": "2021-07-21",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "all",
+   "drive",
+   "fail",
+   "host",
+   "kubernetes",
+   "logging",
+   "microk",
+   "multipass",
+   "tasks",
+   "windows"
+  ]
+ },
+ {
+  "id": 17164,
+  "date": "2021-07-22",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "decorator",
+   "dict",
+   "error",
+   "exceptions",
+   "jinja",
+   "object",
+   "params",
+   "python",
+   "task",
+   "undefined",
+   "working"
+  ]
+ },
+ {
+  "id": 17172,
+  "date": "2021-07-22",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "ai",
+   "auth",
+   "basic",
+   "client",
+   "codegen",
+   "open",
+   "passed"
+  ]
+ },
+ {
+  "id": 17188,
+  "date": "2021-07-23",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "beta",
+   "chart",
+   "deprecated",
+   "incompatible",
+   "ingress",
+   "kubernetes",
+   "resource",
+   "uses"
+  ]
+ },
+ {
+  "id": 17198,
+  "date": "2021-07-23",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "arguments",
+   "big",
+   "deprecated",
+   "doesn",
+   "keyword",
+   "method",
+   "my",
+   "operator",
+   "query",
+   "sql",
+   "use",
+   "uses"
+  ]
+ },
+ {
+  "id": 17203,
+  "date": "2021-07-24",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "despite",
+   "does",
+   "error",
+   "exist",
+   "existing",
+   "key",
+   "var",
+   "variable"
+  ]
+ },
+ {
+  "id": 17232,
+  "date": "2021-07-26",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "ci",
+   "far",
+   "memory",
+   "mssql",
+   "much",
+   "takes",
+   "too"
+  ]
+ },
+ {
+  "id": 17279,
+  "date": "2021-07-28",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "does",
+   "logout",
+   "oauth",
+   "ui",
+   "using",
+   "web",
+   "work"
+  ]
+ },
+ {
+  "id": 17311,
+  "date": "2021-07-29",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "apache",
+   "authentication",
+   "google",
+   "issue"
+  ]
+ },
+ {
+  "id": 17320,
+  "date": "2021-07-29",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "compose",
+   "conflicts",
+   "denied",
+   "docker",
+   "due",
+   "permission",
+   "uid",
+   "unable",
+   "use"
+  ]
+ },
+ {
+  "id": 17336,
+  "date": "2021-07-30",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "asctime",
+   "celery",
+   "error",
+   "fails",
+   "fields",
+   "format",
+   "json",
+   "log",
+   "recursion",
+   "worker"
+  ]
+ },
+ {
+  "id": 18963,
+  "date": "2021-10-13",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "before",
+   "causes",
+   "config",
+   "exception",
+   "exceptions",
+   "found",
+   "key",
+   "missing",
+   "section",
+   "send",
+   "sentry",
+   "value"
+  ]
+ },
+ {
+  "id": 18977,
+  "date": "2021-10-14",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "backfill",
+   "deadlock",
+   "job",
+   "py",
+   "skipped",
+   "while"
+  ]
+ },
+ {
+  "id": 18989,
+  "date": "2021-10-14",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "celery",
+   "does",
+   "executor",
+   "gracefully",
+   "kubernetes",
+   "shutdown"
+  ]
+ },
+ {
+  "id": 19024,
+  "date": "2021-10-16",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "between",
+   "bit",
+   "data",
+   "file",
+   "gcsoperator",
+   "incompatibility",
+   "integer",
+   "mysqlto",
+   "schema",
+   "type"
+  ]
+ },
+ {
+  "id": 19028,
+  "date": "2021-10-17",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "core",
+   "default",
+   "error",
+   "impersonation",
+   "permission",
+   "set"
+  ]
+ },
+ {
+  "id": 19096,
+  "date": "2021-10-20",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "cause",
+   "error",
+   "json",
+   "object",
+   "parameters",
+   "serializable",
+   "set",
+   "sets",
+   "type"
+  ]
+ },
+ {
+  "id": 19110,
+  "date": "2021-10-20",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "because",
+   "crashing",
+   "dag",
+   "found",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 19143,
+  "date": "2021-10-21",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "datetime",
+   "error",
+   "none",
+   "operand",
+   "timedelta",
+   "type",
+   "unsupported"
+  ]
+ },
+ {
+  "id": 19171,
+  "date": "2021-10-22",
+  "y": 6,
+  "split": "train",
+  "terms": [
+   "emrcontainer",
+   "hour",
+   "operator",
+   "timeout"
+  ]
+ },
+ {
+  "id": 19275,
+  "date": "2021-10-28",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "asyncio",
+   "attribute",
+   "error",
+   "module",
+   "pod",
+   "run",
+   "triggerer"
+  ]
+ },
+ {
+  "id": 19320,
+  "date": "2021-10-29",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "executor",
+   "inside",
+   "instance",
+   "kubernetes",
+   "stuck",
+   "task"
+  ]
+ },
+ {
+  "id": 22675,
+  "date": "2022-04-01",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "cannot",
+   "copy",
+   "copying",
+   "file",
+   "files",
+   "folder",
+   "folders",
+   "gcsoperator",
+   "gcsto",
+   "other",
+   "prefix",
+   "single",
+   "that",
+   "without"
+  ]
+ },
+ {
+  "id": 22684,
+  "date": "2022-04-01",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "client",
+   "completed",
+   "instead",
+   "kubernetes",
+   "ones",
+   "pod",
+   "returns",
+   "running"
+  ]
+ },
+ {
+  "id": 22689,
+  "date": "2022-04-01",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "argument",
+   "causes",
+   "encoding",
+   "error",
+   "got",
+   "hdfs",
+   "init",
+   "keyword",
+   "provider",
+   "type",
+   "unexpected"
+  ]
+ },
+ {
+  "id": 22761,
+  "date": "2022-04-05",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "error",
+   "google",
+   "info",
+   "missing",
+   "oauth",
+   "regression",
+   "returning",
+   "token",
+   "user"
+  ]
+ },
+ {
+  "id": 22810,
+  "date": "2022-04-07",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "duplicates",
+   "id",
+   "jira",
+   "sensor",
+   "task",
+   "ticket"
+  ]
+ },
+ {
+  "id": 22861,
+  "date": "2022-04-08",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "cluster",
+   "driver",
+   "failures",
+   "handler",
+   "kubernetes",
+   "logger",
+   "stack",
+   "task"
+  ]
+ },
+ {
+  "id": 22865,
+  "date": "2022-04-08",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "chart",
+   "error",
+   "helm",
+   "migration",
+   "pod",
+   "upgrading",
+   "while"
+  ]
+ },
+ {
+  "id": 22914,
+  "date": "2022-04-11",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "able",
+   "connect",
+   "correctly",
+   "dag",
+   "error",
+   "key",
+   "permission",
+   "set",
+   "ssh",
+   "them",
+   "using"
+  ]
+ },
+ {
+  "id": 22933,
+  "date": "2022-04-12",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "crashes",
+   "duration",
+   "entry",
+   "failed",
+   "page",
+   "task",
+   "there"
+  ]
+ },
+ {
+  "id": 22969,
+  "date": "2022-04-13",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "accepting",
+   "crashes",
+   "date",
+   "execution",
+   "invalid",
+   "pages",
+   "parameter",
+   "query"
+  ]
+ },
+ {
+  "id": 23033,
+  "date": "2022-04-15",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "apache",
+   "error",
+   "exception",
+   "found",
+   "google",
+   "importing",
+   "manager",
+   "module",
+   "mysql",
+   "named",
+   "package",
+   "providers"
+  ]
+ },
+ {
+  "id": 23129,
+  "date": "2022-04-20",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "args",
+   "big",
+   "default",
+   "fails",
+   "insert",
+   "job",
+   "operator",
+   "query",
+   "templated",
+   "there",
+   "variables"
+  ]
+ },
+ {
+  "id": 23131,
+  "date": "2022-04-20",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "deadlock",
+   "empty",
+   "error",
+   "list",
+   "mapping",
+   "over",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 23146,
+  "date": "2022-04-21",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "big",
+   "data",
+   "location",
+   "missing",
+   "query",
+   "run",
+   "sensor",
+   "service",
+   "transfer"
+  ]
+ },
+ {
+  "id": 23162,
+  "date": "2022-04-22",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "gcsoperator",
+   "gcsto",
+   "ignores",
+   "parameter",
+   "replace",
+   "there",
+   "wildcard"
+  ]
+ },
+ {
+  "id": 23266,
+  "date": "2022-04-26",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "azure",
+   "client",
+   "credential",
+   "environment",
+   "hook",
+   "id",
+   "identity",
+   "managed",
+   "using",
+   "variable",
+   "wasb"
+  ]
+ },
+ {
+  "id": 23315,
+  "date": "2022-04-28",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "dags",
+   "exception",
+   "group",
+   "node",
+   "should",
+   "show",
+   "task"
+  ]
+ },
+ {
+  "id": 23347,
+  "date": "2022-04-29",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "auto",
+   "emr",
+   "error",
+   "object",
+   "policy",
+   "put",
+   "termination"
+  ]
+ },
+ {
+  "id": 25226,
+  "date": "2022-07-22",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "charts",
+   "default",
+   "executor",
+   "kubernetes",
+   "launched",
+   "pod",
+   "pods",
+   "selector",
+   "selects",
+   "service",
+   "template",
+   "worker"
+  ]
+ },
+ {
+  "id": 25325,
+  "date": "2022-07-26",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "both",
+   "configuring",
+   "console",
+   "depth",
+   "exceeded",
+   "go",
+   "kubernetes",
+   "logger",
+   "logs",
+   "maximum",
+   "recursion",
+   "task",
+   "worker"
+  ]
+ },
+ {
+  "id": 25343,
+  "date": "2022-07-27",
+  "y": 1,
+  "split": "train",
+  "terms": [
+   "celery",
+   "dag",
+   "datetime",
+   "detecting",
+   "executor",
+   "jobs",
+   "json",
+   "object",
+   "processor",
+   "scheduler",
+   "separated",
+   "serializable",
+   "type",
+   "zombie"
+  ]
+ },
+ {
+  "id": 25372,
+  "date": "2022-07-28",
+  "y": 5,
+  "split": "train",
+  "terms": [
+   "100",
+   "cpu",
+   "loads",
+   "nodes",
+   "one",
+   "utilization",
+   "worker"
+  ]
+ },
+ {
+  "id": 25389,
+  "date": "2022-07-28",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "error",
+   "expand",
+   "func",
+   "kwargs",
+   "none",
+   "returns",
+   "type"
+  ]
+ },
+ {
+  "id": 25442,
+  "date": "2022-08-01",
+  "y": 6,
+  "split": "train",
+  "terms": [
+   "400",
+   "bad",
+   "client",
+   "error",
+   "exceptions",
+   "httperror",
+   "jenkins",
+   "job",
+   "request",
+   "requests",
+   "trigger",
+   "url"
+  ]
+ },
+ {
+  "id": 25456,
+  "date": "2022-08-02",
+  "y": 7,
+  "split": "train",
+  "terms": [
+   "duplicated",
+   "log",
+   "operator",
+   "rendered",
+   "sql",
+   "using",
+   "vertica"
+  ]
+ },
+ {
+  "id": 25492,
+  "date": "2022-08-02",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "api",
+   "crashes",
+   "plugin",
+   "server"
+  ]
+ },
+ {
+  "id": 25510,
+  "date": "2022-08-03",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "argument",
+   "check",
+   "db",
+   "encoding",
+   "error",
+   "got",
+   "including",
+   "init",
+   "keyword",
+   "pyblink",
+   "type",
+   "unexpected"
+  ]
+ },
+ {
+  "id": 25558,
+  "date": "2022-08-05",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "airflow",
+   "attribute",
+   "dags",
+   "decorator",
+   "object",
+   "reserialize",
+   "says",
+   "task",
+   "uri"
+  ]
+ },
+ {
+  "id": 25560,
+  "date": "2022-08-05",
+  "y": 4,
+  "split": "train",
+  "terms": [
+   "clearing",
+   "dag",
+   "failed",
+   "manage",
+   "per",
+   "permission",
+   "run"
+  ]
+ },
+ {
+  "id": 25576,
+  "date": "2022-08-07",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "error",
+   "instance",
+   "object",
+   "task"
+  ]
+ },
+ {
+  "id": 25585,
+  "date": "2022-08-08",
+  "y": 8,
+  "split": "train",
+  "terms": [
+   "attribute",
+   "click",
+   "error",
+   "none",
+   "object",
+   "paused",
+   "run",
+   "type"
+  ]
+ },
+ {
+  "id": 25672,
+  "date": "2022-08-11",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "dag",
+   "execute",
+   "get",
+   "never",
+   "random",
+   "skipped",
+   "stuck",
+   "tasks",
+   "timeout"
+  ]
+ },
+ {
+  "id": 25681,
+  "date": "2022-08-11",
+  "y": 0,
+  "split": "train",
+  "terms": [
+   "cases",
+   "certain",
+   "crash",
+   "dynamic",
+   "enters",
+   "loop",
+   "mapping",
+   "scheduler",
+   "task"
+  ]
+ },
+ {
+  "id": 25718,
+  "date": "2022-08-15",
+  "y": 3,
+  "split": "train",
+  "terms": [
+   "big",
+   "config",
+   "data",
+   "delete",
+   "generated",
+   "incorrect",
+   "name",
+   "operator",
+   "query",
+   "transfer"
+  ]
+ },
+ {
+  "id": 30245,
+  "date": "2023-03-22",
+  "y": 7,
+  "split": "audit",
+  "terms": [
+   "certain",
+   "duplicated",
+   "instances",
+   "kubernetes",
+   "logs",
+   "operator",
+   "pod",
+   "using"
+  ]
+ },
+ {
+  "id": 30247,
+  "date": "2023-03-23",
+  "y": 5,
+  "split": "audit",
+  "terms": [
+   "additional",
+   "allow",
+   "budget",
+   "disruption",
+   "doesn",
+   "pod",
+   "properties"
+  ]
+ },
+ {
+  "id": 30263,
+  "date": "2023-03-23",
+  "y": 5,
+  "split": "audit",
+  "terms": [
+   "airflow",
+   "code",
+   "dags",
+   "deployed",
+   "finding",
+   "randomly",
+   "separately",
+   "workers"
+  ]
+ },
+ {
+  "id": 30289,
+  "date": "2023-03-24",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "does",
+   "exception",
+   "first",
+   "if",
+   "poke",
+   "sensor",
+   "throws",
+   "timeout",
+   "work"
+  ]
+ },
+ {
+  "id": 30385,
+  "date": "2023-03-31",
+  "y": 5,
+  "split": "audit",
+  "terms": [
+   "correct",
+   "getting",
+   "python",
+   "version",
+   "worker"
+  ]
+ },
+ {
+  "id": 30480,
+  "date": "2023-04-05",
+  "y": 2,
+  "split": "audit",
+  "terms": [
+   "airflow",
+   "backed",
+   "backend",
+   "dag",
+   "database",
+   "deadlock",
+   "fine",
+   "having",
+   "mssql",
+   "postgresql",
+   "same",
+   "working"
+  ]
+ },
+ {
+  "id": 30511,
+  "date": "2023-04-06",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "error",
+   "exception",
+   "executing",
+   "job",
+   "loop",
+   "run",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 30635,
+  "date": "2023-04-14",
+  "y": 3,
+  "split": "audit",
+  "terms": [
+   "big",
+   "data",
+   "does",
+   "get",
+   "id",
+   "operator",
+   "parameter",
+   "project",
+   "query",
+   "respect"
+  ]
+ },
+ {
+  "id": 30647,
+  "date": "2023-04-14",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "crashes",
+   "divide",
+   "empty",
+   "error",
+   "expanding",
+   "list",
+   "scheduler"
+  ]
+ },
+ {
+  "id": 30697,
+  "date": "2023-04-18",
+  "y": 6,
+  "split": "audit",
+  "terms": [
+   "400",
+   "bad",
+   "cac",
+   "client",
+   "cloud",
+   "error",
+   "exceptions",
+   "httperror",
+   "https",
+   "login",
+   "oauth",
+   "pure",
+   "request",
+   "requests",
+   "token",
+   "url"
+  ]
+ },
+ {
+  "id": 30737,
+  "date": "2023-04-19",
+  "y": 0,
+  "split": "audit",
+  "terms": [
+   "celery",
+   "failures",
+   "indefininte",
+   "queued",
+   "set",
+   "state",
+   "task",
+   "worker"
+  ]
+ },
+ {
+  "id": 30743,
+  "date": "2023-04-19",
+  "y": 6,
+  "split": "audit",
+  "terms": [
+   "404",
+   "client",
+   "error",
+   "failed",
+   "fetch",
+   "file",
+   "found",
+   "log",
+   "worker"
+  ]
+ },
+ {
+  "id": 30797,
+  "date": "2023-04-21",
+  "y": 1,
+  "split": "audit",
+  "terms": [
+   "deserialization",
+   "dict",
+   "failing",
+   "nested"
+  ]
+ },
+ {
+  "id": 30884,
+  "date": "2023-04-26",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "dag",
+   "performance",
+   "processor",
+   "regression"
+  ]
+ },
+ {
+  "id": 30898,
+  "date": "2023-04-27",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "attribute",
+   "date",
+   "error",
+   "execution",
+   "logs",
+   "none",
+   "object",
+   "task",
+   "type",
+   "viewing"
+  ]
+ },
+ {
+  "id": 30905,
+  "date": "2023-04-27",
+  "y": 8,
+  "split": "audit",
+  "terms": [
+   "attribute",
+   "error",
+   "id",
+   "none",
+   "object",
+   "type"
+  ]
+ }
+]

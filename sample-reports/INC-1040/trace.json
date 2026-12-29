@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Application defect, Pipeline scheduling, API dependency",
+    "action": "Open candidates · Application defect, Pipeline scheduling, Schema drift",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Application defect · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported",
+    "action": "Application defect · Supported / Pipeline scheduling · Unsupported / Schema drift · Unsupported",
     "refs": [
       "E3",
       "E4",

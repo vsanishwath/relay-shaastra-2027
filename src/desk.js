@@ -35,6 +35,12 @@ function overview(icon,esc,p){
  '<div class="spotcase"><div class="flex split"><span class="lens">'+icon('network')+' Guided case</span><span class="tag red">'+p.severity+'</span></div><h3>'+esc(p.title)+'</h3><p>Finance is '+p.signal.delay+' minutes behind a '+p.signal.sla+'-minute target.</p><div class="journey">'+p.lineage.chain.map((c,i)=>'<div><i></i><b>'+esc(c.node)+'</b><small>'+['First failure','Blocked','Alert'][i]+'</small></div>').join('')+'</div><button class="btn primary" data-do="open:0">Investigate demo '+icon('chev')+'</button></div></section>'
 }
 function results(){
- return '<div class="exttable"><h4>30 additional real series</h4><p>We reviewed these benchmarks while developing the alert policy. The previous version detected 63 of 80 windows with 617 extra alerts.</p><div class="scrolltable"><table><thead><tr><th>Source</th><th>Series</th><th>Matched</th><th>Extra alerts</th><th>F1</th></tr></thead><tbody>'+Object.entries(report.external).map(([name,{adaptive:q}])=>'<tr><td>'+name.replace('real','')+'</td><td>'+q.bySeries.length+'</td><td>'+q.hits+' / '+q.windows+'</td><td>'+q.falseAlarms+'</td><td>'+q.f1.toFixed(3)+'</td></tr>').join('')+'</tbody></table></div><p>Overall, 72 of 80 windows detected with 487 extra alerts. Precision was 12.9%. Confirm alerts with independent evidence, especially on social activity.</p></div>'
+ const groups=Object.entries(report.external)
+ function card(key,title){
+  const total=k=>groups.reduce((n,[,g])=>n+g[key][k],0)
+  const hits=total('hits'),extra=total('falseAlarms'),windows=total('windows')
+  return '<div><strong>'+(100*hits/(hits+extra)).toFixed(1)+'%</strong>'+title+' precision<small>'+hits+' / '+windows+' windows · '+extra+' extra</small></div>'
+ }
+ return '<div class="exttable"><h4>30 additional real series</h4><div class="scorepair">'+card('adaptive','Watch')+card('priority','Priority')+'</div><p>Priority alerts flag unusual changes after 288 readings. They miss more events. Watch mode keeps weaker signals visible in replay. Both policies were developed on these benchmarks.</p><div class="scrolltable"><table><thead><tr><th>Source</th><th>Watch hits</th><th>Priority hits</th><th>Extra priority alerts</th><th>Precision</th></tr></thead><tbody>'+groups.map(([name,{adaptive:a,priority:q}])=>'<tr><td>'+name.replace('real','')+'</td><td>'+a.hits+' / '+a.windows+'</td><td>'+q.hits+' / '+q.windows+'</td><td>'+q.falseAlarms+'</td><td>'+(100*q.precision).toFixed(1)+'%</td></tr>').join('')+'</tbody></table></div><p>Known-cause recall is only 4/19 in priority mode. Keep independent SLA checks active.</p></div>'
 }
 module.exports={rail,counts,inScope,chart,overview,results}

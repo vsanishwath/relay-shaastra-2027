@@ -41,21 +41,21 @@
         ]
       },
       {
-        "name": "Schema drift",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "schema",
-          "code"
-        ]
-      },
-      {
         "name": "API dependency",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "log",
           "metric"
+        ]
+      },
+      {
+        "name": "Schema drift",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "schema",
+          "code"
         ]
       }
     ]
@@ -165,7 +165,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Application defect, Schema drift, API dependency",
+      "action": "Open candidates · Application defect, API dependency, Schema drift",
       "refs": [
         "S1"
       ],
@@ -191,7 +191,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Application defect · Unsupported / Schema drift · Unsupported / API dependency · Unsupported",
+      "action": "Application defect · Unsupported / API dependency · Unsupported / Schema drift · Unsupported",
       "refs": [],
       "tool": false
     },
@@ -232,13 +232,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 5,
-    "elapsedMs": 3.76,
+    "elapsedMs": 4.12,
     "baseReads": 4,
     "replayReads": 0
   },

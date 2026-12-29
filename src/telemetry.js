@@ -69,15 +69,42 @@ function assess(v,i,m){
  }
  return Math.min(1,score)
 }
+// Only priority events can turn an ordinary metric into a new error.
+// The sensitivity channel keeps the original 3.1 scores and independent cooldown.
+function priorityReason(values,scores,i,threshold){
+ if(i<288)return 'Building history'
+ const start=Math.max(0,i-4096),n=i-start,value=values[i]
+ let hi=-Infinity,lo=Infinity,nearest=Infinity,maxStep=0,total=0,sq=0,diff=0,prior=0
+ for(let a=i-1;a>=start;a--){
+  const v=values[a],step=a===i-1?0:Math.abs(v-values[a+1])
+  hi=Math.max(hi,v);lo=Math.min(lo,v);nearest=Math.min(nearest,Math.abs(value-v))
+  maxStep=Math.max(maxStep,step);total+=v;sq+=v*v;diff+=step*step
+  if(a<=i-12&&scores[a]>=threshold)prior++
+ }
+ const level=Math.abs(value-total/n)/Math.sqrt(Math.max(1e-10,sq/n-(total/n)**2))
+ const step=Math.abs(value-values[i-1]),jump=step/Math.sqrt(diff/n+1e-10)
+ const scale=hi-lo+1e-9,peak=Math.max(level,jump)
+ if(Math.max(value-lo,hi-value)/scale>1.05&&peak>5)return 'Range breakout'
+ if(nearest/scale>.05&&peak>4&&prior/n<.01)return 'Novel level'
+ if(jump>8&&step/(maxStep+1e-9)>.25&&prior/n<.001)return 'Rare jump'
+ return 'Watch only'
+}
+function qualifies(reason){return ['Range breakout','Novel level','Rare jump'].includes(reason)}
 function scan(values,m,threshold=m.threshold){
- const alerts=[],scores=[]
- let last=-Infinity
+ const alerts=[],scores=[],watch=[],reasons={}
+ let last=-Infinity,lastWatch=-Infinity
  for(let i=0;i<values.length;i++){
   const score=assess(values,i,m)
   scores.push(score)
-  if(score!==null&&score>=threshold&&i-last>=m.cooldown){alerts.push(i);last=i}
+  if(score===null||score<threshold)continue
+  if(i-lastWatch>=m.cooldown){watch.push(i);lastWatch=i}
+  if(m.priority){
+   reasons[i]=priorityReason(values,scores,i,threshold)
+   if(!qualifies(reasons[i]))continue
+  }
+  if(i-last>=m.cooldown){alerts.push(i);last=i}
  }
- return {alerts,scores}
+ return {alerts,scores,watch,reasons}
 }
 // Sensitivity probe: replace only the selected measurement with its preceding median.
 function probe(values,i,m,threshold=m.threshold){
@@ -89,4 +116,4 @@ function probe(values,i,m,threshold=m.threshold){
  const alternative=assess([...history,median],history.length,m)
  return {observed,median,alternative,threshold,flips:(observed>=threshold)!==(alternative>=threshold)}
 }
-module.exports={features,predict,scan,probe,assess}
+module.exports={features,predict,scan,probe,assess,priorityReason,qualifies}

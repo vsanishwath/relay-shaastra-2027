@@ -54,12 +54,12 @@
         ]
       },
       {
-        "name": "Pipeline scheduling",
+        "name": "Application defect",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "run",
-          "config"
+          "code",
+          "log"
         ]
       },
       {
@@ -316,7 +316,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Infrastructure, API dependency, Pipeline scheduling",
+      "action": "Open candidates · Infrastructure, API dependency, Application defect",
       "refs": [
         "E4"
       ],
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Infrastructure · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported",
+      "action": "Infrastructure · Supported / Application defect · Unsupported / API dependency · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -424,13 +424,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.78,
+    "elapsedMs": 14.48,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -546,23 +546,23 @@
     "ref": "E4",
     "leader": "Infrastructure",
     "alternative": "API dependency",
-    "margin": 6.735301054267531,
+    "margin": 6.6177616367938406,
     "terms": [
       {
         "word": "domain 6",
-        "delta": 7.7013848914390355
+        "delta": 7.636139344101417
       },
       {
         "word": "limit",
-        "delta": 0.251325522569877
+        "delta": 0.22917519373805692
       },
       {
         "word": "memory",
-        "delta": 0.17622777775521206
+        "delta": 0.19700111888335595
       },
       {
         "word": "oomkilled",
-        "delta": 0.06786241423035178
+        "delta": 0.07564233708277295
       }
     ]
   }

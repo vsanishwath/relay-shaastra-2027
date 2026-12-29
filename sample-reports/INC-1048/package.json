@@ -460,13 +460,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.52,
+    "elapsedMs": 14.57,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -548,23 +548,23 @@
     "ref": "E4",
     "leader": "Schema drift",
     "alternative": "Access & connectivity",
-    "margin": 13.316804417548004,
+    "margin": 15.313379389673273,
     "terms": [
       {
         "word": "domain 2",
-        "delta": 11.581149648372936
-      },
-      {
-        "word": "integer",
-        "delta": 0.5879028661283863
+        "delta": 13.449025719678813
       },
       {
         "word": "string",
-        "delta": 0.5820461698191906
+        "delta": 0.6521694369472743
+      },
+      {
+        "word": "integer",
+        "delta": 0.618585212738226
       },
       {
         "word": "received",
-        "delta": 0.41488835758130727
+        "delta": 0.449185584844446
       }
     ]
   }

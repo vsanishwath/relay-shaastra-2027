@@ -63,12 +63,12 @@
         ]
       },
       {
-        "name": "API dependency",
+        "name": "Schema drift",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "log",
-          "metric"
+          "schema",
+          "code"
         ]
       }
     ]
@@ -315,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Application defect, Pipeline scheduling, API dependency",
+      "action": "Open candidates · Application defect, Pipeline scheduling, Schema drift",
       "refs": [
         "E4"
       ],
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Application defect · Supported / Pipeline scheduling · Unsupported / API dependency · Unsupported",
+      "action": "Application defect · Supported / Pipeline scheduling · Unsupported / Schema drift · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 13.38,
+    "elapsedMs": 15.1,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -511,23 +511,23 @@
     "ref": "E4",
     "leader": "Application defect",
     "alternative": "Pipeline scheduling",
-    "margin": 9.623748914593463,
+    "margin": 9.171611197525198,
     "terms": [
       {
         "word": "domain 9",
-        "delta": 7.543418570014349
+        "delta": 7.654336324016377
       },
       {
         "word": "attribute",
-        "delta": 0.8477942396082516
-      },
-      {
-        "word": "method",
-        "delta": 0.5083835649215497
+        "delta": 0.6594933955899542
       },
       {
         "word": "error",
-        "delta": 0.3876225033520307
+        "delta": 0.3606842726761005
+      },
+      {
+        "word": "method",
+        "delta": 0.33218785111003235
       }
     ]
   }

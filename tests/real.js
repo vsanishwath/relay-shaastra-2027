@@ -14,6 +14,9 @@ for(const s of data){
  const x=features(s.values,200)
  const forest=predict(x,{...model,policy:null})
  assert.equal(predict(x,model),model.policy.weight*forest+(1-model.policy.weight)*x[14]/(x[14]+model.policy.k))
+ assert.deepEqual(signal.watch,report.comparison.adaptive.bySeries.find(r=>r.id===s.id).alerts)
+ assert.deepEqual(signal.watch,scan(s.values,{...model,priority:false}).alerts)
+ assert(signal.alerts.every(i=>i>=288&&['Rare jump','Range breakout','Novel level'].includes(signal.reasons[i])))
  const expected=report.test.bySeries.find(r=>r.id===s.id)
  assert.deepEqual(signal.alerts,expected.alerts)
  const matched=new Set(),detect=monitor(),stream=[]
@@ -36,11 +39,16 @@ assert.equal(model.threshold,report.test.threshold)
 assert.equal(report.comparison.hybrid.threshold,report.calibration.best.threshold)
 const keys=new Set(ann.map(x=>x.key))
 assert(require('../ml/audit-labels').every(x=>!keys.has(x.key)))
-for(const split of [stats.audit,stats.airflow.test,stats.real.test]){
+for(const split of [stats.airflow.later,stats.audit,stats.airflow.test,stats.real.test]){
  assert.equal(split.correct,split.matrix.reduce((a,r,i)=>a+r[i],0))
  assert.equal(split.count,split.matrix.flat().reduce((a,b)=>a+b))
 }
 const router=require('../ml/router'),{classify}=require('../src/predict')
+const extra=require('../ml/airflow-extra')
+const ids=new Set(require('../ml/airflow').map(r=>r.id))
+assert(extra.every(r=>!ids.has(r.id)))
+const later=extra.filter(r=>r.split==='audit')
+assert.equal(later.filter(r=>classify(r.terms.join(' '),router)[0].i===r.y).length,stats.airflow.later.correct)
 const air=require('../ml/airflow').filter(x=>x.split==='test')
 assert.equal(air.filter(r=>classify(r.terms.join(' '),router)[0].i===r.y).length,stats.airflow.test.correct)
 let series=0,points=0
@@ -55,6 +63,21 @@ for(const group of Object.values(report.external)){
  }
 }
 assert.deepEqual([series,points],[30,253466])
+// Pin the public comparison, including misses and Watch coverage.
+const totals=key=>Object.values(report.external).reduce(([h,n,f],g)=>
+ [h+g[key].hits,n+g[key].windows,f+g[key].falseAlarms],[0,0,0])
+assert.deepEqual(totals('priority'),[50,80,54])
+assert.deepEqual(totals('adaptive'),[72,80,487])
+// Check the bounded live buffer across evictions. A repeated pulse must
+// still be compared with the same past as a full offline replay.
+const long=Array.from({length:5000},(_,i)=>i===4300?150:20+Math.sin(i/17))
+const detector=monitor(),actual=[]
+long.forEach((value,i)=>{
+ const event=detector({source:'metric',value,time:new Date(1700000000000+i*1000).toISOString(),metric:'quantity',component:'new',message:'count',state:'info'})
+ if(event.state==='error')actual.push(i)
+})
+assert(actual.includes(4300))
+assert.deepEqual(actual,scan(long,model).alerts)
 const b=require('../examples/INC-1048.json'),original=JSON.stringify(b),p=investigate(b)
 assert.equal(p.stability.retained,3)
 assert.equal(simulate(b,['change']).recommendation.target,null)

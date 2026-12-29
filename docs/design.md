@@ -1,5 +1,5 @@
 # Relay engineering design
-Version 3.1 • 28 December 2026
+Version 3.2 • 28 December 2026
 
 ## System boundary
 
@@ -29,7 +29,7 @@ A single primary cause, one path and one time window can miss concurrent inciden
 
 ### Historical incident routing
 
-Relay-Router 3.1 fits logistic regression to word and domain cues. Training uses 265 CloudIR reports, 57 weakly labeled excerpts, 117 public issue titles and 180 synthetic fragments. It matched 40/50 on a reused benchmark, 32/43 on additional reports and 16/28 on later Airflow titles. Labels are provisional. Word and domain contributions explain the first classification.
+Relay-Router 3.2 fits logistic regression to word and domain cues. Training uses 305 reviewed CloudIR reports and excerpts, 57 weak labels, 195 issue titles and 180 synthetic fragments. It matched 41/50 original reports, 34/43 audit cases, 21/28 Airflow titles and 8/16 newer titles. Labels are provisional. Feature contributions explain the first classification.
 
 ### Evidence sensitivity
 
@@ -41,7 +41,7 @@ Search only training records within the proposed domain. Rank by normalized over
 
 ### Streaming detector
 
-Extra Trees and local deviation track 96 readings. Up to 1,024 prior values establish the range and jump scale. Smooth metrics also use recurring patterns. Alert at 0.67 with a 120-reading cooldown. An alarm counts as one observation and needs independent evidence.
+Extra Trees and local deviation produce a Watch score. Priority requires an unusual level or jump against up to 4,096 prior points after a 288-reading warm-up. Both modes use a 0.67 threshold and 120-reading cooldown. A single alert cannot establish a cause.
 
 ### Threshold sensitivity
 
@@ -49,7 +49,7 @@ The browser recomputes a score after replacing one reading with the median of it
 
 ### Evaluation limits
 
-The updated policy matched six AWS windows with three extra alerts. Other series produced 72/80 with 487 extras. We reviewed these benchmarks during development. Retain SLA checks and independent validation before use.
+Priority matched all six AWS windows with two extra alerts. Across 30 other series it matched 50/80 with 54 extras. Watch matched 72/80 with 487 extras. We reviewed these data during development. Keep independent SLA checks active.
 
 ## Remediation and approval controls
 

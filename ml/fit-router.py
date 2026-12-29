@@ -24,16 +24,21 @@ def rows(split,real):
 audit=json.loads((Path(sys.argv[1])/'audit.json').read_text(encoding='utf8'))
 sql=json.loads((home/'duckdb.json').read_text())
 air=json.loads((home/'airflow.json').read_text())
+air+=json.loads((home/'airflow-extra.json').read_text())
 def issues(split):return [(' '.join(r['terms']),r['y']) for r in air if r['split']==split]
 longer=json.loads((Path(sys.argv[1])/'longer.json').read_text(encoding='utf8'))
 def cues(rows):return node("console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/concepts'))))",json.dumps(rows))
+# Additional reviewed labels take precedence over single-cue pseudo labels.
+manual={4:[7,8,13,31,33,59],5:[0,15,21,24,28,30,47,48,53,54,55,60,68,78],6:[6,20,52,63,73],8:[9,11,17,29,34,46,49,51,62,64,67,70,72,76,79]}
+reviewed={i:y for y,ids in manual.items() for i in ids}
 weak=[]
 for r,counts in zip(longer,cues([r['text'] for r in longer])):
+ if longer.index(r) in reviewed:continue
  if sum(counts)>0 and max(counts)==sum(counts):weak.append((r['text'],int(np.argmax(counts))))
-sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True),issues('train')+[(' '.join(r['terms']),r['y']) for r in sql],weak,issues('test'),[(r['text'],r['y']) for r in audit]]
+sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True),issues('train')+[(' '.join(r['terms']),r['y']) for r in sql]+[(longer[i]['text'],y) for i,y in reviewed.items()],weak,issues('test'),[(r['text'],r['y']) for r in audit],issues('audit')]
 texts,labels=zip(*sum(sets,[]))
 indices=np.split(np.arange(len(labels)),np.cumsum(list(map(len,sets)))[:-1])
-a,b,c,d,e,f,g,h,j,audit_ix=indices
+a,b,c,d,e,f,g,h,j,audit_ix,later=indices
 tr=np.r_[a,b,g,h]
 y=np.array(labels)
 raw=node("const {terms}=require('./src/predict');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(t=>Object.fromEntries(terms(t,true)))))",json.dumps(texts))
@@ -70,12 +75,12 @@ for cueWeight in [.5,1,2,4,8]:
      scale=min([8,12,16,24,32,40],key=lambda t:log_loss(y[d],softmax(scores[d]*t,axis=1),labels=range(9)))
      v=metrics(scores,d,scale)
      short=metrics(scores,c,scale)
-     objective=.5*v['macroF1']+.3*v['accuracy']+.2*short['macroF1']
+     objective=-v['loss']
      run=dict(cueWeight=cueWeight,kind=method,chars=chars,idfPower=strength,realWeight=realWeight,C=C,scale=scale,shortF1=short['macroF1'],objective=objective,**{k:v[k] for k in ('count','correct','macroF1','loss')})
      runs.append(run)
      rank=(objective,-v['loss'],-len(keys))
      if best is None or rank>best[0]:
-      model=dict(cueWeight=cueWeight,version='Relay-Router 3.1',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
+      model=dict(cueWeight=cueWeight,version='Relay-Router 3.2',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
       best=(rank,run,model,scores)
 rank,selection,model,scores=best
 print('Validation winner',selection)
@@ -83,7 +88,9 @@ runs.sort(key=lambda r:(-r['objective'],r['loss']))
 base['previous']=dict(validation=base['validation'][0],real=base['real']['test'],synthetic=base['test']['correct'])
 base.update(samples=len(tr),validation=runs,test=metrics(scores,e,model['scale']))
 base['real']['test']=metrics(scores,f,model['scale'])
-base['airflow']=dict(train=len(g)-len(sql),test=metrics(scores,j,model['scale']))
+base['airflow']=dict(train=len(issues('train')),test=metrics(scores,j,model['scale']))
+base['reviewed']=len(reviewed)
+base['airflow']['later']=metrics(scores,later,model['scale'])
 base['audit']=metrics(scores,audit_ix,model['scale'])
 print('Additional audit',base['audit']['correct'],len(audit_ix))
 base['weak']=len(h)

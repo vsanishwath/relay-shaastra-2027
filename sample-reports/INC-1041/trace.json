@@ -54,7 +54,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open after cross-check · Access & connectivity",
+    "action": "Open after cross-check · Application defect",
     "refs": [
       "E4",
       "E5",
@@ -64,7 +64,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Data quality · Supported / Access & connectivity · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
+    "action": "Data quality · Supported / Application defect · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
     "refs": [
       "E3",
       "E4",

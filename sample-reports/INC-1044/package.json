@@ -54,20 +54,20 @@
         ]
       },
       {
+        "name": "GCP service",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "metric",
+          "config"
+        ]
+      },
+      {
         "name": "Application defect",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "code",
-          "log"
-        ]
-      },
-      {
-        "name": "Access & connectivity",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "config",
           "log"
         ]
       }
@@ -315,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · SQL transformation, Application defect, Access & connectivity",
+      "action": "Open candidates · SQL transformation, GCP service, Application defect",
       "refs": [
         "E4"
       ],
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "SQL transformation · Supported / Application defect · Unsupported / Access & connectivity · Unsupported",
+      "action": "SQL transformation · Supported / GCP service · Unsupported / Application defect · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 13.31,
+    "elapsedMs": 14.58,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -522,24 +522,24 @@
   "routing": {
     "ref": "E4",
     "leader": "SQL transformation",
-    "alternative": "Application defect",
-    "margin": 18.492181678259183,
+    "alternative": "GCP service",
+    "margin": 15.330893175173548,
     "terms": [
       {
         "word": "domain 3",
-        "delta": 16.53629501952287
+        "delta": 13.881986362162113
       },
       {
         "word": "division",
-        "delta": 0.9912162989263379
+        "delta": 0.7780988912767179
       },
       {
         "word": "zero",
-        "delta": 0.9912162989263379
+        "delta": 0.6908305234750266
       },
       {
-        "word": "query",
-        "delta": 0.2543597959309744
+        "word": "due",
+        "delta": 0.06298010487060583
       }
     ]
   }

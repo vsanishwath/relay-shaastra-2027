@@ -54,20 +54,20 @@
         ]
       },
       {
-        "name": "API dependency",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "log",
-          "metric"
-        ]
-      },
-      {
         "name": "Infrastructure",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "config",
+          "metric"
+        ]
+      },
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
           "metric"
         ]
       }
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Access & connectivity · Supported / API dependency · Unsupported / Infrastructure · Unsupported",
+      "action": "Access & connectivity · Supported / Infrastructure · Unsupported / API dependency · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.1",
+    "model": "Relay-Router 3.2",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 12.91,
+    "elapsedMs": 14.29,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -523,23 +523,23 @@
     "ref": "E4",
     "leader": "Access & connectivity",
     "alternative": "API dependency",
-    "margin": 11.282538569269875,
+    "margin": 10.144270506656866,
     "terms": [
       {
         "word": "domain 5",
-        "delta": 11.41906019761456
+        "delta": 10.05426827149856
       },
       {
         "word": "lacks",
-        "delta": 0.48742443223941256
+        "delta": 0.3646109726013861
       },
       {
         "word": "permission",
-        "delta": 0.11993843579233655
+        "delta": 0.050987808706845855
       },
       {
-        "word": "denied",
-        "delta": 0.02804895128650697
+        "word": "access",
+        "delta": 0.023091126298677923
       }
     ]
   }
