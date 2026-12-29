@@ -54,7 +54,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Access & connectivity · Supported / API dependency · Unsupported / Infrastructure · Unsupported",
+    "action": "Access & connectivity · Supported / Infrastructure · Unsupported / API dependency · Unsupported",
     "refs": [
       "E3",
       "E4",

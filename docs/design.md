@@ -1,5 +1,5 @@
 # Relay engineering design
-Version 3.3 • 29 December 2026
+Version 3.4 • 29 December 2026
 
 ## System boundary
 
@@ -29,7 +29,7 @@ A single primary cause, one path and one time window can miss concurrent inciden
 
 ### Historical incident routing
 
-Relay-Router 3.3 fits logistic regression to 305 reviewed CloudIR records, 57 weak labels, 306 issue titles and 180 synthetic fragments. It matched 41/50 original reports, 36/43 audit cases and 25/28 Airflow titles. Labels are provisional. Feature contributions explain the first classification.
+Relay-Router 3.4 fits logistic regression to 398 reviewed CloudIR records, 38 weak labels, 419 issue titles and 180 synthetic fragments. It matched 132/154 development cases and 37/55 separate 2025 titles. Labels are provisional. Feature contributions explain the first classification.
 
 ### Evidence sensitivity
 

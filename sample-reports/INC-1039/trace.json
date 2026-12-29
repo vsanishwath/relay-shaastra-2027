@@ -18,7 +18,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Application defect, API dependency, Schema drift",
+    "action": "Open candidates · Application defect, Infrastructure, API dependency",
     "refs": [
       "S1"
     ],
@@ -44,7 +44,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Application defect · Unsupported / API dependency · Unsupported / Schema drift · Unsupported",
+    "action": "Application defect · Unsupported / Infrastructure · Unsupported / API dependency · Unsupported",
     "refs": [],
     "tool": false
   },

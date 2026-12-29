@@ -1,8 +1,8 @@
-# Relay 3.3 usage declaration
+# Relay 3.4 usage declaration
 
 ## Inference
 
-Relay-Router 3.3 uses logistic regression with normalized class vectors, no intercept, C = 5, IDF word weights, cue weight 8 and softmax scale 32. Sample weights are 2 for original CloudIR, 1 for synthetic and 0.4 for supplemental data. The detector combines 96 Extra Trees with local deviation, range, changes and seasonal residuals over up to 1,024 prior readings. Priority and Strict compare up to 32,768 prior readings, including the last 4,096 scores, after 288 observations. Its threshold is 0.67 and cooldown is 120 readings. Both models use seed 2701. The browser and CLI execute ordinary JavaScript on CPU. The application uses no prompts, remote inference, API keys, LLM tokens, GPU or external calls. Suggestions are authored playbooks plus evidence checks.
+Relay-Router 3.4 uses logistic regression with normalized class vectors, no intercept, C = 5, IDF word weights, cue weight 8 and softmax scale 24. Sample weights are 1 for original CloudIR, 1 for synthetic and 0.4 for supplemental data. The detector combines 96 Extra Trees with local deviation, range, changes and seasonal residuals over up to 1,024 prior readings. Priority and Strict compare up to 32,768 prior readings, including the last 4,096 scores, after 288 observations. Its threshold is 0.67 and cooldown is 120 readings. Both models use seed 2701. The browser and CLI execute ordinary JavaScript on CPU. The application uses no prompts, remote inference, API keys, LLM tokens, GPU or external calls. Suggestions are authored playbooks plus evidence checks.
 
 ## Live source usage
 
@@ -16,7 +16,7 @@ Run `node check.js` to verify the exported per-incident totals and repeat the 11
 
 ## Training and development
 
-Python 3.12.16, scikit-learn 1.7.2 and pinned dependencies in [requirements](../ml/requirements.txt). See [validation](validation.md) for archives, transformations, configurations and metrics. Airflow, Apache Beam and DuckDB title features are included in the repository. The model build fetches two public GitHub archives unless local copies are supplied. Training never sends user bundles to an external service.
+Python 3.12.16, scikit-learn 1.7.2 and pinned dependencies in [requirements](../ml/requirements.txt). See [validation](validation.md) for archives, transformations, configurations and metrics. Kubernetes, Prometheus, Grafana, pandas, Airflow, Apache Beam and DuckDB title features are included in the repository. The model build fetches two public GitHub archives unless local copies are supplied. Training never sends user bundles to an external service.
 
 OpenAI Codex assisted with design, code, provisional labeling, documentation and tests. Research used web search. Browser tests used Playwright and Microsoft Edge. The design PDF used ReportLab. Development token counts are unavailable. The zero-token claim applies only to Relay runtime. Team members should verify their own contributions and disclose development tools in accordance with organizer instructions.
 

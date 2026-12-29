@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 14.1,
+    "elapsedMs": 18,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -523,23 +523,23 @@
     "ref": "E4",
     "leader": "SQL transformation",
     "alternative": "Application defect",
-    "margin": 16.54635286322389,
+    "margin": 10.353776827444667,
     "terms": [
       {
         "word": "domain 3",
-        "delta": 15.072932012848511
+        "delta": 9.545292916426083
       },
       {
         "word": "division",
-        "delta": 0.7926201233407139
+        "delta": 0.44723299923902055
       },
       {
         "word": "zero",
-        "delta": 0.7113012190573368
+        "delta": 0.4014216863271467
       },
       {
-        "word": "query",
-        "delta": 0.16574027175183198
+        "word": "select",
+        "delta": 0.040927556975312473
       }
     ]
   }

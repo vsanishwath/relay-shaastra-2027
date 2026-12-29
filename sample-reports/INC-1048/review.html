@@ -5,27 +5,27 @@
 </style><main class="space wrap"><div class="eyebrow">Relay · INC-1048 · Pending review</div><h2>Revenue dashboard is stale</h2><b>SEV 1 · Incident</b> · critical business impact · SLA exceeded · 3 downstream dependencies at risk<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a><section class="panel detail"><h3>Schema drift · High confidence</h3><p>Billing feed</p>Schema registry shows amount changed from integer to string.<a class="ref" href="#E3">E3</a> Contract mismatch on amount. Reader expects integer but received string.<a class="ref" href="#E4">E4</a><p></p><b>Proposed · not applied</b><p>Restore the consumer’s expected contract at the producer boundary or add a versioned compatibility mapping.<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></p><code>data-platform/contracts/invoice.avsc</code></section><section class="panel detail"><h3>Investigation</h3><div class="entry"><b>Initial classifier margin</b><div><pre>{
   &quot;ref&quot;: &quot;E4&quot;,
   &quot;leader&quot;: &quot;Schema drift&quot;,
-  &quot;alternative&quot;: &quot;Access &amp; connectivity&quot;,
-  &quot;margin&quot;: 15.856011572827901,
+  &quot;alternative&quot;: &quot;SQL transformation&quot;,
+  &quot;margin&quot;: 11.99079741186473,
   &quot;terms&quot;: [
     {
       &quot;word&quot;: &quot;domain 2&quot;,
-      &quot;delta&quot;: 14.014064460710044
+      &quot;delta&quot;: 10.454300417499491
     },
     {
       &quot;word&quot;: &quot;integer&quot;,
-      &quot;delta&quot;: 0.6464770622253158
+      &quot;delta&quot;: 0.5381200318992616
     },
     {
       &quot;word&quot;: &quot;string&quot;,
-      &quot;delta&quot;: 0.5885396051647305
+      &quot;delta&quot;: 0.4924435202848395
     },
     {
       &quot;word&quot;: &quot;received&quot;,
-      &quot;delta&quot;: 0.48199248273748013
+      &quot;delta&quot;: 0.379645620679415
     }
   ]
-}</pre></div></div><div class="entry"><b>First failure</b><div>Billing feed<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Billing feed<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Revenue mart<a class="ref" href="#E6">E6</a> → Finance BI<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Revenue mart, Finance BI, Audit export</div></div><div class="entry"><b>Schema drift</b><div>Supported · schema, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Access &amp; connectivity</b><div>Unsupported · config, log</div></div><div class="entry"><b>Pipeline scheduling</b><div>Unsupported · run, config</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
+}</pre></div></div><div class="entry"><b>First failure</b><div>Billing feed<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Billing feed<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Revenue mart<a class="ref" href="#E6">E6</a> → Finance BI<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Revenue mart, Finance BI, Audit export</div></div><div class="entry"><b>Schema drift</b><div>Supported · schema, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>SQL transformation</b><div>Unsupported · code, run</div></div><div class="entry"><b>Pipeline scheduling</b><div>Unsupported · run, config</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Ready for human review</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
   &quot;target&quot;: &quot;data-platform/contracts/invoice.avsc&quot;,
   &quot;observed&quot;: &quot;amount: string&quot;,
   &quot;candidate&quot;: &quot;amount: integer&quot;,
@@ -285,13 +285,13 @@
     }
   ]
 }</pre><pre>[]</pre></section><section class="panel detail"><h3>Trace and usage</h3><pre>{
-  &quot;model&quot;: &quot;Relay-Router 3.3&quot;,
+  &quot;model&quot;: &quot;Relay-Router 3.4&quot;,
   &quot;kind&quot;: &quot;Logistic&quot;,
   &quot;seed&quot;: 2701,
   &quot;tokens&quot;: 0,
   &quot;externalServices&quot;: [],
   &quot;toolCalls&quot;: 21,
-  &quot;elapsedMs&quot;: 15.53,
+  &quot;elapsedMs&quot;: 19.62,
   &quot;baseReads&quot;: 4,
   &quot;replayReads&quot;: 16
-}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · Schema drift, Access &amp; connectivity, Pipeline scheduling<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, schema, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, config, data<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>Schema drift · Supported / Access &amp; connectivity · Unsupported / Pipeline scheduling · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 0 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude schema · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Passed · 4 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>
+}</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · Schema drift, SQL transformation, Pipeline scheduling<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change, schema, code<a class="ref" href="#E3">E3</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, config, data<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>Schema drift · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 0 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude schema · Schema drift · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Passed · 4 sample(s). Ready for human review<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>

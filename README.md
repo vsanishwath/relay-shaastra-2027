@@ -68,18 +68,36 @@ The policy was developed using these benchmarks. Precision counts matched window
 
 ## Classification results
 
-The CPU classifier uses 848 training examples, including 668 derived from public reports and issue titles. Its task is to categorize a written explanation. End-to-end diagnosis also needs the correct upstream component, timing, independent evidence and safe abstention.
+The CPU classifier uses **1,035 examples**, up from 848. Of these, 855 come from public reports or issue titles and 180 are synthetic. The classifier assigns a domain to a written explanation. End-to-end diagnosis also requires upstream evidence, timing and safe abstention.
 
-| Dataset | Relay 3.2 | Relay 3.3 |
+| Evaluation | Relay 3.3 | Relay 3.4 |
 |---|---:|---:|
-| Original CloudIR reports | 41/50 | 41/50 (82.0%) |
-| Additional CloudIR audit | 34/43 | **36/43 (83.7%)** |
-| Airflow issue titles | 21/28 | **25/28 (89.3%)** |
-| Later Airflow sample | 8/16 | 12/16 (75.0%) |
-| New Airflow sample | — | 16/17 (94.1%) |
-| Synthetic vocabulary check | 45/54 | 43/54 |
+| Five development sets combined | 130/154 (84.4%) | **132/154 (85.7%)** |
+| Original CloudIR reports | 41/50 | 38/50 (76.0%) |
+| Additional CloudIR audit | 36/43 | 39/43 (90.7%) |
+| Airflow issue titles | 25/28 | 25/28 (89.3%) |
+| Later Airflow sample | 12/16 | 14/16 (87.5%) |
+| Latest Airflow sample | 16/17 | 16/17 (94.1%) |
+| Separate 2025 titles | 35/55 | **37/55 (67.3%)** |
+| Synthetic vocabulary check | 43/54 | 44/54 |
 
-Labels are provisional. The original comparisons informed revisions. The later sample shows why these percentages cannot predict performance on new incidents. [Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
+The five development sets informed revisions. The 2025 titles were excluded from tuning. All domain labels are provisional. The 90% accuracy goal remains unmet on both evaluations.
+
+| Domain on development sets | 3.3 correct | 3.4 correct | 3.4 recall |
+|---|---:|---:|---:|
+| Infrastructure | 24/36 | **29/36** | 80.6% |
+| Application defect | 29/35 | 28/35 | 80.0% |
+| API dependency | 19/23 | 19/23 | 82.6% |
+| Access and connectivity | 26/27 | 25/27 | 92.6% |
+| Pipeline scheduling | 18/18 | 17/18 | 94.4% |
+| SQL transformation | 4/5 | 4/5 | 80.0% |
+| GCP service | 5/5 | 5/5 | 100% |
+| Data quality | 3/3 | 3/3 | 100% |
+| Schema drift | 2/2 | 2/2 | 100% |
+
+Infrastructure precision was 29/33 (87.9%). Several classes have five or fewer examples. On the separate titles, infrastructure recall was 8/11 and application recall was 16/27.
+
+[Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
 
 ## Run locally without a data source
 

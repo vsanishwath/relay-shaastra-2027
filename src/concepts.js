@@ -15,7 +15,18 @@ function cues(text){
  const counts=groups.map(re=>new Set(t.match(new RegExp(re.source,'g'))||[]).size)
  const prose=/\b(?:was|were|has|the|a|is|from|of|due|we|their|during)\b/.test(t)&&t.split(/\s+/).length>=7
  if(/\b(?:tls|iam|credentials?|certificates?|authentication|oauth|permission|network|firewall|tokens?|dns|connection|connectivity)\b/.test(t)) counts[4]+=2
+ // Differentiate a failing resource from a service that merely reported the symptom.
+ const fault=t.slice(0,175).split(/\b(?:that led|which|as a consequence|impacting|leading|preventing|this caused)\b/)[0]
+ const resource=/\b(?:misconfiguration|misconfigured|config(?:uration)? (?:change|push|issue|error|update|version)|(?:power|hardware|disk|storage|datacenter|data center|capacity|memory|server|replica|cluster) (?:pressure|issue|constraint\w*|event|fault|incident|exhaustion|problem|outage|fail\w*|limit\w*)|overload\w*|saturat\w*|underprovision\w*|load balanc\w*|high (?:cpu )?load|cpu utilization|auto scal\w*|scaling|traffic (?:surge|spike)|spike in (?:network )?traffic|surge in traffic|deploy(?:ment)? process|infrastructure change|infrastructure update|operating system upgrade|database maintenance|workload|autovacuum\w*|power loss|resource contention)\b/.test(fault)
+ const coding=/\b(?:bug|defect|code (?:change|regression|error)|incorrectly|mistakenly|logic error|unhandled|exception|race condition|off by one|coding|regression|software error)\b/.test(fault)
+ if(resource&&!coding){counts[5]+=6}
+ if(coding&&!counts[3]){counts[8]+=4}
  if(prose){
+  if(/\b(?:rollout|deployments?|configuration|capacity|infrastructure|data ?centers?|replicas?|servers?|provisioning|scaling|hardware|compute|overload\w*|failover|migration)\b/.test(fault)&&!coding&&!counts[3])counts[5]+=2
+  if(/\b(?:application|front end|functional\w*|release|javascript|backend code|product feature|product change)\b/.test(fault)&&!resource)counts[8]+=3
+  if(/\b(?:network\w*|certificate\w*|credentials?|access|permissions?|authentication|connection\w*|routing|dns|firewall)\b/.test(fault)&&!resource&&!coding)counts[4]+=3
+  if(/\b(?:downstream|upstream|third party|3rd party|api calls?|service providers?|dependency|dependent service|external service)\b/.test(fault)) counts[6]+=3
+  if(/\b(?:authentication|certificates?|dns|hostnames?|privileges?|permission|connection|credential|ingress|connectivity|routing|tokens?|access denied)\b/.test(fault)) counts[4]+=2
   // Prefer the stated cause to system names mentioned in the impact clause.
   const lead=t.slice(0,130)
   if(/\b(?:dependency|third party|service provider|upstream|partner|external service|outage|dependent service)\b/.test(lead)) counts[6]+=2
@@ -23,7 +34,7 @@ function cues(text){
   if(/\b(?:firewall|dns|networking|authentication|credential|authorization|routing|ip address|proxy|access|permissions?)\b/.test(lead))counts[4]++
   if(/\b(?:google cloud|bigquery|gcp|pubsub|dataflow)\b/.test(t)) counts[3]+=3
   if(/\b(?:orchestration|pipeline|backfill|scheduler)\b/.test(t)) counts[0]+=2
-  if(/\b(?:query|queries|sql|table scan|index scan|joins?|database statement)\b/.test(t)) counts[2]+=2
+  if(/\b(?:query|queries|sql|table scan|index scan|joins?|database statement)\b/.test(t)) counts[2]+=6
   if(/\b(?:hardware|disk|saturation|resource exhaustion)\b/.test(t))counts[5]++
   if(/\b(?:apis?|depends|dependency)\b/.test(t))counts[6]++
   if(/\b(?:third party|3rd party|external service|upstream service|service providers?|service dependency|partner services?|cdn|dependant)\b/.test(t)) counts[6]+=2
@@ -46,6 +57,18 @@ function cues(text){
  if(words.has('duplicate')||words.has('cpu')||words.has('liveness')||words.has('attribute')||words.has('exception')&&!words.has('scheduler'))counts[0]=0
  if(/\b(?:recursion|traceback|undefined|exception|crashes|typeerror|attributeerror|regression|unexpected|bug)\b/.test(t)&&!words.has('scheduler'))counts[8]+=4
  if(words.has('worker')&&words.has('logs')&&!counts[6])counts[4]+=3
+ const host=/\b(?:pods?|kubelet|kubeadm|k8s|liveness|evict\w*|volumes?|helm|mount\w*|cpu|memory|oom\w*|docker|replicas?|pvc|container\w*|shutdown|env|ingress|resources)\b/.test(t)
+ if(host && !/\b(?:exception|attribute|pointer|duplicate|typeerror|permission|denied|credential|timeout|serializable|bug|indexerror)\b/.test(t)){
+  counts[5]+=7
+  counts[0]*=.5
+  counts[8]*=.5
+ }
+ if(/\b(?:attributeerror|indexerror|typeerror|valueerror|traceback|recursion|unexpected|undefined)\b/.test(t)||all('error','attribute')||all('error','index')||all('error','type')&&!words.has('serializable')){counts[8]+=8;counts[0]*=.3}
+ if(/\b(?:worker|workers|operator|celery|probes?|sidecar|volume|env|k8s|termination|cluster|nodes?|shutdown|containers?|pods?)\b/.test(t)&&!counts[4]&&!counts[8]&&!words.has('scheduler')) counts[5]+=3
+ if(/\b(?:http|rest|endpoint|endpoints|webhook|rate limit|throttl\w*)\b/.test(t)&&!counts[4]&&!counts[8]) counts[6]+=5
+ if(/\b(?:worker|workers|volumes?|helm|mount\w*|pods?|containers?|ingress|k8s|kubelet|memory|cpu|cluster|resource|deployment|executor|storage|configuration|config)\b/.test(t)&&!counts[4]&&!words.has('exception')&&!words.has('attribute')&&!words.has('bug')&&!words.has('scheduler'))counts[5]+=4
+ if(/\b(?:exception|bug|traceback|runtime|unexpected|logic|regression|crash|crashes)\b/.test(t)&&!words.has('scheduler')&&!resource)counts[8]+=5
+ if(/\b(?:scheduler|dag|schedule|trigger|cron|backfill)\b/.test(t)&&!host&&!counts[8]&&!counts[4]&&!counts[7])counts[0]+=4
  if(t.trim().split(/\s+/).length<=4)return counts
  // Explicit error signatures carry more diagnostic weight than generic component names.
  if(/\b(?:attributeerror|keyerror|typeerror|valueerror|recursionerror|traceback|unexpected keyword|no attribute|index out of range|regression|exceptions?|bugs?|unexpected|keyword argument)\b/.test(t)) counts[8]+=5

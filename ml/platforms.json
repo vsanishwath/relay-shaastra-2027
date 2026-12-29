@@ -1,0 +1,2871 @@
+[
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97646,
+  "date": "2021-01-01",
+  "terms": [
+   "kubelet",
+   "raspbian",
+   "version",
+   "work"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97651,
+  "date": "2021-01-02",
+  "terms": [
+   "bounds",
+   "panic",
+   "parsing",
+   "yaml"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97685,
+  "date": "2021-01-04",
+  "terms": [
+   "apiserver",
+   "arm",
+   "cpu",
+   "high",
+   "performance",
+   "regression",
+   "usage"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97703,
+  "date": "2021-01-05",
+  "terms": [
+   "create",
+   "deployment",
+   "unable"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97704,
+  "date": "2021-01-05",
+  "terms": [
+   "addresses",
+   "apiserver",
+   "connecting",
+   "controller",
+   "does",
+   "ingress",
+   "ip",
+   "proxy",
+   "respect"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97722,
+  "date": "2021-01-05",
+  "terms": [
+   "grace",
+   "period",
+   "pod",
+   "respecting",
+   "seconds",
+   "should",
+   "static",
+   "termination",
+   "updated"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97750,
+  "date": "2021-01-06",
+  "terms": [
+   "deployment",
+   "describing",
+   "none",
+   "replica",
+   "set",
+   "shows"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97759,
+  "date": "2021-01-06",
+  "terms": [
+   "cgroup",
+   "check",
+   "docker",
+   "don",
+   "driver",
+   "kubelet",
+   "windows"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97778,
+  "date": "2021-01-06",
+  "terms": [
+   "azure",
+   "changes",
+   "deployment",
+   "detach",
+   "disk",
+   "failing",
+   "nodes",
+   "pod",
+   "pvc",
+   "reattach"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97802,
+  "date": "2021-01-07",
+  "terms": [
+   "atomic",
+   "containerd",
+   "do",
+   "nested",
+   "subpath",
+   "subpaths",
+   "volume",
+   "volumes",
+   "windows",
+   "work",
+   "writer"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97810,
+  "date": "2021-01-07",
+  "terms": [
+   "container",
+   "hours",
+   "manager",
+   "particularly",
+   "removed",
+   "topology"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97817,
+  "date": "2021-01-07",
+  "terms": [
+   "missing",
+   "node",
+   "selector",
+   "tests",
+   "volume"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97836,
+  "date": "2021-01-08",
+  "terms": [
+   "cluster",
+   "external",
+   "gcp",
+   "ip",
+   "local",
+   "pods",
+   "policy",
+   "service",
+   "traffic",
+   "unreachable",
+   "within"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97840,
+  "date": "2021-01-08",
+  "terms": [
+   "controlled",
+   "cronjob",
+   "failed",
+   "job",
+   "left",
+   "nothing",
+   "one"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97876,
+  "date": "2021-01-09",
+  "terms": [
+   "again",
+   "consistent",
+   "controller",
+   "deployment",
+   "error",
+   "makes",
+   "recreate",
+   "secrets",
+   "token",
+   "while",
+   "will"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97904,
+  "date": "2021-01-11",
+  "terms": [
+   "doesn",
+   "metav",
+   "micro",
+   "openapi",
+   "precision",
+   "reflect",
+   "requirements",
+   "schema",
+   "time"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97948,
+  "date": "2021-01-12",
+  "terms": [
+   "conf",
+   "configuration",
+   "etc",
+   "executable",
+   "file",
+   "graceful",
+   "kubelet",
+   "logind",
+   "marked",
+   "node",
+   "shutdown",
+   "systemd"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97951,
+  "date": "2021-01-12",
+  "terms": [
+   "continuing",
+   "dbus",
+   "events",
+   "graceful",
+   "if",
+   "node",
+   "shutdown",
+   "they",
+   "valid"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97956,
+  "date": "2021-01-12",
+  "terms": [
+   "cannot",
+   "cni",
+   "conf",
+   "deleted",
+   "flanne",
+   "pod",
+   "version",
+   "without"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 97962,
+  "date": "2021-01-12",
+  "terms": [
+   "address",
+   "apiserver",
+   "dereference",
+   "error",
+   "invalid",
+   "kube",
+   "memory",
+   "nil",
+   "or",
+   "pointer",
+   "runtime"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98004,
+  "date": "2021-01-13",
+  "terms": [
+   "graceful",
+   "node",
+   "rescheduled",
+   "shutdown",
+   "state"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98007,
+  "date": "2021-01-13",
+  "terms": [
+   "before",
+   "container",
+   "failing",
+   "killing",
+   "probe",
+   "startup",
+   "takes"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98009,
+  "date": "2021-01-13",
+  "terms": [
+   "cached",
+   "could",
+   "device",
+   "dir",
+   "error",
+   "find",
+   "give",
+   "kubelet",
+   "major",
+   "map",
+   "minor",
+   "nfs",
+   "partitions",
+   "root",
+   "use"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98012,
+  "date": "2021-01-13",
+  "terms": [
+   "graceful",
+   "mechanism",
+   "node",
+   "pods",
+   "remove",
+   "shutdown",
+   "state"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98044,
+  "date": "2021-01-14",
+  "terms": [
+   "kubelet",
+   "ready",
+   "relist"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98048,
+  "date": "2021-01-14",
+  "terms": [
+   "compose",
+   "docker",
+   "images",
+   "kubernetes",
+   "run",
+   "which",
+   "won",
+   "work"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98052,
+  "date": "2021-01-14",
+  "terms": [
+   "cinder",
+   "failed",
+   "fs",
+   "openstack",
+   "tree",
+   "type"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98066,
+  "date": "2021-01-14",
+  "terms": [
+   "iptables",
+   "kube",
+   "pod",
+   "proxy",
+   "rules",
+   "selectors",
+   "service",
+   "update",
+   "used",
+   "would"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98069,
+  "date": "2021-01-14",
+  "terms": [
+   "client",
+   "does",
+   "external",
+   "if",
+   "local",
+   "pod",
+   "policy",
+   "preserve",
+   "same",
+   "server",
+   "source",
+   "traffic"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98071,
+  "date": "2021-01-14",
+  "terms": [
+   "anymore",
+   "displayed",
+   "quotas",
+   "updated"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98080,
+  "date": "2021-01-14",
+  "terms": [
+   "arrays",
+   "custom",
+   "dropping",
+   "null",
+   "resources",
+   "values"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98087,
+  "date": "2021-01-15",
+  "terms": [
+   "aquire",
+   "graceful",
+   "inhibit",
+   "lock",
+   "node",
+   "repeatedly",
+   "shutdown"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 98097,
+  "date": "2021-01-15",
+  "terms": [
+   "aws",
+   "balancer",
+   "eks",
+   "group",
+   "load",
+   "nlb",
+   "security",
+   "service",
+   "stuck",
+   "updating"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8358,
+  "date": "2021-01-11",
+  "terms": [
+   "address",
+   "apache",
+   "behind",
+   "host",
+   "localhost",
+   "missing",
+   "port",
+   "proxy",
+   "react",
+   "reverse",
+   "shows",
+   "spurious",
+   "status",
+   "targets",
+   "ui",
+   "version"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8365,
+  "date": "2021-01-14",
+  "terms": [
+   "gc",
+   "loss",
+   "potential",
+   "samples",
+   "series",
+   "tsdb"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8405,
+  "date": "2021-01-25",
+  "terms": [
+   "alertmanager",
+   "effect",
+   "timeout"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8474,
+  "date": "2021-02-11",
+  "terms": [
+   "429",
+   "errors",
+   "http",
+   "make",
+   "only",
+   "opts",
+   "recoverable",
+   "remote",
+   "user",
+   "write"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8515,
+  "date": "2021-02-18",
+  "terms": [
+   "advances",
+   "causing",
+   "ends",
+   "error",
+   "escape",
+   "far",
+   "label",
+   "lexer",
+   "parse",
+   "sequence",
+   "too",
+   "value"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8525,
+  "date": "2021-02-19",
+  "terms": [
+   "default",
+   "does",
+   "match",
+   "newlines",
+   "regex",
+   "relabeling"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8528,
+  "date": "2021-02-21",
+  "terms": [
+   "empty",
+   "groups",
+   "react",
+   "shown",
+   "target",
+   "ui"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8548,
+  "date": "2021-03-01",
+  "terms": [
+   "100",
+   "alerts",
+   "cpu",
+   "loading",
+   "page",
+   "react",
+   "stuck",
+   "ui",
+   "usage"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8568,
+  "date": "2021-03-07",
+  "terms": [
+   "dereference",
+   "nil",
+   "pointer",
+   "promtool",
+   "range",
+   "resolution",
+   "rules",
+   "test"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8623,
+  "date": "2021-03-18",
+  "terms": [
+   "addresses",
+   "bug",
+   "colons",
+   "containing",
+   "cosmetic",
+   "double",
+   "ipv",
+   "scraping"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8687,
+  "date": "2021-04-03",
+  "terms": [
+   "function",
+   "giving",
+   "peak",
+   "rate",
+   "spurious"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8727,
+  "date": "2021-04-15",
+  "terms": [
+   "before",
+   "configs",
+   "consul",
+   "effect",
+   "requires",
+   "restart",
+   "sd",
+   "tags",
+   "taking"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8768,
+  "date": "2021-04-28",
+  "terms": [
+   "alert",
+   "connection",
+   "discovery",
+   "dns",
+   "fails",
+   "if",
+   "manager",
+   "sync",
+   "timeout"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8825,
+  "date": "2021-05-14",
+  "terms": [
+   "able",
+   "all",
+   "checkpoint",
+   "data",
+   "read",
+   "wasn",
+   "xxx"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8876,
+  "date": "2021-05-29",
+  "terms": [
+   "broken",
+   "consoles",
+   "css",
+   "layout"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8877,
+  "date": "2021-05-30",
+  "terms": [
+   "bsd",
+   "corruption",
+   "database",
+   "open",
+   "prometheus"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 8885,
+  "date": "2021-06-02",
+  "terms": [
+   "duplicate",
+   "federation",
+   "matchers",
+   "returns",
+   "timeseries"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9040,
+  "date": "2021-07-02",
+  "terms": [
+   "allowed",
+   "end",
+   "grouping",
+   "labels",
+   "longer",
+   "name",
+   "opts",
+   "prom",
+   "ql",
+   "start"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9108,
+  "date": "2021-07-21",
+  "terms": [
+   "deletion",
+   "leak",
+   "memory",
+   "procedure",
+   "samples"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9130,
+  "date": "2021-07-28",
+  "terms": [
+   "404",
+   "classic",
+   "config",
+   "css",
+   "js",
+   "path",
+   "paths",
+   "result"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9135,
+  "date": "2021-07-29",
+  "terms": [
+   "axis",
+   "cause",
+   "durations",
+   "millisecond",
+   "react",
+   "set",
+   "ui",
+   "years"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9190,
+  "date": "2021-08-11",
+  "terms": [
+   "container",
+   "docker",
+   "pi",
+   "prometheus",
+   "raspberry",
+   "running"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9419,
+  "date": "2021-09-30",
+  "terms": [
+   "backfill",
+   "data",
+   "delete",
+   "does",
+   "generated",
+   "labels",
+   "promtool"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9432,
+  "date": "2021-10-03",
+  "terms": [
+   "coding",
+   "issue",
+   "iterator",
+   "loop",
+   "reference",
+   "report",
+   "that",
+   "uses",
+   "variable"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9527,
+  "date": "2021-10-18",
+  "terms": [
+   "back",
+   "global",
+   "increased",
+   "interval",
+   "reverted",
+   "scrape",
+   "slow",
+   "target",
+   "value"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9585,
+  "date": "2021-10-25",
+  "terms": [
+   "longer",
+   "prefix",
+   "respected",
+   "ui"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9590,
+  "date": "2021-10-25",
+  "terms": [
+   "completely",
+   "drops",
+   "expr",
+   "invariant",
+   "paren",
+   "step"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9725,
+  "date": "2021-11-12",
+  "terms": [
+   "enabled",
+   "incorrect",
+   "memory",
+   "prometheus",
+   "queries",
+   "restart",
+   "results",
+   "shutdown",
+   "snapshot"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9846,
+  "date": "2021-11-23",
+  "terms": [
+   "panic",
+   "replay",
+   "wal"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9879,
+  "date": "2021-11-26",
+  "terms": [
+   "compacting",
+   "condition",
+   "head",
+   "potential",
+   "race",
+   "receiving",
+   "same",
+   "samples",
+   "time"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9887,
+  "date": "2021-11-29",
+  "terms": [
+   "changed",
+   "data",
+   "expr",
+   "lost",
+   "part",
+   "record",
+   "rules"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 9910,
+  "date": "2021-11-30",
+  "terms": [
+   "histogram",
+   "implicitly",
+   "labelset",
+   "metrics",
+   "promql",
+   "quantile",
+   "same",
+   "sums",
+   "together"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30033,
+  "date": "2021-01-04",
+  "terms": [
+   "hides",
+   "instant",
+   "loki",
+   "query",
+   "series",
+   "table"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30120,
+  "date": "2021-01-07",
+  "terms": [
+   "better",
+   "changes",
+   "exist",
+   "handle",
+   "login",
+   "redirect",
+   "session",
+   "timeout",
+   "unsaved"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30204,
+  "date": "2021-01-11",
+  "terms": [
+   "broken",
+   "cloud",
+   "preview",
+   "query",
+   "show",
+   "watch"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30233,
+  "date": "2021-01-12",
+  "terms": [
+   "break",
+   "elasticsearch",
+   "existing",
+   "missing",
+   "null",
+   "queries",
+   "seems",
+   "set"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30414,
+  "date": "2021-01-20",
+  "terms": [
+   "db",
+   "grafana",
+   "influx",
+   "queries",
+   "range",
+   "schema",
+   "start",
+   "time",
+   "variable",
+   "working"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30434,
+  "date": "2021-01-20",
+  "terms": [
+   "cloud",
+   "displayed",
+   "duplicate",
+   "expressions",
+   "graph",
+   "legend",
+   "metric",
+   "name",
+   "search",
+   "using",
+   "watch"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30595,
+  "date": "2021-01-25",
+  "terms": [
+   "beta",
+   "don",
+   "queries",
+   "query",
+   "some",
+   "variables",
+   "work"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30657,
+  "date": "2021-01-26",
+  "terms": [
+   "data",
+   "doesn",
+   "editor",
+   "mixed",
+   "name",
+   "query",
+   "source",
+   "update",
+   "used",
+   "variable"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30925,
+  "date": "2021-02-05",
+  "terms": [
+   "db",
+   "influx",
+   "join",
+   "mixed",
+   "multiple",
+   "my",
+   "outer",
+   "queries",
+   "rows",
+   "showing",
+   "sql",
+   "up"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30929,
+  "date": "2021-02-05",
+  "terms": [
+   "data",
+   "does",
+   "draw",
+   "graph",
+   "postgre",
+   "source",
+   "sql"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30930,
+  "date": "2021-02-05",
+  "terms": [
+   "addresses",
+   "config",
+   "ipv",
+   "listening",
+   "regression"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 30943,
+  "date": "2021-02-05",
+  "terms": [
+   "count",
+   "data",
+   "elasticsearch",
+   "expected",
+   "metrics",
+   "multiple",
+   "queries",
+   "source",
+   "upgrade",
+   "working"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39037,
+  "date": "2021-01-08",
+  "terms": [
+   "concat",
+   "data",
+   "empty",
+   "failing",
+   "frames",
+   "regr",
+   "unaligned"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39041,
+  "date": "2021-01-08",
+  "terms": [
+   "bug",
+   "crashes",
+   "csv",
+   "large",
+   "pandas",
+   "read",
+   "reading"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39088,
+  "date": "2021-01-10",
+  "terms": [
+   "assignment",
+   "bug",
+   "dataframe",
+   "failure"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39189,
+  "date": "2021-01-15",
+  "terms": [
+   "bug",
+   "categorical",
+   "columns",
+   "hdf",
+   "queries",
+   "read",
+   "results",
+   "return",
+   "string",
+   "unexpected"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39227,
+  "date": "2021-01-17",
+  "terms": [
+   "bug",
+   "fails",
+   "index",
+   "na",
+   "period",
+   "resample",
+   "series"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39247,
+  "date": "2021-01-18",
+  "terms": [
+   "bug",
+   "codecs",
+   "csv",
+   "data",
+   "fails",
+   "file",
+   "frame",
+   "write"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39249,
+  "date": "2021-01-18",
+  "terms": [
+   "bug",
+   "error",
+   "excel",
+   "fails",
+   "index",
+   "list",
+   "range",
+   "read"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39284,
+  "date": "2021-01-20",
+  "terms": [
+   "bug",
+   "complete",
+   "data",
+   "dataframe",
+   "empty",
+   "excel",
+   "fails",
+   "read",
+   "retrieve",
+   "returns"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39320,
+  "date": "2021-01-21",
+  "terms": [
+   "bar",
+   "bug",
+   "dtype",
+   "error",
+   "plot",
+   "raises",
+   "series",
+   "timedelta",
+   "type"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39325,
+  "date": "2021-01-21",
+  "terms": [
+   "assuming",
+   "aws",
+   "bug",
+   "fails",
+   "iam",
+   "read",
+   "role"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39337,
+  "date": "2021-01-22",
+  "terms": [
+   "axis",
+   "bug",
+   "does",
+   "duplicate",
+   "error",
+   "fail",
+   "gracefully",
+   "index",
+   "occuring"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39338,
+  "date": "2021-01-22",
+  "terms": [
+   "bug",
+   "dictionary",
+   "error",
+   "fails",
+   "index",
+   "items",
+   "multiple",
+   "parameter",
+   "passed",
+   "regex",
+   "replace"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39395,
+  "date": "2021-01-25",
+  "terms": [
+   "apply",
+   "applymap",
+   "bug",
+   "css",
+   "duplicate",
+   "re",
+   "render",
+   "styler"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39413,
+  "date": "2021-01-26",
+  "terms": [
+   "bug",
+   "csv",
+   "datatime",
+   "formatting",
+   "index",
+   "performance",
+   "regression"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39434,
+  "date": "2021-01-27",
+  "terms": [
+   "ascending",
+   "bug",
+   "index",
+   "none",
+   "regression",
+   "sort"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39474,
+  "date": "2021-01-30",
+  "terms": [
+   "bug",
+   "bytes",
+   "cannot",
+   "create",
+   "dtype",
+   "or",
+   "regression",
+   "series"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39481,
+  "date": "2021-01-30",
+  "terms": [
+   "bug",
+   "column",
+   "creates",
+   "duplicate",
+   "stack"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39525,
+  "date": "2021-02-01",
+  "terms": [
+   "apply",
+   "bug",
+   "columns",
+   "fails",
+   "groupby",
+   "quietly",
+   "str"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39581,
+  "date": "2021-02-03",
+  "terms": [
+   "bug",
+   "dev",
+   "dockerfile",
+   "environment",
+   "latest",
+   "merge",
+   "pandas",
+   "working"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 39590,
+  "date": "2021-02-04",
+  "terms": [
+   "bug",
+   "columns",
+   "csv",
+   "duplicated",
+   "index",
+   "level",
+   "mangled",
+   "multi",
+   "names",
+   "reading"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13511,
+  "date": "2021-01-06",
+  "terms": [
+   "airflow",
+   "behaviour",
+   "default",
+   "rbac",
+   "unexpected"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13522,
+  "date": "2021-01-07",
+  "terms": [
+   "airflow",
+   "being",
+   "kubernetes",
+   "operator",
+   "pod",
+   "string",
+   "templated",
+   "treated",
+   "variables"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13531,
+  "date": "2021-01-07",
+  "terms": [
+   "airflow",
+   "api",
+   "get",
+   "instance",
+   "instances",
+   "list",
+   "rest",
+   "status",
+   "task"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13543,
+  "date": "2021-01-07",
+  "terms": [
+   "config",
+   "error",
+   "format",
+   "kubernetes",
+   "logs",
+   "refresh",
+   "results",
+   "strptime"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13579,
+  "date": "2021-01-08",
+  "terms": [
+   "airflow",
+   "exception",
+   "kubernetes",
+   "operator",
+   "pod",
+   "re",
+   "results",
+   "running",
+   "task",
+   "using"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13609,
+  "date": "2021-01-11",
+  "terms": [
+   "if",
+   "log",
+   "long",
+   "name",
+   "pod",
+   "read",
+   "too",
+   "unable"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13650,
+  "date": "2021-01-13",
+  "terms": [
+   "case",
+   "create",
+   "dag",
+   "executor",
+   "fails",
+   "kubernetes",
+   "longer",
+   "pod",
+   "specified",
+   "task",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13676,
+  "date": "2021-01-14",
+  "terms": [
+   "api",
+   "doesn",
+   "endpoints",
+   "entries",
+   "key",
+   "return",
+   "value",
+   "xcom"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13680,
+  "date": "2021-01-14",
+  "terms": [
+   "airflow",
+   "could",
+   "dag",
+   "executor",
+   "found",
+   "id",
+   "kubernetes",
+   "running"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13693,
+  "date": "2021-01-15",
+  "terms": [
+   "access",
+   "denied",
+   "keycloak",
+   "oauth",
+   "redirects",
+   "unexpected",
+   "using"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13697,
+  "date": "2021-01-15",
+  "terms": [
+   "config",
+   "email",
+   "incorrect",
+   "section"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13734,
+  "date": "2021-01-18",
+  "terms": [
+   "kubernetes",
+   "macros",
+   "operator",
+   "working"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13740,
+  "date": "2021-01-18",
+  "terms": [
+   "api",
+   "bad",
+   "dag",
+   "due",
+   "external",
+   "fails",
+   "request",
+   "rest",
+   "run",
+   "set",
+   "stable",
+   "trigger",
+   "via"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13754,
+  "date": "2021-01-19",
+  "terms": [
+   "authentication",
+   "azure",
+   "configure",
+   "oath"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13817,
+  "date": "2021-01-21",
+  "terms": [
+   "airflow",
+   "chart",
+   "connect",
+   "helm",
+   "postgres",
+   "rds",
+   "source"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 13823,
+  "date": "2021-01-21",
+  "terms": [
+   "api",
+   "doesn",
+   "flow",
+   "operator",
+   "postgres",
+   "properly",
+   "sequence",
+   "task"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129456,
+  "date": "2025-01-02",
+  "terms": [
+   "does",
+   "explicitly",
+   "null",
+   "properties",
+   "server",
+   "setting",
+   "side",
+   "specifying",
+   "without",
+   "work"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129462,
+  "date": "2025-01-02",
+  "terms": [
+   "meets",
+   "os",
+   "reported",
+   "requirements",
+   "supported",
+   "version"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129463,
+  "date": "2025-01-03",
+  "terms": [
+   "affinity",
+   "cache",
+   "could",
+   "due",
+   "error",
+   "incomplete",
+   "informer",
+   "kubelet",
+   "node",
+   "object",
+   "pods",
+   "reject"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129467,
+  "date": "2025-01-03",
+  "terms": [
+   "legacy",
+   "list",
+   "memory",
+   "more",
+   "temp",
+   "than",
+   "use",
+   "watch"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129473,
+  "date": "2025-01-03",
+  "terms": [
+   "days",
+   "delete",
+   "gke",
+   "methods",
+   "pods",
+   "standard",
+   "state",
+   "stuck",
+   "terminating",
+   "unable",
+   "via"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129475,
+  "date": "2025-01-03",
+  "terms": [
+   "account",
+   "default",
+   "do",
+   "honour",
+   "mode",
+   "only",
+   "or",
+   "projected",
+   "read",
+   "service",
+   "tested",
+   "token",
+   "true"
+  ],
+  "y": 4,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129478,
+  "date": "2025-01-05",
+  "terms": [
+   "749",
+   "bd",
+   "cannot",
+   "cf",
+   "cluster",
+   "condition",
+   "coredns",
+   "error",
+   "jj",
+   "local",
+   "pods",
+   "sh",
+   "start",
+   "timed",
+   "up",
+   "waiting"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129481,
+  "date": "2025-01-06",
+  "terms": [
+   "about",
+   "automatically",
+   "changes",
+   "does",
+   "inform",
+   "initiator",
+   "iscsi",
+   "mount",
+   "openiscsi",
+   "session",
+   "target",
+   "that",
+   "volume",
+   "your"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129487,
+  "date": "2025-01-06",
+  "terms": [
+   "api",
+   "cause",
+   "client",
+   "continue",
+   "fake",
+   "go",
+   "grow",
+   "memory",
+   "package",
+   "query",
+   "resources",
+   "using",
+   "will"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129496,
+  "date": "2025-01-07",
+  "terms": [
+   "attach",
+   "controller",
+   "detach",
+   "error",
+   "fix",
+   "formatting",
+   "message",
+   "status",
+   "va"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "id": 129499,
+  "date": "2025-01-07",
+  "terms": [
+   "api",
+   "duplicated",
+   "fails",
+   "handler",
+   "open",
+   "path"
+  ],
+  "y": 7,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 15857,
+  "date": "2025-01-22",
+  "terms": [
+   "accept",
+   "allow",
+   "escaping",
+   "even",
+   "header",
+   "legacy",
+   "metric",
+   "name",
+   "prometheus",
+   "scheme",
+   "scraping",
+   "set",
+   "text",
+   "utf",
+   "validation"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 15971,
+  "date": "2025-02-05",
+  "terms": [
+   "aggregations",
+   "first",
+   "numeric",
+   "only",
+   "parameter",
+   "query",
+   "range",
+   "step",
+   "take",
+   "that",
+   "time",
+   "use",
+   "value"
+  ],
+  "y": 2,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 15984,
+  "date": "2025-02-06",
+  "terms": [
+   "expression",
+   "histogram",
+   "load",
+   "native",
+   "promqltest",
+   "should",
+   "work"
+  ],
+  "y": 2,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 15986,
+  "date": "2025-02-06",
+  "terms": [
+   "blocking",
+   "certain",
+   "envs",
+   "install",
+   "node",
+   "npm",
+   "prombench",
+   "ui",
+   "update",
+   "version"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16003,
+  "date": "2025-02-10",
+  "terms": [
+   "architectures",
+   "bit",
+   "drop",
+   "hangs",
+   "old",
+   "series",
+   "test",
+   "time"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16004,
+  "date": "2025-02-10",
+  "terms": [
+   "architectures",
+   "bit",
+   "chunks",
+   "cutting",
+   "head",
+   "histograms",
+   "large",
+   "overflows",
+   "really",
+   "test"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16029,
+  "date": "2025-02-13",
+  "terms": [
+   "being",
+   "cpu",
+   "empty",
+   "file",
+   "gogc",
+   "high",
+   "installed",
+   "prometheus",
+   "resulting",
+   "set",
+   "usage",
+   "yml"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16053,
+  "date": "2025-02-18",
+  "terms": [
+   "aggregations",
+   "expr",
+   "information",
+   "paren",
+   "parser",
+   "position",
+   "returns",
+   "wrapped",
+   "wrong"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16169,
+  "date": "2025-03-05",
+  "terms": [
+   "data",
+   "race"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16238,
+  "date": "2025-03-19",
+  "terms": [
+   "bug",
+   "do",
+   "docker",
+   "fix",
+   "flag",
+   "latest",
+   "override",
+   "releases"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16247,
+  "date": "2025-03-20",
+  "terms": [
+   "explanations",
+   "inconsistency",
+   "millisecond",
+   "query",
+   "selectors"
+  ],
+  "y": 2,
+  "split": "audit"
+ },
+ {
+  "repo": "prometheus/prometheus",
+  "id": 16255,
+  "date": "2025-03-21",
+  "terms": [
+   "dropping",
+   "prometheus",
+   "remote",
+   "series",
+   "unexpectedly",
+   "write"
+  ],
+  "y": 7,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98431,
+  "date": "2025-01-01",
+  "terms": [
+   "canvas",
+   "change",
+   "crash",
+   "geomap",
+   "panel",
+   "result",
+   "type"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98432,
+  "date": "2025-01-01",
+  "terms": [
+   "dashboards",
+   "migrated",
+   "panel",
+   "resized"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98437,
+  "date": "2025-01-02",
+  "terms": [
+   "access",
+   "admin",
+   "all",
+   "doesn",
+   "grafana",
+   "have",
+   "organisations",
+   "user"
+  ],
+  "y": 4,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98440,
+  "date": "2025-01-02",
+  "terms": [
+   "bug",
+   "capturing",
+   "correct",
+   "date",
+   "grafana",
+   "query",
+   "range",
+   "sql"
+  ],
+  "y": 2,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98447,
+  "date": "2025-01-02",
+  "terms": [
+   "date",
+   "grafana",
+   "invalid",
+   "shows",
+   "state",
+   "timeline"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98448,
+  "date": "2025-01-02",
+  "terms": [
+   "cannot",
+   "create",
+   "dashboard",
+   "existing",
+   "non",
+   "snapshot",
+   "snapshots"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98453,
+  "date": "2025-01-02",
+  "terms": [
+   "fails",
+   "grafana",
+   "login",
+   "open",
+   "page",
+   "served",
+   "subpath"
+  ],
+  "y": 4,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98454,
+  "date": "2025-01-02",
+  "terms": [
+   "composable",
+   "config",
+   "dashboards",
+   "group",
+   "merge",
+   "query",
+   "results",
+   "series",
+   "tables",
+   "transformation"
+  ],
+  "y": 2,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98468,
+  "date": "2025-01-03",
+  "terms": [
+   "field",
+   "if",
+   "labels",
+   "legend",
+   "missing",
+   "renamed",
+   "xychart"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "grafana/grafana",
+  "id": 98480,
+  "date": "2025-01-03",
+  "terms": [
+   "404",
+   "alerting",
+   "configure",
+   "contact",
+   "got",
+   "grafana",
+   "points"
+  ],
+  "y": 6,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60640,
+  "date": "2025-01-02",
+  "terms": [
+   "assigning",
+   "bug",
+   "itself",
+   "leak",
+   "memory",
+   "series",
+   "slice",
+   "var"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60646,
+  "date": "2025-01-02",
+  "terms": [
+   "axis",
+   "bug",
+   "datetime",
+   "max",
+   "na",
+   "ns",
+   "present",
+   "returns",
+   "type",
+   "values",
+   "wrong"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60647,
+  "date": "2025-01-02",
+  "terms": [
+   "bug",
+   "business",
+   "calendar",
+   "custom",
+   "day",
+   "respecting"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60662,
+  "date": "2025-01-05",
+  "terms": [
+   "assert",
+   "assertion",
+   "bug",
+   "dtypes",
+   "equal",
+   "error",
+   "frame",
+   "pd",
+   "same",
+   "testing"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60664,
+  "date": "2025-01-06",
+  "terms": [
+   "bug",
+   "counter",
+   "filterwarning",
+   "once",
+   "pandas",
+   "resets",
+   "using"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60672,
+  "date": "2025-01-07",
+  "terms": [
+   "bug",
+   "columns",
+   "csv",
+   "forced",
+   "index",
+   "into",
+   "multi",
+   "read",
+   "silently"
+  ],
+  "y": 1,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60677,
+  "date": "2025-01-08",
+  "terms": [
+   "bounds",
+   "bug",
+   "datetime",
+   "does",
+   "input",
+   "raise",
+   "scalar"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60678,
+  "date": "2025-01-08",
+  "terms": [
+   "boolean",
+   "bug",
+   "inconsistent",
+   "isin",
+   "length",
+   "na",
+   "pd",
+   "series"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60684,
+  "date": "2025-01-09",
+  "terms": [
+   "attribute",
+   "bug",
+   "cursor",
+   "engine",
+   "object",
+   "pandas",
+   "sql"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60688,
+  "date": "2025-01-09",
+  "terms": [
+   "bug",
+   "data",
+   "error",
+   "frame",
+   "na",
+   "none",
+   "pandas",
+   "regex",
+   "replace",
+   "row",
+   "single",
+   "value"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "id": 60695,
+  "date": "2025-01-11",
+  "terms": [
+   "all",
+   "bug",
+   "constructor",
+   "dictionary",
+   "drops",
+   "entries",
+   "have",
+   "index",
+   "key",
+   "keys",
+   "levels",
+   "number",
+   "same",
+   "series"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45341,
+  "date": "2025-01-02",
+  "terms": [
+   "aip",
+   "api",
+   "client",
+   "found",
+   "gracefully",
+   "handle",
+   "sdk",
+   "task",
+   "xcoms"
+  ],
+  "y": 6,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45342,
+  "date": "2025-01-02",
+  "terms": [
+   "bug",
+   "css",
+   "dag",
+   "details",
+   "run",
+   "view"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45364,
+  "date": "2025-01-02",
+  "terms": [
+   "airflow",
+   "broken",
+   "celery",
+   "cli"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45365,
+  "date": "2025-01-02",
+  "terms": [
+   "closing",
+   "connection",
+   "mq",
+   "rabbit",
+   "unexpectedly"
+  ],
+  "y": 4,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45366,
+  "date": "2025-01-02",
+  "terms": [
+   "database",
+   "incremented",
+   "mode",
+   "mysql",
+   "number",
+   "reschedule",
+   "sensor",
+   "tasks",
+   "try",
+   "using"
+  ],
+  "y": 0,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45368,
+  "date": "2025-01-03",
+  "terms": [
+   "airflow",
+   "amazon",
+   "aws",
+   "bug",
+   "china",
+   "connecting",
+   "eks",
+   "library",
+   "operators",
+   "providers",
+   "there",
+   "using"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45372,
+  "date": "2025-01-03",
+  "terms": [
+   "bag",
+   "dag",
+   "missing",
+   "random"
+  ],
+  "y": 0,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45388,
+  "date": "2025-01-03",
+  "terms": [
+   "active",
+   "case",
+   "does",
+   "edge",
+   "ha",
+   "max",
+   "respect",
+   "runs",
+   "scheduler"
+  ],
+  "y": 0,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45395,
+  "date": "2025-01-04",
+  "terms": [
+   "instance",
+   "log",
+   "returning",
+   "task",
+   "through",
+   "url",
+   "wrong"
+  ],
+  "y": 8,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45405,
+  "date": "2025-01-05",
+  "terms": [
+   "airflow",
+   "aks",
+   "all",
+   "azureblob",
+   "failing",
+   "fuse",
+   "generated",
+   "getting",
+   "logs",
+   "pods",
+   "premium",
+   "pv",
+   "pvc"
+  ],
+  "y": 5,
+  "split": "audit"
+ },
+ {
+  "repo": "apache/airflow",
+  "id": 45452,
+  "date": "2025-01-07",
+  "terms": [
+   "being",
+   "complete",
+   "isn",
+   "job",
+   "kubernetes",
+   "regresssion",
+   "shutdown",
+   "sidecar",
+   "xcom"
+  ],
+  "y": 8,
+  "split": "audit"
+ }
+]

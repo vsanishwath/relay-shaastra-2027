@@ -55,7 +55,7 @@ The table is an investigation plan. The current classifier ranks domains and the
 
 ## Model evidence and test plan
 
-The 3.3 router matched 41/50 original CloudIR reports, 36/43 audit reports and 25/28 Airflow titles. Two later Airflow samples scored 12/16 and 16/17. On 30 additional series, Priority detected 50/80 windows with 33 extras. Strict detected 44/80 with 16 extras. See [live setup](live.md), [usage](usage.md) and [validation](validation.md). No organizer score is available.
+The 3.4 router matched 132/154 development cases including 29/36 infrastructure cases. A separate sample of 55 issue titles from 2025 yielded 37 matches, up from 35 with 3.3. Application defects accounted for 11 of the 18 errors. On 30 additional series, Priority detected 50/80 windows with 33 extras. Strict detected 44/80 with 16 extras. See [live setup](live.md), [usage](usage.md) and [validation](validation.md). No organizer score is available.
 
 For a blind evaluation, split by incident family, service and time before tuning. Hold out entire organizations or generators where possible. Compare against a latest-error baseline and an earliest-error baseline on the same incidents. Separately report incident precision and recall, macro F1 by domain, first-component accuracy, unsupported claim rate, severity agreement and median and p95 elapsed time. Report how many cases received a diagnosis and accuracy among those cases together. Record unsafe actions, leaked secrets, unresolved citations and approval bypasses as separate counts. Never hide abstentions inside accuracy.
 

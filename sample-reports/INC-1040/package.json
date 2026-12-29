@@ -63,12 +63,12 @@
         ]
       },
       {
-        "name": "Schema drift",
+        "name": "Pipeline scheduling",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "schema",
-          "code"
+          "run",
+          "config"
         ]
       }
     ]
@@ -315,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Application defect, SQL transformation, Schema drift",
+      "action": "Open candidates · Application defect, SQL transformation, Pipeline scheduling",
       "refs": [
         "E4"
       ],
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Application defect · Supported / SQL transformation · Unsupported / Schema drift · Unsupported",
+      "action": "Application defect · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 15.57,
+    "elapsedMs": 17.49,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -511,23 +511,23 @@
     "ref": "E4",
     "leader": "Application defect",
     "alternative": "SQL transformation",
-    "margin": 7.273841495534788,
+    "margin": 5.658842339751733,
     "terms": [
       {
         "word": "domain 9",
-        "delta": 6.873175186874612
+        "delta": 5.381922065175681
       },
       {
         "word": "attribute",
-        "delta": 0.30507777064511404
+        "delta": 0.19738625465261156
+      },
+      {
+        "word": "error",
+        "delta": 0.033023472470375445
       },
       {
         "word": "serializer",
-        "delta": 0.03205776043284993
-      },
-      {
-        "word": "method",
-        "delta": 0.025596431293424978
+        "delta": 0.018498394116007434
       }
     ]
   }

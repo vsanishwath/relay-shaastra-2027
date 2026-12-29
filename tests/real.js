@@ -73,7 +73,31 @@ const known=new Set([...require('../ml/airflow'),...extra].map(r=>r.id))
 assert(added.filter(x=>x.repo==='airflow').every(x=>!known.has(x.id)))
 const future=added.filter(r=>r.split==='future')
 assert.equal(future.filter(r=>classify(r.terms.join(' '),router)[0].i===r.y).length,stats.airflow.future.correct)
-assert.equal(stats.samples,stats.airflow.train+stats.beam+stats.duckdb+stats.reviewed+stats.weak+180+265)
+assert.equal(stats.samples,stats.airflow.train+stats.beam+stats.duckdb+stats.reviewed+stats.weak+180+265+stats.platforms.train)
+{
+const platform=require('../ml/platforms'),audit=platform.filter(x=>x.split==='audit')
+const oldIssues=[...require('../ml/airflow'),...extra,...added,...require('../ml/duckdb').map(x=>({...x,repo:'duckdb/duckdb'}))]
+const issueKey=x=>(x.repo?.includes('/')?x.repo:'apache/'+(x.repo||'airflow'))+'#'+x.id
+const ids=new Set(oldIssues.map(issueKey)),termsSeen=new Set(oldIssues.map(x=>[...x.terms].sort().join(' ')))
+for(const x of platform){
+ const key=issueKey(x),tokens=[...x.terms].sort().join(' ')
+ assert(!ids.has(key)&&!termsSeen.has(tokens),key)
+ ids.add(key)
+ termsSeen.add(tokens)
+ assert.equal(x.date.slice(0,4),x.split==='train'?'2021':'2025')
+}
+assert.deepEqual([platform.length-audit.length,audit.length],[113,55])
+const matrix=Array.from({length:9},()=>Array(9).fill(0))
+for(const x of audit)matrix[x.y][classify(x.terms.join(' '),router)[0].i]++
+assert.deepEqual(matrix,stats.platforms.audit.matrix)
+const groups=[stats.real.test,stats.audit,stats.airflow.test,stats.airflow.later,stats.airflow.future]
+assert.deepEqual(stats.pooled.matrix,matrix.map((row,i)=>row.map((_,j)=>groups.reduce((n,g)=>n+g.matrix[i][j],0))))
+for(const m of [stats.pooled,stats.platforms.audit]){
+ assert.equal(m.correct,m.matrix.reduce((n,r,i)=>n+r[i],0))
+ assert.equal(m.count,m.matrix.flat().reduce((a,b)=>a+b))
+}
+assert.equal(stats.pooled.count,154)
+}
 assert.deepEqual(totals('adaptive'),[72,80,487])
 // Check the bounded live buffer across evictions. A repeated pulse must
 // still be compared with the same past as a full offline replay.

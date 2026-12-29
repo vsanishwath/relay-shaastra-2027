@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Application defect, SQL transformation, Schema drift",
+    "action": "Open candidates · Application defect, SQL transformation, Pipeline scheduling",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Application defect · Supported / SQL transformation · Unsupported / Schema drift · Unsupported",
+    "action": "Application defect · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
     "refs": [
       "E3",
       "E4",

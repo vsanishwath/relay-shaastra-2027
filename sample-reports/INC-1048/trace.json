@@ -23,7 +23,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Schema drift, Access & connectivity, Pipeline scheduling",
+    "action": "Open candidates · Schema drift, SQL transformation, Pipeline scheduling",
     "refs": [
       "E4"
     ],
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Schema drift · Supported / Access & connectivity · Unsupported / Pipeline scheduling · Unsupported",
+    "action": "Schema drift · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
     "refs": [
       "E3",
       "E4",

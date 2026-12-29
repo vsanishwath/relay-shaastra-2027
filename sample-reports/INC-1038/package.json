@@ -232,13 +232,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 5,
-    "elapsedMs": 9.81,
+    "elapsedMs": 12.74,
     "baseReads": 4,
     "replayReads": 0
   },

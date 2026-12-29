@@ -1,4 +1,4 @@
-# Relay 3.3 | Real-data validation and model card
+# Relay 3.4 | Real-data validation and model card
 
 ## What the prototype establishes
 
@@ -77,6 +77,43 @@ We trained on 848 rows using 253 Airflow, 18 Beam, 35 DuckDB, 305 reviewed Cloud
 | Synthetic vocabulary | 45/54 | 43/54 |
 
 The newest check is small and biased toward specific error descriptions. Other results do not establish 90% general accuracy. The [scorecard](../ml/scorecard.json) stores counts and confusion matrices.
+
+### 3.4 infrastructure and cross-project evaluation
+
+The CPU classifier uses **1,035 examples**, up from 848. Of these, 855 come from public reports or issue titles and 180 are synthetic. The classifier assigns a domain to a written explanation. End-to-end diagnosis also requires upstream evidence, timing and safe abstention.
+
+| Evaluation | Relay 3.3 | Relay 3.4 |
+|---|---:|---:|
+| Five development sets combined | 130/154 (84.4%) | **132/154 (85.7%)** |
+| Original CloudIR reports | 41/50 | 38/50 (76.0%) |
+| Additional CloudIR audit | 36/43 | 39/43 (90.7%) |
+| Airflow issue titles | 25/28 | 25/28 (89.3%) |
+| Later Airflow sample | 12/16 | 14/16 (87.5%) |
+| Latest Airflow sample | 16/17 | 16/17 (94.1%) |
+| Separate 2025 titles | 35/55 | **37/55 (67.3%)** |
+| Synthetic vocabulary check | 43/54 | 44/54 |
+
+The five development sets informed revisions. The 2025 titles were excluded from tuning. All domain labels are provisional. The 90% accuracy goal remains unmet on both evaluations.
+
+| Domain on development sets | 3.3 correct | 3.4 correct | 3.4 recall |
+|---|---:|---:|---:|
+| Infrastructure | 24/36 | **29/36** | 80.6% |
+| Application defect | 29/35 | 28/35 | 80.0% |
+| API dependency | 19/23 | 19/23 | 82.6% |
+| Access and connectivity | 26/27 | 25/27 | 92.6% |
+| Pipeline scheduling | 18/18 | 17/18 | 94.4% |
+| SQL transformation | 4/5 | 4/5 | 80.0% |
+| GCP service | 5/5 | 5/5 | 100% |
+| Data quality | 3/3 | 3/3 | 100% |
+| Schema drift | 2/2 | 2/2 | 100% |
+
+Infrastructure precision was 29/33 (87.9%). Several classes have five or fewer examples. On the separate titles, infrastructure recall was 8/11 and application recall was 16/27.
+
+**Data and provenance.** The frozen [title features](../ml/platforms.json) contain project, issue number, date, normalized terms, split and a single assistant-assigned domain. To inspect an issue, use https://github.com/{repo}/issues/{id}. Searches covered closed bugs ordered by creation date in 2021 and 2025 for [Kubernetes](https://github.com/kubernetes/kubernetes/issues), [Prometheus](https://github.com/prometheus/prometheus/issues), [Grafana](https://github.com/grafana/grafana/issues), [pandas](https://github.com/pandas-dev/pandas/issues) and [Airflow](https://github.com/apache/airflow/issues). From the first 100 results per project and year we selected 113 training titles from 2021 and a separate 2025 sample from the first 12 per project, excluding five unsuitable or unclear cases before reviewing predictions. This convenience sample has no independent label adjudication. Tests reject repeated project and issue IDs or identical sorted feature lists between the new and historical issue data. They cannot rule out semantically similar reports.
+
+Training comprises 265 original CloudIR records, 133 additionally reviewed excerpts, 38 weak labels, 306 earlier issue titles, 113 new titles and 180 synthetic fragments. Reviewed labels replace overlapping weak assignments. We revised domain cues to distinguish host failures from incidental component mentions. The final grid compared 288 linear models using the sum of real and synthetic validation macro F1 minus real validation log loss. Scale was chosen by validation log loss. Logistic regression won with C = 5, IDF power 1, cue weight 8, supplemental weight 0.4 and scale 24. See [training code](../ml/fit-router.py) and [confusion matrices](../ml/scorecard.json).
+
+Development macro F1 was 0.904, distinct from the fraction correct. The older original CloudIR split lost three matches while its additional audit gained three. The 2025 sample scored 0.596 macro F1 across represented labels. Application defects accounted for 11 of its 18 errors. For a deployment estimate, collect a new sample with independent incident-owner labels and evaluate the full investigation including abstentions.
 
 ## Experiment B. AWS anomaly detection
 

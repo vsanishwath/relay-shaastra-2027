@@ -63,21 +63,21 @@
         ]
       },
       {
+        "name": "Application defect",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "code",
+          "log"
+        ]
+      },
+      {
         "name": "Data quality",
         "status": "Unsupported",
         "refs": [],
         "check": [
           "data",
           "schema"
-        ]
-      },
-      {
-        "name": "API dependency",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "log",
-          "metric"
         ]
       }
     ]
@@ -325,7 +325,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Pipeline scheduling, Infrastructure, API dependency",
+      "action": "Open candidates · Pipeline scheduling, Infrastructure, Data quality",
       "refs": [
         "E4"
       ],
@@ -355,7 +355,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open after cross-check · Data quality",
+      "action": "Open after cross-check · Application defect",
       "refs": [
         "E4",
         "E5",
@@ -365,7 +365,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Data quality · Unsupported / API dependency · Unsupported",
+      "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Application defect · Unsupported / Data quality · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -444,13 +444,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 17.2,
+    "elapsedMs": 19.85,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -532,23 +532,23 @@
     "ref": "E4",
     "leader": "Pipeline scheduling",
     "alternative": "Infrastructure",
-    "margin": 12.92663111742068,
+    "margin": 11.805985546366013,
     "terms": [
       {
         "word": "domain 1",
-        "delta": 11.386169961486319
-      },
-      {
-        "word": "missed",
-        "delta": 0.7006157499683802
+        "delta": 10.921942124505959
       },
       {
         "word": "stalled",
-        "delta": 0.5914106787159025
+        "delta": 0.3619291732273727
       },
       {
-        "word": "scheduler",
-        "delta": 0.19426097771150383
+        "word": "missed",
+        "delta": 0.3201703010048773
+      },
+      {
+        "word": "task",
+        "delta": 0.1047552910600043
       }
     ]
   }

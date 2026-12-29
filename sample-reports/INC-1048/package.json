@@ -54,12 +54,12 @@
         ]
       },
       {
-        "name": "Access & connectivity",
+        "name": "SQL transformation",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "config",
-          "log"
+          "code",
+          "run"
         ]
       },
       {
@@ -352,7 +352,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Schema drift, Access & connectivity, Pipeline scheduling",
+      "action": "Open candidates · Schema drift, SQL transformation, Pipeline scheduling",
       "refs": [
         "E4"
       ],
@@ -383,7 +383,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Schema drift · Supported / Access & connectivity · Unsupported / Pipeline scheduling · Unsupported",
+      "action": "Schema drift · Supported / SQL transformation · Unsupported / Pipeline scheduling · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -460,13 +460,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 15.53,
+    "elapsedMs": 19.62,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -547,24 +547,24 @@
   "routing": {
     "ref": "E4",
     "leader": "Schema drift",
-    "alternative": "Access & connectivity",
-    "margin": 15.856011572827901,
+    "alternative": "SQL transformation",
+    "margin": 11.99079741186473,
     "terms": [
       {
         "word": "domain 2",
-        "delta": 14.014064460710044
+        "delta": 10.454300417499491
       },
       {
         "word": "integer",
-        "delta": 0.6464770622253158
+        "delta": 0.5381200318992616
       },
       {
         "word": "string",
-        "delta": 0.5885396051647305
+        "delta": 0.4924435202848395
       },
       {
         "word": "received",
-        "delta": 0.48199248273748013
+        "delta": 0.379645620679415
       }
     ]
   }

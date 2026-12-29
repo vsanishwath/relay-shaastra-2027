@@ -63,12 +63,12 @@
         ]
       },
       {
-        "name": "API dependency",
+        "name": "Access & connectivity",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "log",
-          "metric"
+          "config",
+          "log"
         ]
       },
       {
@@ -364,7 +364,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open after cross-check · Application defect, API dependency",
+      "action": "Open after cross-check · Application defect, Access & connectivity",
       "refs": [
         "E4",
         "E5",
@@ -374,7 +374,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Data quality · Supported / Application defect · Unsupported / API dependency · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
+      "action": "Data quality · Supported / Application defect · Unsupported / Access & connectivity · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -451,13 +451,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.3",
+    "model": "Relay-Router 3.4",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 15.42,
+    "elapsedMs": 18,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -539,23 +539,23 @@
     "ref": "E4",
     "leader": "Data quality",
     "alternative": "SQL transformation",
-    "margin": 8.352488029623178,
+    "margin": 7.723285813797073,
     "terms": [
       {
         "word": "domain 8",
-        "delta": 6.787643213204376
+        "delta": 6.263628545872576
       },
       {
         "word": "source",
-        "delta": 0.8272356242606195
+        "delta": 0.7081107002553807
       },
       {
         "word": "batch",
-        "delta": 0.46302948836203
+        "delta": 0.36769339190544226
       },
       {
         "word": "data",
-        "delta": 0.1491890640298739
+        "delta": 0.29541124429641613
       }
     ]
   }
