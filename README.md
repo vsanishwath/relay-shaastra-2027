@@ -8,9 +8,34 @@ A revenue dashboard is 48 minutes late. The team expects a refresh within 15 min
 
 In this simulated case, Relay traces the failure to a billing field that changed type. It shows the records behind that conclusion, tests what happens if evidence goes missing and prepares a repair proposal. **Relay cannot apply a fix.** The engineer decides what happens next.
 
-[Architecture](#system-architecture) · [Investigation](#level-1-investigation) · [Human review](#level-2-human-review) · [Evaluation](#classification-results) · [Submission files](#repository-checklist)
+[Product tour](#product-tour) · [Architecture](#system-architecture) · [Investigation](#level-1-investigation) · [Human review](#level-2-human-review) · [Models](#model-architecture) · [Evaluation](#classification-results) · [Tests](#verification) · [Submission files](#repository-checklist)
 
 [![Relay operations overview with the AWS chart, guided billing incident and review queue](docs/home.png)](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html)
+
+## Product tour
+
+**Start in the browser.** The hosted demo runs with saved examples and archived measurements. For a live database failure, use the [local test](#run-a-live-pipeline-in-one-command).
+
+| Explore | What to try | What to look for |
+|---|---|---|
+| [Overview](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#home) and [Incidents](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#workspace) | Filter by **Critical** and open the stale revenue dashboard. | Two of the eleven built-in cases need urgent attention. |
+| [Investigation](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-0) | Compare **Evidence** with **Agent trace**. | The timeline shows what happened. The trace shows which explanations Relay checked. |
+| [Incident stream](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#stream) | Choose **Replay billing incident**. | Three snapshots show how new records change the diagnosis. |
+| [AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) | Compare Watch and Priority on EC2 network traffic. | Watch raises two alerts. Priority keeps one. |
+| **Contract lab** | Run the default values, then whole numbers only. | Losing a fractional shipment quantity blocks approval. |
+| **Model results** and **Guide** | Open the report, then compare the alert policies in the guide. | Check the sample sizes and missed windows alongside precision. |
+| **Import bundle** | Save the [billing JSON](examples/INC-1048.json) and select **Choose JSON**. | Relay opens a new local review of the supplied observations. |
+
+<details>
+<summary><strong>See the incident queue and local file import</strong></summary>
+
+![Critical filter showing the stale revenue dashboard and a stopped warehouse load](docs/readme/critical.png)
+
+**Bring your own example.** Supply a de-identified JSON snapshot up to 2 MB. Include the alert, directed dependencies and timestamped records. The [input contract](#input-contract) describes the fields and the streaming alternative.
+
+![Import dialog with a JSON file picker and a downloadable example](docs/readme/import.png)
+
+</details>
 
 ## System architecture
 
@@ -25,15 +50,41 @@ The browser and command line share the [investigation engine](src/engine.js). Bo
 | Root cause investigation | Which upstream component failed first and whether independent sources agree | [Engine](src/engine.js) · [Evidence tests](src/robustness.js) |
 | Approval checks | Whether citations support the target, the change matches and supplied comparisons pass | [Reviewer](src/reviewer.js) · [Playbooks](src/books.js) |
 
+### Runtime boundaries
+
+| Environment | Data access | What persists |
+|---|---|---|
+| Browser or GitHub Pages | Processes the built-in cases, AWS replay and user-selected files in the tab. | Export before reloading. There is no authenticated reviewer database. |
+| Local SQLite demo | A separate process owns the writer. A loopback server exposes a fixed read route. | The producer owns a temporary database. Relay keeps snapshots in the browser. |
+| Node.js CLI | Reads a JSON file or ordered frames from standard input. Optional Git verification compares two local blobs. | Writes reports only to the output directory you specify, or prints JSON to standard output. |
+
+All three paths use the same investigation logic. The [browser](src/app.js) presents the results, [cli.js](cli.js) exports a single case and [stream.js](stream.js) emits one package per signal.
+
 ## Level 1 investigation
 
 [Open incident INC-1048](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#case-0) and select **Evidence**. Compare **E3**, the change to `amount`, with **E4**, the reader error two minutes later. The dashboard alert came 24 minutes after that error.
 
 ![Billing incident in UTC. The schema changed at 09:05, the reader failed at 09:07, the revenue mart waited at 09:12 and Finance alerted at 09:31.](docs/readme/timeline.png)
 
+![Evidence E3 showing the before and after types of the amount field in invoice.avsc](docs/readme/change.png)
+
 The reader expected an integer and received text. Relay identifies **schema drift in the billing feed**. The revenue mart and Finance BI show downstream symptoms. The audit export depends on the feed, but no record confirms that it failed.
 
 ![The prototype cites E3 and E4 in the diagnosis and marks the recommended action as proposed, not applied.](docs/readme/diagnosis.png)
+
+### Which downstream services are affected?
+
+![Billing feed to revenue mart to Finance BI. A separate dashed branch shows that the audit export is potentially exposed but has no confirmed failure.](docs/readme/lineage.png)
+
+Relay traces upstream from the alert to find a failure. It then follows the graph downstream from that component to check impact. The [reviewer](src/reviewer.js) labels consumers separately so an engineer can tell which teams have reported a problem and which still need a check.
+
+### How the agent tests competing explanations
+
+![Scope the alert, rank three hypotheses, cross-check independent records and either report a cause or request missing evidence.](docs/readme/investigator.png)
+
+Relay checks the preceding six hours of incident records and excludes events after the signal. It can use older notes for context. A similar historical report cannot supply a vote, a citation or a file target.
+
+**Confidence describes the supporting evidence.** A diagnosis needs a direct observation, distinct sources and messages, and a clear lead over competing explanations. High confidence also requires at least three source types, two confirming errors and a vote share of at least 60%. These are [engineering rules](docs/design.md), not calibrated probabilities.
 
 <details>
 <summary><strong>Inspect the agent trace and competing explanations</strong></summary>
@@ -47,6 +98,10 @@ The reader expected an integer and received text. Relay identifies **schema drif
 ### Would the diagnosis survive missing evidence?
 
 Select **Evidence stress test** and then **Show first breaking combination**. Removing one source at a time preserves the diagnosis in all three checks. Hiding both the change record and error log leaves too little evidence. Relay withdraws the file target and returns **Undetermined**. The original review stays intact.
+
+![A billing diagnosis survives the loss of change history but loses its file target. Removing the log as well blocks approval.](docs/readme/sensitivity.png)
+
+The automatic test tries individual sources first. If the diagnosis survives, it tries pairs until it finds a disagreement or reaches 18 runs. In the [recorded billing package](sample-reports/INC-1048/package.json), four replays account for 16 of the 21 logical reads.
 
 ![With change and log hidden in the prototype, confidence falls to low and Relay requests independent evidence.](docs/readme/stress.png)
 
@@ -68,7 +123,7 @@ Open **Remediation**. Relay proposes restoring the integer field or introducing 
 <details>
 <summary><strong>See the remediation panel and exported decision fields</strong></summary>
 
-![The remediation screen shows the observed change, affected consumers, risk and batch comparison.](docs/plan.png)
+![The remediation screen shows the observed change, affected consumers, risk and batch comparison.](docs/readme/review-full.png)
 
 Export **JSON** for a structured record or **Save report** for a readable copy. The decision lives in the browser tab until you reload. Even after approval, `review.applied` stays `false`.
 
@@ -84,6 +139,25 @@ Choose **Run again**, then **Whole numbers only**. This changes the test input. 
 
 ![With whole-number input, both batches preserve every row and match their expected totals.](docs/readme/whole.png)
 
+### What a reviewer hands off
+
+![Relay turns a review decision into a local record with separate JSON and HTML exports. No change is applied.](docs/readme/export.png)
+
+The reviewer can add a note before confirming a decision. The **Approved** status records a person's intent. It does not restore a schema, restart a job or run the rollback plan.
+
+<details>
+<summary><strong>Inspect the confirmation dialog and example files</strong></summary>
+
+![The confirmation dialog repeats the risk, rollback steps and no-change boundary before a decision is saved](docs/readme/decision.png)
+
+| File | How to use it |
+|---|---|
+| [package.json](sample-reports/INC-1048/package.json) | Inspect the signal, cause, impact, recommendations and review state. The bundled example starts pending with `review.applied` set to `false`. |
+| [trace.json](sample-reports/INC-1048/trace.json) | Follow the source reads and cited checks that led to the result. |
+| [review.html](sample-reports/INC-1048/review.html) | Open the local file in a browser to read the summary and supporting records. |
+
+</details>
+
 ## Run a live pipeline in one command
 
 With Node.js 24 installed, run this from the extracted project.
@@ -93,6 +167,10 @@ node live-demo.js
 ~~~
 
 Open [Incident stream on this machine](http://127.0.0.1:4182/#stream) and choose **Connect live SQLite**. A separate producer samples actual free memory every two seconds. On batch four and every fifteenth batch after that, it deliberately sends a text value to an integer column. SQLite rejects the measurement. Watch the batch number, open the review, inspect the database error and compare it with the schema and producer change. Stop at human review.
+
+![The independent memory collector writes events to SQLite. A read-only adapter serves them to the browser through a local GET route.](docs/readme/sqlite.png)
+
+The [producer](live/source.js) writes the measurement and logs any rejection. The [reader](live/reader.js) opens SQLite with read-only and query-only safeguards. The [server](serve.js) returns up to 100 rows per poll. A new signal freezes the evidence for that review. A measurement on its own does not create a case.
 
 ![Measured live memory and the controlled schema failure](docs/live.png)
 
@@ -108,6 +186,16 @@ Open [Incident stream](https://vsanishwath.github.io/relay-shaastra-2027/dist/in
 In supported browsers, **Follow local file** polls an append-only, newline-terminated file every 1.2 seconds. Limits are 2 MB per file, 16 KiB per frame, 2,500 frames and 30 signals per intake. Truncating the file stops intake. Select **Stop** or leave the page to end monitoring.
 
 </details>
+
+## Model architecture
+
+![Two pipelines. A 96-tree detector scores numeric observations while logistic regression ranks incident categories. The investigation engine checks evidence from both paths.](docs/readme/models.png)
+
+**Measurement path.** The [Extra Trees detector](ml/train-metrics.py) scores a reading against earlier values. The [monitor](src/monitor.js) applies the alert policy and cooldown. Explicit failures and service deadlines can still trigger an investigation independently of model scores.
+
+**Text path.** The [training pipeline](ml/fit-router.py) compared 288 configurations. The selected logistic regression model uses weighted terms and domain cues. The browser ranks alternatives locally. A playbook supplies the proposed response only when the records support it.
+
+**Training sources.** The classifier uses 398 reviewed CloudIR records, 38 weakly labeled excerpts, 419 issue titles and 180 synthetic fragments. The issues include Airflow, Beam, DuckDB, Kubernetes, Prometheus, Grafana and pandas. The detector uses archived NAB CloudWatch data. [Data provenance, labeling and split definitions](docs/validation.md)
 
 ## Alert policies
 
@@ -178,6 +266,36 @@ Infrastructure precision was 29/33 (87.9%). Several classes have five or fewer e
 
 [Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
 
+## Verification
+
+Run the checks from the repository root with Node.js 24. No production credentials are needed.
+
+~~~sh
+node check.js
+~~~
+
+| Question | Reproducible check |
+|---|---|
+| Can a single source persuade the agent? | [36 synthetic probes](docs/challenge.json) cover paired evidence, one source, recovery and healthy cases. Relay withheld all nine single-source diagnoses and identified eight of nine paired cases. |
+| Can a failed replay pass approval? | [Review checks](tests/review.js) exercise mismatched targets, failed comparisons and evidence references. |
+| Does the live reader change the database? | [SQLite tests](tests/live.js) check source preservation, reconnects, cursors and HTTP boundaries. |
+| Do the model reports agree with the running code? | [Data tests](tests/real.js) compare predictions, confusion matrices and live versus offline alert behavior. |
+
+<details>
+<summary><strong>Reproduce training and rebuild the offline app</strong></summary>
+
+Use Python 3.12 in an isolated environment with Node.js 24 on the path. Run this in a working copy because training regenerates the weights, reports and application.
+
+~~~sh
+python -m pip install -r ml/requirements.txt
+python ml/reproduce.py
+node check.js
+~~~
+
+The [reproduction script](ml/reproduce.py) downloads pinned CloudIR and NAB archives. To work offline, pass the directory containing `CloudIR.zip` and `NAB.zip` as an argument. See the [validation report](docs/validation.md) for the exact revisions and limitations.
+
+</details>
+
 ## Repository checklist
 
 | Item | Location |
@@ -244,4 +362,4 @@ See [the billing example](examples/INC-1048.json). Keep real imports outside thi
 - src/engine.js owns policy, read order, evidence and package construction. src/books.js contains declarative domain recommendations. src/app.js renders the same package in the browser. src/art.js contains the original illustration.
 - ml/corpus.js contains original synthetic training, validation and test text. ml/train.js reproduces the synthetic baseline. ml/train-real.js trains text baselines and builds the history index. ml/fit-router.py trains the current router. ml/train-metrics.py fits the detector. ml/scorecard.json and ml/detector-report.json record the results. ml/demo.js regenerates only the demo inputs. Do not replace those files with private data.
 - The application uses read-only SQLite, snapshots or an input stream. No organizer endpoint, credentials or evaluation schema was supplied. There is no native cloud integration, authenticated review service, automatic remediation or guarantee of secret detection. Treat any inferred cause as a hypothesis for verification.
-- Original prototype created with AI assistance. Disclose tool use and verify organizer rules before submission. The application uses original implementation code and locally fitted weights. The four replay series derive from NAB. CloudIR-Bench attribution and data transformations appear in docs/validation.md. No open-source license for team work has been chosen.
+- The [usage declaration](docs/usage.md) describes AI assistance during development. The README cover uses an AI-generated pipeline illustration. The product screenshots show the running application. The application uses original implementation code and locally fitted weights. The four replay series derive from NAB. CloudIR-Bench attribution and data transformations appear in docs/validation.md. No open-source license for team work has been chosen.
