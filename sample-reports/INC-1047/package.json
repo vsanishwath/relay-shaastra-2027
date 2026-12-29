@@ -458,13 +458,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.2",
+    "model": "Relay-Router 3.3",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 14.22,
+    "elapsedMs": 14.98,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -583,23 +583,23 @@
     "ref": "E4",
     "leader": "API dependency",
     "alternative": "GCP service",
-    "margin": 5.310215551847596,
+    "margin": 5.637248188229617,
     "terms": [
       {
         "word": "domain 7",
-        "delta": 4.654313598333802
+        "delta": 5.108941488366321
       },
       {
         "word": "retry",
-        "delta": 0.8166511643027946
+        "delta": 0.6672298012278199
       },
       {
         "word": "http",
-        "delta": 0.2012929280634045
+        "delta": 0.1525180020705713
       },
       {
         "word": "429",
-        "delta": 0.15177555990408723
+        "delta": 0.07816380586777126
       }
     ]
   }

@@ -25,6 +25,9 @@ audit=json.loads((Path(sys.argv[1])/'audit.json').read_text(encoding='utf8'))
 sql=json.loads((home/'duckdb.json').read_text())
 air=json.loads((home/'airflow.json').read_text())
 air+=json.loads((home/'airflow-extra.json').read_text())
+apache=json.loads((home/'apache.json').read_text())
+air.extend(r for r in apache if r['repo']=='airflow')
+beam=[r for r in apache if r['repo']=='beam']
 def issues(split):return [(' '.join(r['terms']),r['y']) for r in air if r['split']==split]
 longer=json.loads((Path(sys.argv[1])/'longer.json').read_text(encoding='utf8'))
 def cues(rows):return node("console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/concepts'))))",json.dumps(rows))
@@ -35,10 +38,10 @@ weak=[]
 for r,counts in zip(longer,cues([r['text'] for r in longer])):
  if longer.index(r) in reviewed:continue
  if sum(counts)>0 and max(counts)==sum(counts):weak.append((r['text'],int(np.argmax(counts))))
-sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True),issues('train')+[(' '.join(r['terms']),r['y']) for r in sql]+[(longer[i]['text'],y) for i,y in reviewed.items()],weak,issues('test'),[(r['text'],r['y']) for r in audit],issues('audit')]
+sets=[rows('train',False),rows('train',True),rows('validation',False),rows('validation',True),rows('test',False),rows('test',True),issues('train')+[(' '.join(r['terms']),r['y']) for r in sql+beam]+[(longer[i]['text'],y) for i,y in reviewed.items()],weak,issues('test'),[(r['text'],r['y']) for r in audit],issues('audit'),issues('future')]
 texts,labels=zip(*sum(sets,[]))
 indices=np.split(np.arange(len(labels)),np.cumsum(list(map(len,sets)))[:-1])
-a,b,c,d,e,f,g,h,j,audit_ix,later=indices
+a,b,c,d,e,f,g,h,j,audit_ix,later,future=indices
 tr=np.r_[a,b,g,h]
 y=np.array(labels)
 raw=node("const {terms}=require('./src/predict');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(t=>Object.fromEntries(terms(t,true)))))",json.dumps(texts))
@@ -80,7 +83,7 @@ for cueWeight in [.5,1,2,4,8]:
      runs.append(run)
      rank=(objective,-v['loss'],-len(keys))
      if best is None or rank>best[0]:
-      model=dict(cueWeight=cueWeight,version='Relay-Router 3.2',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
+      model=dict(cueWeight=cueWeight,version='Relay-Router 3.3',kind=method,classes=9,chars=chars,seed=seed,scale=scale,idf=dict(zip(keys,idf.tolist())),weights=dict(zip(keys,coefs.T.tolist())))
       best=(rank,run,model,scores)
 rank,selection,model,scores=best
 print('Validation winner',selection)
@@ -89,6 +92,8 @@ base['previous']=dict(validation=base['validation'][0],real=base['real']['test']
 base.update(samples=len(tr),validation=runs,test=metrics(scores,e,model['scale']))
 base['real']['test']=metrics(scores,f,model['scale'])
 base['airflow']=dict(train=len(issues('train')),test=metrics(scores,j,model['scale']))
+base['beam']=len(beam)
+base['airflow']['future']=metrics(scores,future,model['scale'])
 base['reviewed']=len(reviewed)
 base['airflow']['later']=metrics(scores,later,model['scale'])
 base['audit']=metrics(scores,audit_ix,model['scale'])

@@ -1,9 +1,9 @@
 # Relay engineering design
-Version 3.2 • 28 December 2026
+Version 3.3 • 29 December 2026
 
 ## System boundary
 
-The browser and Node.js share a deterministic investigation function. A local adapter receives a signal, typed observations and directed dependency edges. The system emits a package, a human view and an audit trail. There is no infrastructure client or execution tool. An optional command compares two local Git blobs at an operator-supplied path. It does not take command arguments from evidence.
+The browser and Node.js share an investigation engine. A separate pipeline writes measurements to SQLite. Relay opens the event table read-only and polls through a loopback GET route. The public build uses local files or replay. A CLI can compare historical Git blobs. No tool applies a remediation.
 
 ## Investigation
 
@@ -29,7 +29,7 @@ A single primary cause, one path and one time window can miss concurrent inciden
 
 ### Historical incident routing
 
-Relay-Router 3.2 fits logistic regression to word and domain cues. Training uses 305 reviewed CloudIR reports and excerpts, 57 weak labels, 195 issue titles and 180 synthetic fragments. It matched 41/50 original reports, 34/43 audit cases, 21/28 Airflow titles and 8/16 newer titles. Labels are provisional. Feature contributions explain the first classification.
+Relay-Router 3.3 fits logistic regression to 305 reviewed CloudIR records, 57 weak labels, 306 issue titles and 180 synthetic fragments. It matched 41/50 original reports, 36/43 audit cases and 25/28 Airflow titles. Labels are provisional. Feature contributions explain the first classification.
 
 ### Evidence sensitivity
 
@@ -41,7 +41,7 @@ Search only training records within the proposed domain. Rank by normalized over
 
 ### Streaming detector
 
-Extra Trees and local deviation produce a Watch score. Priority requires an unusual level or jump against up to 4,096 prior points after a 288-reading warm-up. Both modes use a 0.67 threshold and 120-reading cooldown. A single alert cannot establish a cause.
+Extra Trees and local deviation produce a Watch score. Priority and Strict check levels, jumps and five-point trends against up to 32,768 past values. Both need 288 readings. All modes have a 0.67 threshold and 120-reading cooldown. One alert cannot establish a cause.
 
 ### Threshold sensitivity
 
@@ -49,7 +49,7 @@ The browser recomputes a score after replacing one reading with the median of it
 
 ### Evaluation limits
 
-Priority matched all six AWS windows with two extra alerts. Across 30 other series it matched 50/80 with 54 extras. Watch matched 72/80 with 487 extras. We reviewed these data during development. Keep independent SLA checks active.
+Priority matched six AWS windows with two extra alerts. On 30 additional series it matched 50/80 with 33 extras. Strict matched 44/80 with 16 extras. Development used these benchmarks. Retain independent SLA checks.
 
 ## Remediation and approval controls
 

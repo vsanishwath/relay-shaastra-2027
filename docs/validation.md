@@ -1,4 +1,4 @@
-# Relay 3.2 | Real-data validation and model card
+# Relay 3.3 | Real-data validation and model card
 
 ## What the prototype establishes
 
@@ -61,6 +61,23 @@ The new features distinguish prose from terse error messages, with extra weight 
 
 The later Airflow results come from 16 selected 2023 titles excluded from fitting. Small samples, incomplete category coverage and shared label authors limit generalization. The synthetic vocabulary check declined from 49/54 to 45/54. The separate incident regression suite remains mandatory. Full [confusion matrices](../ml/scorecard.json) include all nine classes.
 
+### 3.3 incident routing
+
+The [Apache feature snapshot](../ml/apache.json) adds **93 Airflow and 18 Beam** training titles and reserves 17 additional Airflow titles from 2023. The public issue number maps to [Apache Airflow](https://github.com/apache/airflow/issues) or [Apache Beam](https://github.com/apache/beam/issues). The development assistant selected relevant historical issues, normalized the title words, removed duplicate term sets against existing Airflow snapshots and assigned provisional labels. These are targeted examples and are not representative random samples. All comparisons retain the prior test labels.
+
+We trained on 848 rows using 253 Airflow, 18 Beam, 35 DuckDB, 305 reviewed CloudIR, 57 weakly labeled and 180 synthetic rows. Feature changes include cause emphasis early in prose and joint recognition of split product names and error tokens in short titles. Of 270 candidates, the logistic classifier achieved the lowest real validation log loss (0.295). Its validation score was 33/37. Hyperparameter selection excludes test labels. Aggregate results on the prior partitions were observed while revising the features.
+
+| Classification | 3.2 | 3.3 |
+|---|---:|---:|
+| Original CloudIR | 41/50 | 41/50 (82.0%, macro F1 0.865) |
+| CloudIR audit | 34/43 | 36/43 (83.7%, macro F1 0.818) |
+| Airflow | 21/28 | 25/28 (89.3%, macro F1 0.921) |
+| Later Airflow | 8/16 | 12/16 (75.0%) |
+| New 2023 Airflow | — | 16/17 (94.1%) |
+| Synthetic vocabulary | 45/54 | 43/54 |
+
+The newest check is small and biased toward specific error descriptions. Other results do not establish 90% general accuracy. The [scorecard](../ml/scorecard.json) stores counts and confusion matrices.
+
 ## Experiment B. AWS anomaly detection
 
 Alexander Lavin and Subutai Ahmad describe the [Numenta Anomaly Benchmark](https://arxiv.org/abs/1510.03336). Relay uses [17 realAWSCloudwatch files](https://github.com/numenta/NAB/tree/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realAWSCloudwatch) and the benchmark's combined_windows.json. See [license notice](NAB-LICENSE.txt). We converted the four test series and their window boundaries to JSON for replay. Only measurements enter the classifier. Window labels serve as supervised targets in training and reference overlays in the UI.
@@ -104,7 +121,7 @@ The new policy checks local scores against long-term deviation and first differe
 
 The hybrid matched 63/80 versus 58/80, with 617 versus 611 extra alerts. Its pooled precision was just 9.3%. Social activity dominated the false alerts. Keep existing SLA checks and require corroboration. A new deployment needs independent validation on its own workload. See [per-series results](../ml/detector-report.json).
 
-### Priority alerts and the cost of filtering
+### 3.2 priority alerts and the cost of filtering
 
 Version 3.2 keeps the 3.1 adaptive detector as Watch and uses Priority for live numeric event promotion. Both modes use the same 0.67 score threshold and 120-reading cooldown. Cooldowns run independently, so a priority event can occur at a different index than the nearest Watch event. Watch starts at index 96, Priority at index 288. The warm-up penalty counts towards missed windows.
 
@@ -123,6 +140,27 @@ The filter uses up to 4,096 preceding values. Level is absolute distance from th
 | Combined | 50/80 | 54 | 48.1% |
 
 Priority event F1 is 0.543 and recall is 62.5%. The filter removes 433 extra alerts but misses 22 additional windows compared with Watch. The largest recall loss is the known-cause family. Keep explicit failure and SLA checks. The separate AWS validation result is 4/7 and one extra alert. Filter design used both AWS and transfer benchmark results to compare thresholds and warm-up periods. There is no fresh blind telemetry evaluation. The filter is an engineering heuristic on top of a trained forest.
+
+### 3.3 longer history and Strict mode
+
+From each Watch candidate, compute level and jump over up to 32,768 prior values, with activity and maximum step limited to 4,096. The new five-point trend compares the last five readings including the current point against non-overlapping history of preceding five-point averages. Priority requires any of the following.
+
+* A new extreme with peak standardized level or jump above 3.
+* Nearest-value distance above 5% of the historical span with peak above 4 and activity under 0.5%.
+* A jump over 8 with a step above one quarter of the recent maximum and activity under 0.1%.
+* A five-point average beyond the previous range with peak above 3.
+
+Strict raises the breakout cutoff to 4, limits novelty activity to 0.1%, and requires a trend beyond the range by over 10% with activity below 0.3%. The rare jump condition is unchanged. Warm-up and cooldown are unchanged from 3.2. The [shared implementation](../src/telemetry.js) uses past and current values only. We explored thresholds on these same benchmarks. They are development results, not blind forecasts.
+
+| Family | Watch hits + extras | Priority hits + extras | Strict hits + extras |
+|---|---:|---:|---:|
+| Known cause | 17/19 +116 | 6/19 +7 | 6/19 +6 |
+| Traffic | 12/14 +13 | 11/14 +4 | 10/14 +1 |
+| Ad exchange | 10/14 +24 | 8/14 +4 | 8/14 +1 |
+| Tweets | 33/33 +334 | 25/33 +18 | 20/33 +8 |
+| Combined | 72/80 +487 | 50/80 +33 | 44/80 +16 |
+
+Priority improves precision from 48.1% to 60.2% at 62.5% recall. Strict reaches 73.3% precision at 55% recall. Watch reaches 90% recall at 12.9% precision. No policy achieves both 70% precision and 80% recall here. Priority and Strict each detected 6/6 AWS replay windows with two extra alerts and 5/7 AWS validation windows with one extra. The browser session cap restricts history length for new live data. Automated tests also compare streaming and offline predictions over 33,000 readings.
 
 ## Experiment C. End-to-end synthetic probes
 

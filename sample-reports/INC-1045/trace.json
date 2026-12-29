@@ -24,7 +24,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Pipeline scheduling, Infrastructure, Application defect",
+    "action": "Open candidates · Pipeline scheduling, Infrastructure, API dependency",
     "refs": [
       "E4"
     ],
@@ -53,8 +53,18 @@
     "tool": true
   },
   {
+    "stage": "Investigate",
+    "action": "Open after cross-check · Data quality",
+    "refs": [
+      "E4",
+      "E5",
+      "E3"
+    ],
+    "tool": false
+  },
+  {
     "stage": "Diagnose",
-    "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Application defect · Unsupported",
+    "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Data quality · Unsupported / API dependency · Unsupported",
     "refs": [
       "E3",
       "E4",

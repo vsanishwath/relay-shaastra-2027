@@ -63,6 +63,15 @@
         ]
       },
       {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
+        ]
+      },
+      {
         "name": "SQL transformation",
         "status": "Unsupported",
         "refs": [],
@@ -355,7 +364,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open after cross-check · Application defect",
+      "action": "Open after cross-check · Application defect, API dependency",
       "refs": [
         "E4",
         "E5",
@@ -365,7 +374,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Data quality · Supported / Application defect · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
+      "action": "Data quality · Supported / Application defect · Unsupported / API dependency · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -442,13 +451,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.2",
+    "model": "Relay-Router 3.3",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 14.53,
+    "elapsedMs": 15.42,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -530,23 +539,23 @@
     "ref": "E4",
     "leader": "Data quality",
     "alternative": "SQL transformation",
-    "margin": 7.357409444110159,
+    "margin": 8.352488029623178,
     "terms": [
       {
         "word": "domain 8",
-        "delta": 5.8415020756533655
+        "delta": 6.787643213204376
       },
       {
         "word": "source",
-        "delta": 0.8575827168595557
+        "delta": 0.8272356242606195
       },
       {
         "word": "batch",
-        "delta": 0.4246588316946449
+        "delta": 0.46302948836203
       },
       {
         "word": "data",
-        "delta": 0.21916763072070183
+        "delta": 0.1491890640298739
       }
     ]
   }

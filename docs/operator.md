@@ -8,6 +8,7 @@
 
 | Input | What happens | Operator check |
 |---|---|---|
+| [Live SQLite](live.md) | Poll ordered event rows from a local platform. | Watch the live timestamps and check the signal against the observed schema. |
 | Incident bundle | Relay reads one JSON snapshot. | Remove private data. Check time zones and edge direction. |
 | Incident stream | Each alert or refresh produces a separate review. | Check event order. Stop following a file before replacing it. |
 | AWS replay | The browser scores archived CloudWatch readings locally. | Hide reference windows first, then reveal them to compare alerts. |
@@ -38,8 +39,8 @@ flowchart TD
 
 ![Priority and Watch](policies.svg)
 
-1. Use **AWS replay** to compare policies on the same source. Both use the same underlying detector. Each runs its own cooldown, so individual alert times can differ.
-2. Inspect the reason next to the policy selector. A **range breakout** extends the observed range. A **novel level** is far from previous values. A **rare jump** is unusually large relative to past changes.
+1. Use **AWS replay** to compare policies on the same source. All three use the same underlying detector. Each runs its own cooldown, so individual alert times can differ.
+2. Inspect the reason next to the policy selector. A **range breakout** extends the observed range. A **novel level** is far from previous values. A **rare jump** is unusually large relative to past changes. A **sustained shift** moves the five-reading mean outside its historical range. Strict filters more of the weaker changes.
 3. Compare the selected point with the median replacement. This tests score sensitivity only. A high score alone cannot establish the cause.
 4. Stream observations still enter the investigation history even when the detector declines to raise an additional error. Keep monitoring explicit failures and SLA breaches. Watch is a replay comparison, not a second production feed.
 

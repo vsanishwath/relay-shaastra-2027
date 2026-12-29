@@ -54,12 +54,12 @@
         ]
       },
       {
-        "name": "Pipeline scheduling",
+        "name": "SQL transformation",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "run",
-          "config"
+          "code",
+          "run"
         ]
       },
       {
@@ -315,7 +315,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Application defect, Pipeline scheduling, Schema drift",
+      "action": "Open candidates · Application defect, SQL transformation, Schema drift",
       "refs": [
         "E4"
       ],
@@ -346,7 +346,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Application defect · Supported / Pipeline scheduling · Unsupported / Schema drift · Unsupported",
+      "action": "Application defect · Supported / SQL transformation · Unsupported / Schema drift · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -423,13 +423,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.2",
+    "model": "Relay-Router 3.3",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 15.1,
+    "elapsedMs": 15.57,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -510,24 +510,24 @@
   "routing": {
     "ref": "E4",
     "leader": "Application defect",
-    "alternative": "Pipeline scheduling",
-    "margin": 9.171611197525198,
+    "alternative": "SQL transformation",
+    "margin": 7.273841495534788,
     "terms": [
       {
         "word": "domain 9",
-        "delta": 7.654336324016377
+        "delta": 6.873175186874612
       },
       {
         "word": "attribute",
-        "delta": 0.6594933955899542
+        "delta": 0.30507777064511404
       },
       {
-        "word": "error",
-        "delta": 0.3606842726761005
+        "word": "serializer",
+        "delta": 0.03205776043284993
       },
       {
         "word": "method",
-        "delta": 0.33218785111003235
+        "delta": 0.025596431293424978
       }
     ]
   }

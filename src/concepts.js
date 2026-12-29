@@ -16,6 +16,11 @@ function cues(text){
  const prose=/\b(?:was|were|has|the|a|is|from|of|due|we|their|during)\b/.test(t)&&t.split(/\s+/).length>=7
  if(/\b(?:tls|iam|credentials?|certificates?|authentication|oauth|permission|network|firewall|tokens?|dns|connection|connectivity)\b/.test(t)) counts[4]+=2
  if(prose){
+  // Prefer the stated cause to system names mentioned in the impact clause.
+  const lead=t.slice(0,130)
+  if(/\b(?:dependency|third party|service provider|upstream|partner|external service|outage|dependent service)\b/.test(lead)) counts[6]+=2
+  if(/\b(?:bug|source code|code change|defect|regression|implementation|logic|feature|version)\b/.test(lead)&&!counts[3])counts[8]+=2
+  if(/\b(?:firewall|dns|networking|authentication|credential|authorization|routing|ip address|proxy|access|permissions?)\b/.test(lead))counts[4]++
   if(/\b(?:google cloud|bigquery|gcp|pubsub|dataflow)\b/.test(t)) counts[3]+=3
   if(/\b(?:orchestration|pipeline|backfill|scheduler)\b/.test(t)) counts[0]+=2
   if(/\b(?:query|queries|sql|table scan|index scan|joins?|database statement)\b/.test(t)) counts[2]+=2
@@ -27,6 +32,20 @@ function cues(text){
   if(/\b(?:code change|code defect|logic error|software change)\b/.test(t)&&!counts[3])counts[8]++
   return counts
  }
+ // Title features can be unordered. Recognize split camel-case error names
+ // and product names without relying on a particular token position.
+ const words=new Set(t.split(/\s+/)),all=(...ks)=>ks.every(k=>words.has(k))
+ if(all('big','query')||all('cloud','google','storage')||words.has('gcs'))counts[3]+=6
+ if(all('error','attribute')||all('error','keyword')||all('error','type')&&!words.has('serializable')||all('error','index')||all('none','object')||all('module','named')||all('null','pointer')||all('error','key')&&words.has('object'))counts[8]+=8
+ if(/\b(?:serializable|deserialization|serialization|incompatible types)\b/.test(t))counts[1]+=5
+ if(/\b(?:duplicate|duplicated|duplicating|duplicates|uniqueness)\b/.test(t))counts[7]+=6
+ if(/\b(?:cpu|liveness|pods?|kubernetes|helm|mount|memory|oom|volumes?|k8s|containers?)\b/.test(t))counts[5]+=3
+ if(/\b(?:404|410|429|502|503|504)\b/.test(t))counts[6]+=5
+ if(/\b(?:403|401|oauth|permission|authentication|permissiondenied|denied|credentials?)\b/.test(t))counts[4]+=5
+ if(words.has('scheduler')&&words.has('deadlock')){counts[0]+=5;counts[2]=0}
+ if(words.has('duplicate')||words.has('cpu')||words.has('liveness')||words.has('attribute')||words.has('exception')&&!words.has('scheduler'))counts[0]=0
+ if(/\b(?:recursion|traceback|undefined|exception|crashes|typeerror|attributeerror|regression|unexpected|bug)\b/.test(t)&&!words.has('scheduler'))counts[8]+=4
+ if(words.has('worker')&&words.has('logs')&&!counts[6])counts[4]+=3
  if(t.trim().split(/\s+/).length<=4)return counts
  // Explicit error signatures carry more diagnostic weight than generic component names.
  if(/\b(?:attributeerror|keyerror|typeerror|valueerror|recursionerror|traceback|unexpected keyword|no attribute|index out of range|regression|exceptions?|bugs?|unexpected|keyword argument)\b/.test(t)) counts[8]+=5

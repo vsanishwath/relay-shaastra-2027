@@ -63,12 +63,21 @@
         ]
       },
       {
-        "name": "Application defect",
+        "name": "Data quality",
         "status": "Unsupported",
         "refs": [],
         "check": [
-          "code",
-          "log"
+          "data",
+          "schema"
+        ]
+      },
+      {
+        "name": "API dependency",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "log",
+          "metric"
         ]
       }
     ]
@@ -316,7 +325,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Pipeline scheduling, Infrastructure, Application defect",
+      "action": "Open candidates · Pipeline scheduling, Infrastructure, API dependency",
       "refs": [
         "E4"
       ],
@@ -345,8 +354,18 @@
       "tool": true
     },
     {
+      "stage": "Investigate",
+      "action": "Open after cross-check · Data quality",
+      "refs": [
+        "E4",
+        "E5",
+        "E3"
+      ],
+      "tool": false
+    },
+    {
       "stage": "Diagnose",
-      "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Application defect · Unsupported",
+      "action": "Pipeline scheduling · Supported / Infrastructure · Unsupported / Data quality · Unsupported / API dependency · Unsupported",
       "refs": [
         "E3",
         "E4",
@@ -425,13 +444,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.2",
+    "model": "Relay-Router 3.3",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 21,
-    "elapsedMs": 14.41,
+    "elapsedMs": 17.2,
     "baseReads": 4,
     "replayReads": 16
   },
@@ -513,23 +532,23 @@
     "ref": "E4",
     "leader": "Pipeline scheduling",
     "alternative": "Infrastructure",
-    "margin": 11.806156384996106,
+    "margin": 12.92663111742068,
     "terms": [
       {
         "word": "domain 1",
-        "delta": 10.399322551171302
+        "delta": 11.386169961486319
       },
       {
         "word": "missed",
-        "delta": 0.6699699920811211
+        "delta": 0.7006157499683802
       },
       {
         "word": "stalled",
-        "delta": 0.5891228813185486
+        "delta": 0.5914106787159025
       },
       {
         "word": "scheduler",
-        "delta": 0.0988338372568505
+        "delta": 0.19426097771150383
       }
     ]
   }

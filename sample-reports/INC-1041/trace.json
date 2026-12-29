@@ -54,7 +54,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open after cross-check · Application defect",
+    "action": "Open after cross-check · Application defect, API dependency",
     "refs": [
       "E4",
       "E5",
@@ -64,7 +64,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Data quality · Supported / Application defect · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
+    "action": "Data quality · Supported / Application defect · Unsupported / API dependency · Unsupported / SQL transformation · Unsupported / Infrastructure · Unsupported",
     "refs": [
       "E3",
       "E4",

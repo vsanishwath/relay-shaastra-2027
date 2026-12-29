@@ -14,7 +14,21 @@ An alert says a dashboard is late. Relay follows its dependencies, compares comp
 
 **Start with the billing case.** The finance dashboard is 48 minutes late against a 15-minute target. Select **Investigate demo**, open the source citations, then select **Review plan**. A change in the billing feed explains why the downstream report stopped refreshing.
 
-[Operator handbook](docs/operator.md) · [Alert policies](#priority-or-watch) · [Training results](#classification-results) · [Submission files](#repository-checklist) · [CLI](#cli)
+[Operator handbook](docs/operator.md) · [Alert policies](#alert-policies) · [Training results](#classification-results) · [Submission files](#repository-checklist) · [CLI](#cli)
+
+## Run a live pipeline in one command
+
+With Node.js 24 installed, run this from the extracted project.
+
+~~~sh
+node live-demo.js
+~~~
+
+Open [Incident stream on this machine](http://127.0.0.1:4182/#stream) and choose **Connect live SQLite**. A separate producer samples actual free memory every two seconds. On batch four and every fifteenth batch after that, it deliberately sends a text value to an integer column. SQLite rejects the measurement. Watch the batch number, open the review, inspect the database error and compare it with the schema and producer change. Stop at human review.
+
+![Measured live memory and the controlled schema failure](docs/live.png)
+
+The demo process writes only to its own temporary database. Relay opens that database read-only. No mutation endpoint exists. The public GitHub Pages build has no access to this local database. For an existing source, follow the [SQLite adapter guide](docs/live.md). Do not run a second server on the same port.
 
 ## How the investigation works
 
@@ -25,20 +39,21 @@ An alert says a dashboard is late. Relay follows its dependencies, compares comp
 | [![Diagnosis with cited evidence](docs/case.png)](docs/case.png) | [![Remediation and validation panel](docs/plan.png)](docs/plan.png) |
 | Identify the first failing component and test competing explanations. | Inspect the change, affected consumers, risk, validation and rollback. |
 
-## Priority or Watch?
+## Alert policies
 
 [Open the real AWS replay](https://vsanishwath.github.io/relay-shaastra-2027/dist/index.html#replay) and select **EC2 network**. Change the alert policy. Watch shows two alerts. Priority keeps the one that matches the labeled window. No reference labels enter scoring.
 
 ![Precision, recall and extra alerts on 30 real series](docs/policies.svg)
 
-**The live numeric detector uses Priority.** It waits for 288 prior readings, then checks each candidate against up to 4,096 historical measurements. Watch is available in replay. It preserves the broader 3.1 detector with a 96-reading warm-up. Both modes wait 120 readings between alerts. Keep independent SLA checks active. In the known-cause subset, Priority detected only 4/19 events versus 17/19 for Watch.
+**Priority is the default.** It uses up to 32,768 previous values and checks recent activity over 4,096 readings. Select **Strict** before connecting to SQLite for fewer extra alerts. Both need 288 readings. **Watch** in replay uses the broader detector with a 96-reading warm-up. All policies have a 120-reading cooldown. Known-cause recall is just 6/19 with Priority and Strict versus 17/19 with Watch. Keep independent SLA checks.
 
 | Archived telemetry | Detected | Extra alerts | Precision | Recall | Event F1 |
 |---|---:|---:|---:|---:|---:|
 | AWS · Watch | 6/6 | 3 | 66.7% | 100% | 0.800 |
-| AWS · Priority | 6/6 | 2 | 75.0% | 100% | 0.857 |
+| AWS · Priority or Strict | 6/6 | 2 | 75.0% | 100% | 0.857 |
 | Other 30 series · Watch | 72/80 | 487 | 12.9% | 90.0% | 0.225 |
-| Other 30 series · Priority | 50/80 | 54 | 48.1% | 62.5% | 0.543 |
+| Other 30 series · Priority | 50/80 | 33 | 60.2% | 62.5% | 0.613 |
+| Other 30 series · Strict | 44/80 | 16 | 73.3% | 55.0% | 0.629 |
 
 The policy was developed using these benchmarks. Precision counts matched windows divided by all emitted alerts. Duplicate alerts count against precision. A missed window counts against recall.
 
@@ -53,21 +68,22 @@ The policy was developed using these benchmarks. Precision counts matched window
 
 ## Classification results
 
-The CPU classifier uses 737 training examples, including 557 derived from public reports and issue titles. Its task is to categorize a written explanation. End-to-end diagnosis also needs the correct upstream component, timing, independent evidence and safe abstention.
+The CPU classifier uses 848 training examples, including 668 derived from public reports and issue titles. Its task is to categorize a written explanation. End-to-end diagnosis also needs the correct upstream component, timing, independent evidence and safe abstention.
 
-| Dataset | Relay 3.1 | Relay 3.2 |
+| Dataset | Relay 3.2 | Relay 3.3 |
 |---|---:|---:|
-| Original CloudIR reports | 40/50 | **41/50 (82.0%)** |
-| Additional CloudIR audit | 32/43 | **34/43 (79.1%)** |
-| Airflow issue titles | 16/28 | **21/28 (75.0%)** |
-| Later Airflow sample | — | 8/16 (50.0%) |
-| Synthetic vocabulary check | 49/54 | 45/54 |
+| Original CloudIR reports | 41/50 | 41/50 (82.0%) |
+| Additional CloudIR audit | 34/43 | **36/43 (83.7%)** |
+| Airflow issue titles | 21/28 | **25/28 (89.3%)** |
+| Later Airflow sample | 8/16 | 12/16 (75.0%) |
+| New Airflow sample | — | 16/17 (94.1%) |
+| Synthetic vocabulary check | 45/54 | 43/54 |
 
 Labels are provisional. The original comparisons informed revisions. The later sample shows why these percentages cannot predict performance on new incidents. [Methods and failure analysis](docs/validation.md) · [Classifier evidence](ml/scorecard.json) · [Per-series telemetry](ml/detector-report.json)
 
-## Run locally
+## Run locally without a data source
 
-Open [dist/index.html](dist/index.html) from the extracted repository or run this command with Node.js 20+.
+Open [dist/index.html](dist/index.html) from the extracted repository or run this command with Node.js 24.
 
 ~~~sh
 node serve.js
@@ -156,5 +172,5 @@ See [the billing example](examples/INC-1048.json). Keep real imports outside thi
 - [Research and submission guidance](docs/research.md), [design](docs/design.md), [usage](docs/usage.md).
 - src/engine.js owns policy, read order, evidence and package construction. src/books.js contains declarative domain recommendations. src/app.js renders the same package in the browser. src/art.js contains the original illustration.
 - ml/corpus.js contains original synthetic training, validation and test text. ml/train.js reproduces the synthetic baseline. ml/train-real.js trains text baselines and builds the history index. ml/fit-router.py trains the current router. ml/train-metrics.py fits the detector. ml/scorecard.json and ml/detector-report.json record the results. ml/demo.js regenerates only the demo inputs. Do not replace those files with private data.
-- The application uses snapshots or an input stream. No organizer endpoint, credentials or evaluation schema was supplied. There is no native cloud integration, authenticated review service, automatic remediation or guarantee of secret detection. Treat any inferred cause as a hypothesis for verification.
+- The application uses read-only SQLite, snapshots or an input stream. No organizer endpoint, credentials or evaluation schema was supplied. There is no native cloud integration, authenticated review service, automatic remediation or guarantee of secret detection. Treat any inferred cause as a hypothesis for verification.
 - Original prototype created with AI assistance. Disclose tool use and verify organizer rules before submission. The application uses original implementation code and locally fitted weights. The four replay series derive from NAB. CloudIR-Bench attribution and data transformations appear in docs/validation.md. No open-source license for team work has been chosen.

@@ -1,11 +1,11 @@
 const {investigate}=require('./engine')
-function intake(onSnapshot){
+function intake(onSnapshot,strict=false){
  const metricMonitor=require('./monitor')
- let edges=[],events=[],monitor=metricMonitor()
+ let edges=[],events=[],monitor=metricMonitor(strict)
  return function consume(frame){
    if(frame.kind==='lineage'){
      if(!Array.isArray(frame.edges)||frame.edges.length>300)throw Error('Invalid lineage')
-     edges=frame.edges;events=[];monitor=metricMonitor();return
+     edges=frame.edges;events=[];monitor=metricMonitor(strict);return
    }
    if(frame.kind==='event'){
      const e=monitor({...frame.event})

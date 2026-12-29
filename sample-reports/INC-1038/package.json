@@ -36,6 +36,15 @@
     "missing": [],
     "hypotheses": [
       {
+        "name": "GCP service",
+        "status": "Unsupported",
+        "refs": [],
+        "check": [
+          "metric",
+          "config"
+        ]
+      },
+      {
         "name": "Pipeline scheduling",
         "status": "Unsupported",
         "refs": [],
@@ -51,15 +60,6 @@
         "check": [
           "config",
           "log"
-        ]
-      },
-      {
-        "name": "Schema drift",
-        "status": "Unsupported",
-        "refs": [],
-        "check": [
-          "schema",
-          "code"
         ]
       }
     ]
@@ -168,7 +168,7 @@
     },
     {
       "stage": "Investigate",
-      "action": "Open candidates · Pipeline scheduling, Access & connectivity, Schema drift",
+      "action": "Open candidates · GCP service, Pipeline scheduling, Access & connectivity",
       "refs": [
         "S1"
       ],
@@ -194,7 +194,7 @@
     },
     {
       "stage": "Diagnose",
-      "action": "Pipeline scheduling · Unsupported / Access & connectivity · Unsupported / Schema drift · Unsupported",
+      "action": "GCP service · Unsupported / Pipeline scheduling · Unsupported / Access & connectivity · Unsupported",
       "refs": [],
       "tool": false
     },
@@ -232,13 +232,13 @@
     }
   ],
   "usage": {
-    "model": "Relay-Router 3.2",
+    "model": "Relay-Router 3.3",
     "kind": "Logistic",
     "seed": 2701,
     "tokens": 0,
     "externalServices": [],
     "toolCalls": 5,
-    "elapsedMs": 27.08,
+    "elapsedMs": 9.81,
     "baseReads": 4,
     "replayReads": 0
   },

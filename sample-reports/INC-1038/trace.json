@@ -19,7 +19,7 @@
   },
   {
     "stage": "Investigate",
-    "action": "Open candidates · Pipeline scheduling, Access & connectivity, Schema drift",
+    "action": "Open candidates · GCP service, Pipeline scheduling, Access & connectivity",
     "refs": [
       "S1"
     ],
@@ -45,7 +45,7 @@
   },
   {
     "stage": "Diagnose",
-    "action": "Pipeline scheduling · Unsupported / Access & connectivity · Unsupported / Schema drift · Unsupported",
+    "action": "GCP service · Unsupported / Pipeline scheduling · Unsupported / Access & connectivity · Unsupported",
     "refs": [],
     "tool": false
   },

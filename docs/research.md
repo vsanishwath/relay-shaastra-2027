@@ -14,7 +14,7 @@ The supplied Level 2 form requests three links. The repository contains code, th
 | Brief | Demonstrable behavior | Remaining exposure |
 |---|---|---|
 | Detection | Bundles or streamed events, numerical thresholds, SLA check and related alerts | Requires normalized event states and business metadata. Grouping can merge unrelated alerts on a shared branch. |
-| Investigation | Source reads, competing domains, time window, graph walk, history and change records | No live GCP endpoint. Historical notes inform the reviewer and never vote. |
+| Investigation | Source reads, competing domains, time window, graph walk, history and change records | Read-only SQLite integration, no live GCP endpoint. Historical notes inform the reviewer and never vote. |
 | Diagnosis | A quoted cause with references, first failure, confidence and explicit gaps | A plausible chronological path cannot prove causality. Multiple faults can lead to abstention. |
 | Advice | Domain-specific plan, observed change, target when available, impact, validation and rollback | Proposed text only. Git verification checks selected lines and cannot establish deployment. |
 | Approval | One-screen summary, clickable evidence, JSON, HTML and trace. Three terminal choices. | Local session only. The tool cannot execute a fix even after approval. |
@@ -55,7 +55,7 @@ The table is an investigation plan. The current classifier ranks domains and the
 
 ## Model evidence and test plan
 
-The 3.2 router classified 41/50 original CloudIR reports, 34/43 additional reports and 21/28 Airflow titles. Performance on a later Airflow sample was 8/16. Priority matched six AWS windows with two extra alerts. On other families, priority reduced extra alerts from 487 to 54 but detected 22 fewer windows. See [usage](usage.md) and [validation](validation.md). No organizer score is available.
+The 3.3 router matched 41/50 original CloudIR reports, 36/43 audit reports and 25/28 Airflow titles. Two later Airflow samples scored 12/16 and 16/17. On 30 additional series, Priority detected 50/80 windows with 33 extras. Strict detected 44/80 with 16 extras. See [live setup](live.md), [usage](usage.md) and [validation](validation.md). No organizer score is available.
 
 For a blind evaluation, split by incident family, service and time before tuning. Hold out entire organizations or generators where possible. Compare against a latest-error baseline and an earliest-error baseline on the same incidents. Separately report incident precision and recall, macro F1 by domain, first-component accuracy, unsupported claim rate, severity agreement and median and p95 elapsed time. Report how many cases received a diagnosis and accuracy among those cases together. Record unsafe actions, leaked secrets, unresolved citations and approval bypasses as separate counts. Never hide abstentions inside accuracy.
 

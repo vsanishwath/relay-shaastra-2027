@@ -6,23 +6,23 @@
   &quot;ref&quot;: &quot;E4&quot;,
   &quot;leader&quot;: &quot;API dependency&quot;,
   &quot;alternative&quot;: &quot;GCP service&quot;,
-  &quot;margin&quot;: 5.310215551847596,
+  &quot;margin&quot;: 5.637248188229617,
   &quot;terms&quot;: [
     {
       &quot;word&quot;: &quot;domain 7&quot;,
-      &quot;delta&quot;: 4.654313598333802
+      &quot;delta&quot;: 5.108941488366321
     },
     {
       &quot;word&quot;: &quot;retry&quot;,
-      &quot;delta&quot;: 0.8166511643027946
+      &quot;delta&quot;: 0.6672298012278199
     },
     {
       &quot;word&quot;: &quot;http&quot;,
-      &quot;delta&quot;: 0.2012929280634045
+      &quot;delta&quot;: 0.1525180020705713
     },
     {
       &quot;word&quot;: &quot;429&quot;,
-      &quot;delta&quot;: 0.15177555990408723
+      &quot;delta&quot;: 0.07816380586777126
     }
   ]
 }</pre></div></div><div class="entry"><b>First failure</b><div>Carrier client<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Signals</b><div><a class="ref" href="#S1">S1</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Observed path</b><div>Carrier client<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> → Tracking jobs<a class="ref" href="#E6">E6</a> → Shipment API<a class="ref" href="#E8">E8</a> <a class="ref" href="#S1">S1</a></div></div><div class="entry"><b>At risk</b><div>Tracking jobs, Shipment API, Audit export</div></div><div class="entry"><b>API dependency</b><div>Supported · log, metric<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>GCP service</b><div>Unsupported · metric, config</div></div><div class="entry"><b>Infrastructure</b><div>Unsupported · config, metric</div></div></section><section class="panel detail"><h3>Remediation review</h3><div class="entry"><b>Disposition</b><div>Hold for evidence</div></div><div class="entry"><b>Risk level</b><div>High</div></div><div class="entry"><b>Prior value for comparison</b><div><pre>{
@@ -319,13 +319,13 @@
     &quot;score&quot;: 0.10814761408717503
   }
 ]</pre></section><section class="panel detail"><h3>Trace and usage</h3><pre>{
-  &quot;model&quot;: &quot;Relay-Router 3.2&quot;,
+  &quot;model&quot;: &quot;Relay-Router 3.3&quot;,
   &quot;kind&quot;: &quot;Logistic&quot;,
   &quot;seed&quot;: 2701,
   &quot;tokens&quot;: 0,
   &quot;externalServices&quot;: [],
   &quot;toolCalls&quot;: 21,
-  &quot;elapsedMs&quot;: 14.22,
+  &quot;elapsedMs&quot;: 14.98,
   &quot;baseReads&quot;: 4,
   &quot;replayReads&quot;: 16
 }</pre><div class="entry"><b>Observe</b><div>Read signal and dependency graph<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a></div></div><div class="entry"><b>Detect</b><div>Read alert, metric, run, log<a class="ref" href="#E2">E2</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E6">E6</a> <a class="ref" href="#E7">E7</a> <a class="ref" href="#E8">E8</a> <a class="ref" href="#E9">E9</a></div></div><div class="entry"><b>Investigate</b><div>Open candidates · API dependency, GCP service, Infrastructure<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Investigate</b><div>Read change<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Investigate</b><div>Loop 1 · Cross-check other sources and search for competing explanations</div></div><div class="entry"><b>Investigate</b><div>Read history, code, config, data, schema<a class="ref" href="#E1">E1</a></div></div><div class="entry"><b>Diagnose</b><div>API dependency · Supported / GCP service · Unsupported / Infrastructure · Unsupported<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a></div></div><div class="entry"><b>Investigate</b><div>Compare with training history · 3 contextual matches. No votes added.</div></div><div class="entry"><b>Sensitivity</b><div>Exclude change · API dependency · Moderate confidence · 4 reads<a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude log · API dependency · Moderate confidence · 4 reads<a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude metric · API dependency · Moderate confidence · 4 reads<a class="ref" href="#E5">E5</a> <a class="ref" href="#E8">E8</a></div></div><div class="entry"><b>Sensitivity</b><div>Exclude change + log · Undetermined · Low confidence · 4 reads<a class="ref" href="#E3">E3</a> <a class="ref" href="#E4">E4</a></div></div><div class="entry"><b>Recommend</b><div>Proposed · not applied<a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Validate</b><div>Check evidence, proposed target and dependency impact. Replay Failed · 3 sample(s). Hold for evidence<a class="ref" href="#S1">S1</a> <a class="ref" href="#G1">G1</a> <a class="ref" href="#E4">E4</a> <a class="ref" href="#E5">E5</a> <a class="ref" href="#E3">E3</a></div></div><div class="entry"><b>Review</b><div>Awaiting engineer decision. No execution capability.</div></div></section></main></html>

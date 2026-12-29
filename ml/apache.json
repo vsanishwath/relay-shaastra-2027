@@ -1,0 +1,2203 @@
+[
+ {
+  "repo": "beam",
+  "id": 21334,
+  "date": "2022-06-04",
+  "terms": [
+   "beam",
+   "big",
+   "direct",
+   "does",
+   "io",
+   "java",
+   "query",
+   "read",
+   "schema",
+   "support",
+   "work"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 20936,
+  "date": "2022-06-04",
+  "terms": [
+   "api",
+   "big",
+   "exception",
+   "found",
+   "null",
+   "pointer",
+   "query",
+   "read",
+   "source",
+   "storage",
+   "table",
+   "throws"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 21027,
+  "date": "2022-06-04",
+  "terms": [
+   "big",
+   "exception",
+   "null",
+   "pointer",
+   "query",
+   "streaming"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 21399,
+  "date": "2022-06-04",
+  "terms": [
+   "big",
+   "dataflow",
+   "exceptionat",
+   "null",
+   "pointer",
+   "pub",
+   "query",
+   "sub"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 18729,
+  "date": "2022-06-03",
+  "terms": [
+   "better",
+   "big",
+   "errors",
+   "expose",
+   "query",
+   "quota",
+   "users"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 20632,
+  "date": "2022-06-04",
+  "terms": [
+   "base",
+   "big",
+   "error",
+   "global",
+   "interval",
+   "query",
+   "raises",
+   "type",
+   "window",
+   "writing"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 20439,
+  "date": "2022-06-04",
+  "terms": [
+   "big",
+   "containers",
+   "containing",
+   "decimal",
+   "fails",
+   "nested",
+   "query",
+   "writing"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 18829,
+  "date": "2022-06-03",
+  "terms": [
+   "190",
+   "big",
+   "fails",
+   "python",
+   "query",
+   "source",
+   "timestamps",
+   "year"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 20538,
+  "date": "2022-06-04",
+  "terms": [
+   "bigquery",
+   "cause",
+   "dataflow",
+   "fail",
+   "job",
+   "messages",
+   "warning"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 22073,
+  "date": "2022-06-28",
+  "terms": [
+   "bigquery",
+   "bug",
+   "date",
+   "doesn",
+   "golang",
+   "null",
+   "sdk",
+   "work"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 21011,
+  "date": "2022-06-04",
+  "terms": [
+   "big",
+   "file",
+   "loads",
+   "query",
+   "streaming",
+   "working"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 18997,
+  "date": "2022-06-03",
+  "terms": [
+   "big",
+   "failed",
+   "many",
+   "query",
+   "retries",
+   "table",
+   "too",
+   "write"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 21893,
+  "date": "2022-06-15",
+  "terms": [
+   "api",
+   "big",
+   "bug",
+   "does",
+   "implementation",
+   "partitioning",
+   "query",
+   "storage",
+   "support",
+   "table",
+   "write"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 18680,
+  "date": "2022-06-03",
+  "terms": [
+   "big",
+   "creation",
+   "decorator",
+   "destination",
+   "fails",
+   "partition",
+   "partitioned",
+   "query",
+   "table",
+   "write"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 19442,
+  "date": "2022-06-04",
+  "terms": [
+   "beam",
+   "big",
+   "consider",
+   "does",
+   "getting",
+   "location",
+   "processing",
+   "query",
+   "results"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 19340,
+  "date": "2022-06-03",
+  "terms": [
+   "big",
+   "exception",
+   "field",
+   "null",
+   "pointer",
+   "query",
+   "read",
+   "table",
+   "there",
+   "value"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 19998,
+  "date": "2022-06-04",
+  "terms": [
+   "api",
+   "beam",
+   "big",
+   "cast",
+   "class",
+   "dataflow",
+   "exception",
+   "experiment",
+   "fails",
+   "fn",
+   "io",
+   "java",
+   "lang",
+   "query",
+   "runner"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "beam",
+  "id": 21112,
+  "date": "2022-06-04",
+  "terms": [
+   "big",
+   "cloud",
+   "dataflow",
+   "error",
+   "exception",
+   "message",
+   "pub",
+   "query",
+   "send",
+   "socket",
+   "sslexception",
+   "sub",
+   "trying",
+   "while"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13711,
+  "date": "2021-01-16",
+  "terms": [
+   "airflow",
+   "db",
+   "error",
+   "init",
+   "len",
+   "map",
+   "object",
+   "running",
+   "type"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13739,
+  "date": "2021-01-18",
+  "terms": [
+   "api",
+   "dag",
+   "fails",
+   "forbidden",
+   "rest",
+   "run",
+   "stable",
+   "trigger",
+   "via"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13744,
+  "date": "2021-01-18",
+  "terms": [
+   "api",
+   "connection",
+   "doesn",
+   "endpoint",
+   "extra",
+   "field",
+   "response",
+   "rest",
+   "return"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13799,
+  "date": "2021-01-20",
+  "terms": [
+   "between",
+   "crashes",
+   "dags",
+   "error",
+   "instances",
+   "int",
+   "none",
+   "scheduler",
+   "some",
+   "supported",
+   "type",
+   "unpausing"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13843,
+  "date": "2021-01-22",
+  "terms": [
+   "api",
+   "exception",
+   "found",
+   "get",
+   "logs",
+   "task"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13891,
+  "date": "2021-01-25",
+  "terms": [
+   "dag",
+   "don",
+   "granular",
+   "intended",
+   "permissions",
+   "rbac",
+   "work"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13916,
+  "date": "2021-01-26",
+  "terms": [
+   "aks",
+   "econnreset",
+   "error",
+   "executor",
+   "kubernetes",
+   "scheduler",
+   "using"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13917,
+  "date": "2021-01-26",
+  "terms": [
+   "deleted",
+   "executor",
+   "kubernetes",
+   "pod"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13918,
+  "date": "2021-01-26",
+  "terms": [
+   "file",
+   "kubernetes",
+   "metadata",
+   "name",
+   "operator",
+   "pod",
+   "template",
+   "wrong"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13925,
+  "date": "2021-01-27",
+  "terms": [
+   "ari",
+   "backend",
+   "duplicate",
+   "entry",
+   "flow",
+   "my",
+   "sql"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 13989,
+  "date": "2021-01-30",
+  "terms": [
+   "attribute",
+   "error",
+   "object",
+   "operator",
+   "telegram",
+   "text"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14063,
+  "date": "2021-02-04",
+  "terms": [
+   "attribute",
+   "celery",
+   "error",
+   "executor",
+   "local",
+   "locals",
+   "macos",
+   "object",
+   "pickle",
+   "python",
+   "reset",
+   "signals",
+   "tasks",
+   "trigger"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14075,
+  "date": "2021-02-04",
+  "terms": [
+   "360",
+   "correct",
+   "display",
+   "does",
+   "download",
+   "gcsoperator",
+   "google",
+   "hook",
+   "media",
+   "name",
+   "pass",
+   "resource",
+   "sdfto",
+   "video"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14089,
+  "date": "2021-02-05",
+  "terms": [
+   "acquiring",
+   "executor",
+   "keeps",
+   "kubernetes",
+   "log",
+   "logging",
+   "remote",
+   "send",
+   "task",
+   "waiting",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14100,
+  "date": "2021-02-05",
+  "terms": [
+   "airflow",
+   "celery",
+   "connect",
+   "doesn",
+   "redis",
+   "want",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14136,
+  "date": "2021-02-08",
+  "terms": [
+   "dag",
+   "found",
+   "serialized",
+   "table"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14159,
+  "date": "2021-02-09",
+  "terms": [
+   "airflow",
+   "conf",
+   "crashes",
+   "dag",
+   "oversized",
+   "post",
+   "request",
+   "run",
+   "triggered"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14162,
+  "date": "2021-02-10",
+  "terms": [
+   "api",
+   "attribute",
+   "crashes",
+   "error",
+   "etl",
+   "example",
+   "local",
+   "object",
+   "pickle",
+   "taskflow",
+   "tutorial"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 14167,
+  "date": "2021-02-10",
+  "terms": [
+   "kubernetes",
+   "names",
+   "operator",
+   "pod",
+   "pods",
+   "unique"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15077,
+  "date": "2021-03-29",
+  "terms": [
+   "end",
+   "executor",
+   "kubernetes",
+   "pod",
+   "queued",
+   "reschedule",
+   "state",
+   "stuck",
+   "task",
+   "up"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15088,
+  "date": "2021-03-30",
+  "terms": [
+   "big",
+   "data",
+   "gcp",
+   "issue",
+   "query",
+   "run",
+   "transfer"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15136,
+  "date": "2021-04-01",
+  "terms": [
+   "authentication",
+   "curl",
+   "fails",
+   "hidden",
+   "if",
+   "rest",
+   "ui",
+   "value",
+   "variable"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15149,
+  "date": "2021-04-02",
+  "terms": [
+   "because",
+   "creating",
+   "delete",
+   "does",
+   "errors",
+   "executor",
+   "kubernetes",
+   "mount",
+   "pods",
+   "stuck",
+   "volume"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15150,
+  "date": "2021-04-02",
+  "terms": [
+   "constraint",
+   "dag",
+   "date",
+   "duplicate",
+   "execution",
+   "id",
+   "key",
+   "run",
+   "triggering",
+   "unique",
+   "value",
+   "violates"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15160,
+  "date": "2021-04-02",
+  "terms": [
+   "airflow",
+   "back",
+   "crash",
+   "init",
+   "loop",
+   "off",
+   "restart"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15218,
+  "date": "2021-04-05",
+  "terms": [
+   "pending",
+   "pod",
+   "queued",
+   "state",
+   "stuck",
+   "task"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15234,
+  "date": "2021-04-06",
+  "terms": [
+   "404",
+   "dag",
+   "failure",
+   "link",
+   "mark",
+   "produces",
+   "success"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15244,
+  "date": "2021-04-07",
+  "terms": [
+   "crash",
+   "individually",
+   "looking",
+   "tasks",
+   "triggered"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15303,
+  "date": "2021-04-09",
+  "terms": [
+   "crash",
+   "failling",
+   "launch",
+   "webserver",
+   "without"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15340,
+  "date": "2021-04-13",
+  "terms": [
+   "airflow",
+   "error",
+   "file",
+   "get",
+   "helm",
+   "install",
+   "line",
+   "migrations",
+   "module",
+   "namespace",
+   "seconds",
+   "still",
+   "string",
+   "there",
+   "timeout",
+   "unapplied"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15354,
+  "date": "2021-04-13",
+  "terms": [
+   "attribute",
+   "base",
+   "class",
+   "dag",
+   "decl",
+   "deletion",
+   "error",
+   "object",
+   "registry",
+   "type"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15381,
+  "date": "2021-04-15",
+  "terms": [
+   "crashes",
+   "dag",
+   "delete"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15405,
+  "date": "2021-04-16",
+  "terms": [
+   "access",
+   "auth",
+   "custom",
+   "denied",
+   "list",
+   "model",
+   "oauth",
+   "user",
+   "view"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15455,
+  "date": "2021-04-20",
+  "terms": [
+   "error",
+   "json",
+   "object",
+   "requirements",
+   "resource",
+   "serializable",
+   "type"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15456,
+  "date": "2021-04-20",
+  "terms": [
+   "404",
+   "delete",
+   "fails",
+   "found",
+   "kubernetes",
+   "operator",
+   "pod",
+   "raises",
+   "true"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 15542,
+  "date": "2021-04-27",
+  "terms": [
+   "airflow",
+   "dag",
+   "executor",
+   "kubernetes",
+   "running",
+   "status",
+   "stuck"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16472,
+  "date": "2021-06-16",
+  "terms": [
+   "because",
+   "failed",
+   "fetch",
+   "file",
+   "log",
+   "right",
+   "search",
+   "webserver",
+   "worker"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16478,
+  "date": "2021-06-16",
+  "terms": [
+   "failed",
+   "fetch",
+   "file",
+   "log",
+   "protocol",
+   "unsupported",
+   "url",
+   "worker"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16505,
+  "date": "2021-06-17",
+  "terms": [
+   "does",
+   "timeout",
+   "webserver",
+   "why",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16551,
+  "date": "2021-06-20",
+  "terms": [
+   "attribute",
+   "datetime",
+   "error",
+   "name",
+   "object",
+   "timezone"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16578,
+  "date": "2021-06-22",
+  "terms": [
+   "big",
+   "gcsto",
+   "operator",
+   "query",
+   "truncate",
+   "working",
+   "write"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16590,
+  "date": "2021-06-22",
+  "terms": [
+   "api",
+   "core",
+   "exceptions",
+   "gcp",
+   "google",
+   "manager",
+   "none",
+   "removed",
+   "secret",
+   "snowflake",
+   "stream",
+   "unknown"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16611,
+  "date": "2021-06-23",
+  "terms": [
+   "apps",
+   "causing",
+   "issues",
+   "name",
+   "period",
+   "pod",
+   "some"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16613,
+  "date": "2021-06-23",
+  "terms": [
+   "dag",
+   "date",
+   "exception",
+   "if",
+   "invalid",
+   "start",
+   "timezone"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16625,
+  "date": "2021-06-24",
+  "terms": [
+   "fails",
+   "pod",
+   "retried",
+   "start",
+   "task",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 16703,
+  "date": "2021-06-29",
+  "terms": [
+   "build",
+   "crash",
+   "memory",
+   "silently",
+   "up",
+   "workers"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22034,
+  "date": "2022-03-07",
+  "terms": [
+   "big",
+   "dataset",
+   "error",
+   "gcsoperator",
+   "id",
+   "invalid",
+   "query"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22059,
+  "date": "2022-03-07",
+  "terms": [
+   "bag",
+   "dag",
+   "import",
+   "retrieving",
+   "timeout",
+   "variable",
+   "while"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22318,
+  "date": "2022-03-16",
+  "terms": [
+   "kubernetes",
+   "operator",
+   "pod",
+   "running",
+   "sidecar",
+   "stuck",
+   "xcom"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22358,
+  "date": "2022-03-18",
+  "terms": [
+   "api",
+   "case",
+   "client",
+   "error",
+   "generated",
+   "have",
+   "interval",
+   "nullable",
+   "open",
+   "otherwise",
+   "schedule",
+   "schema",
+   "should",
+   "specs",
+   "throw",
+   "true",
+   "will"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22504,
+  "date": "2022-03-24",
+  "terms": [
+   "connections",
+   "creating",
+   "executors",
+   "kubernetes",
+   "random",
+   "timeouts"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22528,
+  "date": "2022-03-25",
+  "terms": [
+   "airflow",
+   "causing",
+   "failed",
+   "got",
+   "jobs",
+   "marked",
+   "pod",
+   "terminated",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22529,
+  "date": "2022-03-25",
+  "terms": [
+   "airflow",
+   "cmd",
+   "config",
+   "file",
+   "picking",
+   "up",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 22560,
+  "date": "2022-03-27",
+  "terms": [
+   "authentication",
+   "client",
+   "does",
+   "exec",
+   "executor",
+   "kubernetes",
+   "work"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24535,
+  "date": "2022-06-17",
+  "terms": [
+   "big",
+   "broken",
+   "insert",
+   "job",
+   "jobs",
+   "kinds",
+   "operator",
+   "query",
+   "some"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24538,
+  "date": "2022-06-18",
+  "terms": [
+   "airflow",
+   "celery",
+   "continuously",
+   "executor",
+   "kubernetes",
+   "restarts",
+   "scheduler",
+   "using"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24553,
+  "date": "2022-06-20",
+  "terms": [
+   "dag",
+   "delete",
+   "timout",
+   "ui",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24653,
+  "date": "2022-06-25",
+  "terms": [
+   "causes",
+   "dag",
+   "due",
+   "error",
+   "extra",
+   "iterable",
+   "links",
+   "mapped",
+   "object",
+   "operator",
+   "property",
+   "run",
+   "serialization",
+   "trigger"
+  ],
+  "y": 1,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24669,
+  "date": "2022-06-26",
+  "terms": [
+   "breaks",
+   "kubernetes",
+   "operator",
+   "partial",
+   "pod",
+   "resources",
+   "setting",
+   "used"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24687,
+  "date": "2022-06-27",
+  "terms": [
+   "dag",
+   "error",
+   "file",
+   "gets",
+   "os",
+   "permission",
+   "running",
+   "scheduler",
+   "stat"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24701,
+  "date": "2022-06-28",
+  "terms": [
+   "confusing",
+   "dag",
+   "duplicate",
+   "error",
+   "ids",
+   "lead",
+   "outcome",
+   "rather",
+   "than"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24729,
+  "date": "2022-06-29",
+  "terms": [
+   "big",
+   "error",
+   "failing",
+   "found",
+   "job",
+   "operator",
+   "query"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24746,
+  "date": "2022-06-30",
+  "terms": [
+   "dag",
+   "deleting",
+   "or",
+   "run",
+   "timeout",
+   "ui"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24752,
+  "date": "2022-06-30",
+  "terms": [
+   "ads",
+   "airflow",
+   "conflict",
+   "dependencies",
+   "gcs",
+   "google",
+   "providers",
+   "sensor"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24755,
+  "date": "2022-06-30",
+  "terms": [
+   "celery",
+   "does",
+   "ipv",
+   "log",
+   "only",
+   "server",
+   "setup",
+   "work",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24773,
+  "date": "2022-07-01",
+  "terms": [
+   "access",
+   "aws",
+   "denied",
+   "exception",
+   "manager",
+   "secret",
+   "valid"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24833,
+  "date": "2022-07-04",
+  "terms": [
+   "airflow",
+   "github",
+   "issue",
+   "oauth",
+   "sso"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24854,
+  "date": "2022-07-05",
+  "terms": [
+   "bug",
+   "died",
+   "grid",
+   "gunicorn",
+   "issues",
+   "report",
+   "view",
+   "webserver",
+   "worker"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24876,
+  "date": "2022-07-06",
+  "terms": [
+   "ascii",
+   "bad",
+   "big",
+   "character",
+   "encountered",
+   "error",
+   "gcsto",
+   "operator",
+   "query"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24909,
+  "date": "2022-07-08",
+  "terms": [
+   "airflow",
+   "back",
+   "deadlock",
+   "exception",
+   "rolled",
+   "scheduler",
+   "transaction"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 24946,
+  "date": "2022-07-10",
+  "terms": [
+   "airflow",
+   "ecs",
+   "exception",
+   "invalid",
+   "operator",
+   "signature"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25021,
+  "date": "2022-07-13",
+  "terms": [
+   "kubernetes",
+   "orphaned",
+   "resetting",
+   "scheduler",
+   "startup",
+   "tasks"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25060,
+  "date": "2022-07-14",
+  "terms": [
+   "airflow",
+   "constraint",
+   "crashes",
+   "due",
+   "duplicate",
+   "instance",
+   "key",
+   "pkey",
+   "scheduler",
+   "task",
+   "unique",
+   "value",
+   "violates"
+  ],
+  "y": 7,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25117,
+  "date": "2022-07-18",
+  "terms": [
+   "crash",
+   "dag",
+   "delete",
+   "schduler",
+   "ui"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25734,
+  "date": "2022-08-16",
+  "terms": [
+   "api",
+   "permission",
+   "remove",
+   "role",
+   "using"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25750,
+  "date": "2022-08-17",
+  "terms": [
+   "airflow",
+   "db",
+   "delete",
+   "exceeded",
+   "lock",
+   "metadata",
+   "table",
+   "timeout",
+   "wait",
+   "xcom"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25765,
+  "date": "2022-08-17",
+  "terms": [
+   "dag",
+   "deadlock",
+   "loop",
+   "run",
+   "scheduler",
+   "updating"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 25964,
+  "date": "2022-08-25",
+  "terms": [
+   "callback",
+   "does",
+   "exception",
+   "failure",
+   "full",
+   "object",
+   "pass"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26044,
+  "date": "2022-08-29",
+  "terms": [
+   "backfill",
+   "dagrun",
+   "deadlocked",
+   "evaluated",
+   "mistakenly"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26095,
+  "date": "2022-08-31",
+  "terms": [
+   "big",
+   "creative",
+   "exception",
+   "hook",
+   "leads",
+   "query",
+   "use"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26101,
+  "date": "2022-09-01",
+  "terms": [
+   "config",
+   "encoding",
+   "executor",
+   "filled",
+   "invalid",
+   "kubernetes",
+   "override",
+   "pod",
+   "var"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26107,
+  "date": "2022-09-01",
+  "terms": [
+   "airflow",
+   "amazon",
+   "aws",
+   "backend",
+   "crashes",
+   "manager",
+   "providers",
+   "secrets"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26136,
+  "date": "2022-09-02",
+  "terms": [
+   "ads",
+   "attributes",
+   "gcs",
+   "google",
+   "handling",
+   "operator",
+   "parameter",
+   "properly",
+   "string",
+   "type"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26201,
+  "date": "2022-09-07",
+  "terms": [
+   "access",
+   "airflow",
+   "logs",
+   "node",
+   "ui",
+   "unable",
+   "webserver",
+   "worker"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26237,
+  "date": "2022-09-08",
+  "terms": [
+   "airflow",
+   "caused",
+   "deadlock",
+   "query",
+   "statistics"
+  ],
+  "y": 2,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26238,
+  "date": "2022-09-08",
+  "terms": [
+   "attribute",
+   "bug",
+   "error",
+   "google",
+   "object",
+   "provider",
+   "str",
+   "version"
+  ],
+  "y": 8,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26248,
+  "date": "2022-09-08",
+  "terms": [
+   "base",
+   "dates",
+   "fails",
+   "format",
+   "gcsoperator",
+   "json",
+   "parquet",
+   "sqlto",
+   "write"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26280,
+  "date": "2022-09-09",
+  "terms": [
+   "404",
+   "airflow",
+   "chart",
+   "found",
+   "helm",
+   "ingress"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26283,
+  "date": "2022-09-09",
+  "terms": [
+   "big",
+   "gcsto",
+   "id",
+   "key",
+   "max",
+   "operator",
+   "query",
+   "written",
+   "xcom"
+  ],
+  "y": 3,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26375,
+  "date": "2022-09-13",
+  "terms": [
+   "airflow",
+   "api",
+   "custom",
+   "endpoints",
+   "error",
+   "http",
+   "incorrect",
+   "response",
+   "rest",
+   "returns",
+   "webserver"
+  ],
+  "y": 6,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26379,
+  "date": "2022-09-14",
+  "terms": [
+   "credential",
+   "expires",
+   "kubernetes",
+   "min",
+   "sensor",
+   "spark"
+  ],
+  "y": 4,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26394,
+  "date": "2022-09-14",
+  "terms": [
+   "airflow",
+   "could",
+   "executor",
+   "kubernetes",
+   "queue",
+   "task"
+  ],
+  "y": 5,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 26397,
+  "date": "2022-09-14",
+  "terms": [
+   "active",
+   "dag",
+   "deadlock",
+   "duration",
+   "greater",
+   "interval",
+   "max",
+   "runs",
+   "schedule",
+   "then"
+  ],
+  "y": 0,
+  "split": "train"
+ },
+ {
+  "repo": "airflow",
+  "id": 33618,
+  "date": "2023-08-22",
+  "terms": [
+   "closed",
+   "connection",
+   "container",
+   "db",
+   "restarted"
+  ],
+  "y": 4,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33630,
+  "date": "2023-08-22",
+  "terms": [
+   "environment",
+   "proxy",
+   "scheduler",
+   "starting",
+   "using",
+   "variables"
+  ],
+  "y": 0,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33635,
+  "date": "2023-08-23",
+  "terms": [
+   "ab",
+   "airflow",
+   "already",
+   "chart",
+   "defined",
+   "deploying",
+   "error",
+   "helm",
+   "issue",
+   "permission",
+   "pod",
+   "python",
+   "role",
+   "sync",
+   "users",
+   "view"
+  ],
+  "y": 5,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33651,
+  "date": "2023-08-23",
+  "terms": [
+   "celery",
+   "db",
+   "executor",
+   "fails",
+   "job",
+   "kubernetes",
+   "migration",
+   "sentry"
+  ],
+  "y": 5,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33692,
+  "date": "2023-08-24",
+  "terms": [
+   "become",
+   "docker",
+   "exceptions",
+   "logs",
+   "mess",
+   "operator",
+   "python",
+   "using"
+  ],
+  "y": 8,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33725,
+  "date": "2023-08-25",
+  "terms": [
+   "scheduled",
+   "stuck",
+   "tasks"
+  ],
+  "y": 0,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33795,
+  "date": "2023-08-27",
+  "terms": [
+   "airflow",
+   "always",
+   "connection",
+   "default",
+   "druid",
+   "fails",
+   "ingest",
+   "test"
+  ],
+  "y": 4,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33887,
+  "date": "2023-08-29",
+  "terms": [
+   "airflow",
+   "attribute",
+   "db",
+   "error",
+   "migrate",
+   "object",
+   "scalars",
+   "session"
+  ],
+  "y": 8,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33896,
+  "date": "2023-08-29",
+  "terms": [
+   "crashes",
+   "daemon",
+   "enabled",
+   "metrics",
+   "mode",
+   "scheduler",
+   "statsd",
+   "triggerer"
+  ],
+  "y": 0,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 33994,
+  "date": "2023-09-01",
+  "terms": [
+   "backfill",
+   "deadlock",
+   "detects",
+   "dynamic",
+   "job",
+   "mapping",
+   "over",
+   "task"
+  ],
+  "y": 0,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34010,
+  "date": "2023-09-01",
+  "terms": [
+   "big",
+   "check",
+   "deferrable",
+   "doesn",
+   "mode",
+   "operator",
+   "pass",
+   "query",
+   "respect",
+   "value"
+  ],
+  "y": 3,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34013,
+  "date": "2023-09-01",
+  "terms": [
+   "able",
+   "celery",
+   "resources",
+   "run",
+   "stale",
+   "task",
+   "workers"
+  ],
+  "y": 5,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34024,
+  "date": "2023-09-01",
+  "terms": [
+   "csrf",
+   "equal",
+   "error",
+   "keycloak",
+   "mismatch",
+   "oauth",
+   "state"
+  ],
+  "y": 4,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34092,
+  "date": "2023-09-05",
+  "terms": [
+   "clear",
+   "delete",
+   "instances",
+   "permission",
+   "required",
+   "task"
+  ],
+  "y": 4,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34117,
+  "date": "2023-09-05",
+  "terms": [
+   "big",
+   "doesn",
+   "executed",
+   "insert",
+   "its",
+   "job",
+   "log",
+   "operator",
+   "query"
+  ],
+  "y": 3,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34133,
+  "date": "2023-09-06",
+  "terms": [
+   "causes",
+   "error",
+   "named",
+   "push",
+   "tuple",
+   "type",
+   "xcom"
+  ],
+  "y": 8,
+  "split": "future"
+ },
+ {
+  "repo": "airflow",
+  "id": 34162,
+  "date": "2023-09-07",
+  "terms": [
+   "big",
+   "caused",
+   "deferrable",
+   "doesn",
+   "errors",
+   "handle",
+   "insert",
+   "job",
+   "mode",
+   "operator",
+   "query",
+   "running",
+   "tasks"
+  ],
+  "y": 3,
+  "split": "future"
+ }
+]
